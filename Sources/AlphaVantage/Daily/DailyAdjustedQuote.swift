@@ -51,25 +51,14 @@ public struct DailyAdjustedQuote: Codable, Hashable, Sendable {
 	/// - Throws: `DecodingError.dataCorrupted` if a field is not a number.
 	public init(from decoder: any Decoder) throws {
 		let container = try decoder.container(keyedBy: CodingKeys.self)
-		func decimal(_ key: CodingKeys) throws -> Decimal {
-			let string = try container.decode(String.self, forKey: key)
-			guard let value = Decimal(string: string, locale: Locale(identifier: "en_US_POSIX")) else {
-				throw DecodingError.dataCorruptedError(forKey: key, in: container, debugDescription: "Not a number: \(string)")
-			}
-			return value
-		}
-		self.open = try decimal(.open)
-		self.high = try decimal(.high)
-		self.low = try decimal(.low)
-		self.close = try decimal(.close)
-		self.adjustedClose = try decimal(.adjustedClose)
-		let volumeString = try container.decode(String.self, forKey: .volume)
-		guard let volume = Int64(volumeString) else {
-			throw DecodingError.dataCorruptedError(forKey: .volume, in: container, debugDescription: "Not an integer: \(volumeString)")
-		}
-		self.volume = volume
-		self.dividendAmount = try decimal(.dividendAmount)
-		self.splitCoefficient = try decimal(.splitCoefficient)
+		self.open = try container.decodeDecimalString(forKey: .open)
+		self.high = try container.decodeDecimalString(forKey: .high)
+		self.low = try container.decodeDecimalString(forKey: .low)
+		self.close = try container.decodeDecimalString(forKey: .close)
+		self.adjustedClose = try container.decodeDecimalString(forKey: .adjustedClose)
+		self.volume = try container.decodeInt64String(forKey: .volume)
+		self.dividendAmount = try container.decodeDecimalString(forKey: .dividendAmount)
+		self.splitCoefficient = try container.decodeDecimalString(forKey: .splitCoefficient)
 	}
 
 	private enum CodingKeys: String, CodingKey {

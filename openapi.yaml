@@ -171,7 +171,7 @@ paths:
       tags:
         - "Core Stock"
       summary: "Weekly adjusted time series"
-      description: "Weekly OHLCV with adjusted close and dividend."
+      description: "Weekly OHLCV (keyed by the last trading day of each week) with adjusted close and weekly dividend, for a global equity, covering 25+ years. Always returns the full history. Symbols include an exchange suffix outside the US, e.g. `TSCO.LON`."
       operationId: getTimeSeriesWeeklyAdjusted
       parameters:
         - "$ref": "#/components/parameters/symbol"
