@@ -65,8 +65,16 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		                                                   outputSize: outputSize, entitlement: entitlement))
 	}
 
-	public func timeSeriesDaily(symbol: String) async throws -> TimeSeriesDaily {
-		try await object(for: TimeSeriesDailyRequest(symbol: symbol))
+	/// Fetches raw (as-traded) daily OHLCV bars.
+	///
+	/// - Parameters:
+	///   - symbol: Equity symbol, for example `IBM` or `TSCO.LON`.
+	///   - outputSize: `.compact` (latest 100 points, the default) or `.full` (25+ years, premium).
+	///     Left `nil`, it is not sent.
+	/// - Returns: The decoded daily time series.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func timeSeriesDaily(symbol: String, outputSize: OutputSize? = nil) async throws -> TimeSeriesDaily {
+		try await object(for: TimeSeriesDailyRequest(symbol: symbol, outputSize: outputSize))
 	}
 
 	public func timeSeriesWeekly(symbol: String) async throws -> TimeSeriesWeekly {

@@ -83,11 +83,20 @@ paths:
       tags:
         - "Core Stock"
       summary: "Daily time series"
-      description: "Raw (as-traded) daily OHLCV. `outputsize=full` requires premium."
+      description: "Raw (as-traded) daily OHLCV for a global equity, covering 25+ years. Symbols include an exchange suffix outside the US, e.g. `TSCO.LON`, `SHOP.TRT`, `MBG.DEX`. `outputsize=full` requires premium."
       operationId: getTimeSeriesDaily
       parameters:
         - "$ref": "#/components/parameters/symbol"
-        - "$ref": "#/components/parameters/outputsize"
+        - name: outputsize
+          in: query
+          required: false
+          description: "`compact` (default, free and premium) returns the latest 100 data points. `full` returns 25+ years of history and requires a premium key."
+          schema:
+            type: string
+            enum:
+              - compact
+              - full
+            default: compact
         - "$ref": "#/components/parameters/datatype"
       responses:
         "200":
