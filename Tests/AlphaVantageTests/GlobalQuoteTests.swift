@@ -7,19 +7,17 @@
 
 @testable import AlphaVantage
 import HTTPRequestable
+import MockURLProtocol
 import HTTPTypes
 import os.log
 import XCTest
 
 final class GlobalQuoteTests: XCTestCase {
 	var api: AlphaVantage?
+	let testIdentifier = UUID().uuidString
 
 	override func setUpWithError() throws {
-		let config = URLSessionConfiguration.ephemeral
-		config.protocolClasses = [URLProtocolMock.self]
-
-		let session = URLSession(configuration: config)
-		api = AlphaVantage(apiKey: "demo", session: session)
+		api = .mocked(testIdentifier: testIdentifier)
 	}
 
 	override func tearDownWithError() throws {
@@ -47,14 +45,7 @@ final class GlobalQuoteTests: XCTestCase {
 
 	func testGlobalQuote() async throws {
 		let symbol = "IBM"
-		URLProtocolMock.requestHandler = { request in
-			guard let url = request.url else {
-				throw URLError(.badURL)
-			}
-			let data = try Data(contentsOf: Bundle.module.url(forResource: "GlobalQuote", withExtension: "json", subdirectory: "TestData")!)
-			let response = HTTPURLResponse(url: url, statusCode: 200, headerFields: [.contentType(.json)])
-			return (response, data)
-		}
+		try await MockURLProtocol.respond(withFixture: "GlobalQuote", forIdentifier: testIdentifier)
 
 		let quote = try await api?.getGlobalQuote(symbol: symbol)
 		XCTAssertNotNil(quote)

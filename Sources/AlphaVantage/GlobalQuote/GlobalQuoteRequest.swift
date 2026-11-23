@@ -1,5 +1,5 @@
 //
-//  GlobalQuoteRequestable.swift
+//  GlobalQuoteRequest.swift
 //
 //
 //  Created by Waqar Malik on 11/17/23.
@@ -8,14 +8,13 @@
 import Foundation
 import HTTPRequestable
 
-public struct GlobalQuoteRequestable: HTTPRequestable {
+@Endpoint(queryItems: ["function": Function.quote.rawValue])
+public struct GlobalQuoteRequest: HTTPRequestConfigurable {
 	public typealias ResultType = GlobalQuote
-
-	public var queryItems: Set<URLQueryItem>? = [URLQueryItem(name: "function", value: Function.quote.rawValue)]
 
 	public init(symbol: String) {
 		let item = URLQueryItem(name: "symbol", value: symbol)
-		queryItems?.insert(item)
+		queryItems.append(item)
 	}
 
 	static var dateFormatter: DateFormatter {
@@ -28,16 +27,11 @@ public struct GlobalQuoteRequestable: HTTPRequestable {
 		Self.dateFormatter
 	}
 
-	public static var transformer: Transformer<Data, ResultType> {
-		{ data, _ in
+	public var responseDataTransformer: Transformer<Data, ResultType> {
+		{ data in
 			let decoder = JSONDecoder()
-			decoder.dateDecodingStrategy = .formatted(dateFormatter)
+			decoder.dateDecodingStrategy = .formatted(Self.dateFormatter)
 			return try decoder.decode(GlobalQuoteResponse.self, from: data).globalQuote
 		}
-	}
-
-  @inlinable
-	public var transformer: Transformer<Data, ResultType> {
-		Self.transformer
 	}
 }

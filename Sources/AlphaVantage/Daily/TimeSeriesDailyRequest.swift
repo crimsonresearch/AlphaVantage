@@ -1,5 +1,5 @@
 //
-//  TimeSeriesDailyRequestable.swift
+//  TimeSeriesDailyRequest.swift
 //
 //
 //  Created by Waqar Malik on 11/18/23.
@@ -9,14 +9,13 @@ import Foundation
 import HTTPRequestable
 import HTTPTypes
 
-public struct TimeSeriesDailyRequestable: HTTPRequestable {
+@Endpoint(queryItems: ["function": Function.timeSeriesDaily.rawValue])
+public struct TimeSeriesDailyRequest: HTTPRequestConfigurable {
 	public typealias ResultType = TimeSeriesDaily
-
-	public var queryItems: [URLQueryItem]? = [URLQueryItem(name: "function", value: Function.timeSeriesDaily.rawValue)]
 
 	public init(symbol: String) {
 		let item = URLQueryItem(name: "symbol", value: symbol)
-		queryItems?.append(item)
+		queryItems.append(item)
 	}
 
 	static var dateFormatter: DateFormatter {
@@ -29,16 +28,11 @@ public struct TimeSeriesDailyRequestable: HTTPRequestable {
 		Self.dateFormatter
 	}
 
-	public static var transformer: Transformer<Data, ResultType> {
-		{ data, _ in
+	public var responseDataTransformer: Transformer<Data, ResultType> {
+		{ data in
 			let decoder = JSONDecoder()
-			decoder.dateDecodingStrategy = .formatted(dateFormatter)
+			decoder.dateDecodingStrategy = .formatted(Self.dateFormatter)
 			return try decoder.decode(ResultType.self, from: data)
 		}
-	}
-
-  @inlinable
-	public var transformer: Transformer<Data, ResultType> {
-		Self.transformer
 	}
 }

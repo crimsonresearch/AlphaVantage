@@ -12,7 +12,7 @@ To use the `API`
 
 ```
 import AlphaVantage
-let api = AlphaVantage(apiKey: "demo", session: .shared)
+let api = AlphaVantage(requestModifiers: [APIKeyModifier(apiKey: "demo")])
 ```
 
-Replace the apikey with your key.
+Replace `demo` with your API key. `APIKeyModifier` adds it to each request and only sends it to `www.alphavantage.co`.

@@ -7,19 +7,17 @@
 
 @testable import AlphaVantage
 import HTTPRequestable
+import MockURLProtocol
 import HTTPTypes
 import OSLog
 import XCTest
 
 final class GlobalMarketStatusTests: XCTestCase {
 	var api: AlphaVantage?
+	let testIdentifier = UUID().uuidString
 
 	override func setUpWithError() throws {
-		let config = URLSessionConfiguration.ephemeral
-		config.protocolClasses = [URLProtocolMock.self]
-
-		let session = URLSession(configuration: config)
-		api = AlphaVantage(apiKey: "demo", session: session)
+		api = .mocked(testIdentifier: testIdentifier)
 	}
 
 	override func tearDownWithError() throws {
@@ -38,14 +36,7 @@ final class GlobalMarketStatusTests: XCTestCase {
 	}
 
 	func testGlobalMarketStatus() async throws {
-		URLProtocolMock.requestHandler = { request in
-			guard let url = request.url else {
-				throw URLError(.badURL)
-			}
-			let data = try Data(contentsOf: Bundle.module.url(forResource: "GlobalMarketStatus", withExtension: "json", subdirectory: "TestData")!)
-			let response = HTTPURLResponse(url: url, statusCode: 200, headerFields: [.contentType(.json)])
-			return (response, data)
-		}
+		try await MockURLProtocol.respond(withFixture: "GlobalMarketStatus", forIdentifier: testIdentifier)
 
 		let markets = try await api?.getGlobalMarketStatus()
 		XCTAssertNotNil(markets)

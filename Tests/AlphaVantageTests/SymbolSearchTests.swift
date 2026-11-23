@@ -7,19 +7,17 @@
 
 @testable import AlphaVantage
 import HTTPRequestable
+import MockURLProtocol
 import HTTPTypes
 import os.log
 import XCTest
 
 final class SymbolSearchTests: XCTestCase {
 	var api: AlphaVantage?
+	let testIdentifier = UUID().uuidString
 
 	override func setUpWithError() throws {
-		let config = URLSessionConfiguration.ephemeral
-		config.protocolClasses = [URLProtocolMock.self]
-
-		let session = URLSession(configuration: config)
-		api = AlphaVantage(apiKey: "demo", session: session)
+		api = .mocked(testIdentifier: testIdentifier)
 	}
 
 	override func tearDownWithError() throws {
@@ -48,14 +46,7 @@ final class SymbolSearchTests: XCTestCase {
 
 	func testSymbolSearch() async throws {
 		let symbol = "Tencent"
-		URLProtocolMock.requestHandler = { request in
-			guard let url = request.url else {
-				throw URLError(.badURL)
-			}
-			let data = try Data(contentsOf: Bundle.module.url(forResource: "SymbolSearch", withExtension: "json", subdirectory: "TestData")!)
-			let response = HTTPURLResponse(url: url, statusCode: 200, headerFields: [.accept(.json)])
-			return (response, data)
-		}
+		try await MockURLProtocol.respond(withFixture: "SymbolSearch", forIdentifier: testIdentifier)
 
 		let symbols = try await api?.getSymbolSearch(query: symbol)
 		XCTAssertNotNil(symbols)

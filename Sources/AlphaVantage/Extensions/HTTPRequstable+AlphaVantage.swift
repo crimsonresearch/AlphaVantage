@@ -8,15 +8,10 @@
 import Foundation
 import HTTPRequestable
 
-public extension HTTPRequestable {
-	var environment: HTTPEnvironment { .init(scheme: "https", authority: "www.alphavantage.co", path: "/query") }
+public extension HTTPRequestConfigurable {
+	/// The Alpha Vantage query endpoint, `https://www.alphavantage.co/query`.
+	var environment: HTTPEnvironment { .init(authority: "www.alphavantage.co", scheme: "https", path: "/query") }
 }
 
-public extension HTTPRequestable where ResultType: Decodable {
-  var transformer: Transformer<Data, ResultType> {
-    { data, _ in
-      let decoder = JSONDecoder()
-      return try decoder.decode(ResultType.self, from: data)
-    }
-  }
-}
+// HTTPRequestable 0.80 provides the default `responseDataTransformer` for `Decodable`
+// result types, so no JSON-decoding default is declared here.

@@ -7,19 +7,17 @@
 
 @testable import AlphaVantage
 import HTTPRequestable
+import MockURLProtocol
 import HTTPTypes
 import OSLog
 import XCTest
 
 final class TopGainersLosersTests: XCTestCase {
 	var api: AlphaVantage?
+	let testIdentifier = UUID().uuidString
 
 	override func setUpWithError() throws {
-		let config = URLSessionConfiguration.ephemeral
-		config.protocolClasses = [URLProtocolMock.self]
-
-		let session = URLSession(configuration: config)
-		api = AlphaVantage(apiKey: "demo", session: session)
+		api = .mocked(testIdentifier: testIdentifier)
 	}
 
 	override func tearDownWithError() throws {

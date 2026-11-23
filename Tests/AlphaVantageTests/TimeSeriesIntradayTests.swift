@@ -7,19 +7,17 @@
 
 @testable import AlphaVantage
 import HTTPRequestable
+import MockURLProtocol
 import HTTPTypes
 import OSLog
 import XCTest
 
 final class TimeSeriesIntradayTests: XCTestCase {
 	var api: AlphaVantage?
+	let testIdentifier = UUID().uuidString
 
 	override func setUpWithError() throws {
-		let config = URLSessionConfiguration.ephemeral
-		config.protocolClasses = [URLProtocolMock.self]
-
-		let session = URLSession(configuration: config)
-		api = AlphaVantage(apiKey: "demo", session: session)
+		api = .mocked(testIdentifier: testIdentifier)
 	}
 
 	override func tearDownWithError() throws {
@@ -42,14 +40,7 @@ final class TimeSeriesIntradayTests: XCTestCase {
 
 	func testIntraday1Min() async throws {
 		let symbol = "AAPL"
-		URLProtocolMock.requestHandler = { request in
-			guard let url = request.url else {
-				throw URLError(.badURL)
-			}
-			let data = try Data(contentsOf: Bundle.module.url(forResource: "TimeSeriesIntraday1min", withExtension: "json", subdirectory: "TestData")!)
-			let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: [HTTPField.Name.contentType.canonicalName: HTTPContentType.json.rawValue])!
-			return (response, data)
-		}
+		try await MockURLProtocol.respond(withFixture: "TimeSeriesIntraday1min", forIdentifier: testIdentifier)
 
 		let intraday: TimeSeriesIntraday1Min? = try await api?.getTimeSeriesIntraday(symbol: symbol, interval: .oneMinute)
 		XCTAssertNotNil(intraday)
@@ -73,14 +64,7 @@ final class TimeSeriesIntradayTests: XCTestCase {
 
 	func testIntraday5Min() async throws {
 		let symbol = "AAPL"
-		URLProtocolMock.requestHandler = { request in
-			guard let url = request.url else {
-				throw URLError(.badURL)
-			}
-			let data = try Data(contentsOf: Bundle.module.url(forResource: "TimeSeriesIntraday5min", withExtension: "json", subdirectory: "TestData")!)
-			let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: [HTTPField.Name.contentType.canonicalName: HTTPContentType.json.rawValue])!
-			return (response, data)
-		}
+		try await MockURLProtocol.respond(withFixture: "TimeSeriesIntraday5min", forIdentifier: testIdentifier)
 
 		let intraday: TimeSeriesIntraday5Min? = try await api?.getTimeSeriesIntraday(symbol: symbol, interval: .fiveMinutes)
 		XCTAssertNotNil(intraday)
@@ -104,14 +88,7 @@ final class TimeSeriesIntradayTests: XCTestCase {
 
 	func testIntraday15Min() async throws {
 		let symbol = "AAPL"
-		URLProtocolMock.requestHandler = { request in
-			guard let url = request.url else {
-				throw URLError(.badURL)
-			}
-			let data = try Data(contentsOf: Bundle.module.url(forResource: "TimeSeriesIntraday15min", withExtension: "json", subdirectory: "TestData")!)
-			let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: [HTTPField.Name.contentType.canonicalName: HTTPContentType.json.rawValue])!
-			return (response, data)
-		}
+		try await MockURLProtocol.respond(withFixture: "TimeSeriesIntraday15min", forIdentifier: testIdentifier)
 
 		let intraday: TimeSeriesIntraday15Min? = try await api?.getTimeSeriesIntraday(symbol: symbol, interval: .fifteenMinutes)
 		XCTAssertNotNil(intraday)
@@ -135,14 +112,7 @@ final class TimeSeriesIntradayTests: XCTestCase {
 
 	func testIntraday30Min() async throws {
 		let symbol = "AAPL"
-		URLProtocolMock.requestHandler = { request in
-			guard let url = request.url else {
-				throw URLError(.badURL)
-			}
-			let data = try Data(contentsOf: Bundle.module.url(forResource: "TimeSeriesIntraday30min", withExtension: "json", subdirectory: "TestData")!)
-			let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: [HTTPField.Name.contentType.canonicalName: HTTPContentType.json.rawValue])!
-			return (response, data)
-		}
+		try await MockURLProtocol.respond(withFixture: "TimeSeriesIntraday30min", forIdentifier: testIdentifier)
 
 		let intraday: TimeSeriesIntraday30Min? = try await api?.getTimeSeriesIntraday(symbol: symbol, interval: .thirtyMinutes)
 		XCTAssertNotNil(intraday)
@@ -166,14 +136,7 @@ final class TimeSeriesIntradayTests: XCTestCase {
 
 	func testIntraday60Min() async throws {
 		let symbol = "AAPL"
-		URLProtocolMock.requestHandler = { request in
-			guard let url = request.url else {
-				throw URLError(.badURL)
-			}
-			let data = try Data(contentsOf: Bundle.module.url(forResource: "TimeSeriesIntraday60min", withExtension: "json", subdirectory: "TestData")!)
-			let response = HTTPURLResponse(url: url, statusCode: 200, headerFields: [.contentType(.json)])
-			return (response, data)
-		}
+		try await MockURLProtocol.respond(withFixture: "TimeSeriesIntraday60min", forIdentifier: testIdentifier)
 
 		let intraday: TimeSeriesIntraday60Min? = try await api?.getTimeSeriesIntraday(symbol: symbol, interval: .oneHour)
 		XCTAssertNotNil(intraday)
