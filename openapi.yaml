@@ -115,11 +115,20 @@ paths:
       tags:
         - "Core Stock"
       summary: "Daily adjusted time series"
-      description: "Daily OHLCV with adjusted close and split/dividend events.\n\n**Premium endpoint.**"
+      description: "Raw (as-traded) daily OHLCV, adjusted close and split/dividend events for a global equity, covering 25+ years. Symbols include an exchange suffix outside the US, e.g. `TSCO.LON`. With `entitlement`, returns realtime or 15-minute delayed data during the US trading day.\n\n**Premium endpoint.**"
       operationId: getTimeSeriesDailyAdjusted
       parameters:
         - "$ref": "#/components/parameters/symbol"
-        - "$ref": "#/components/parameters/outputsize"
+        - name: outputsize
+          in: query
+          required: false
+          description: "`compact` (default) returns the latest 100 data points. `full` returns 25+ years of history."
+          schema:
+            type: string
+            enum:
+              - compact
+              - full
+            default: compact
         - "$ref": "#/components/parameters/datatype"
         - "$ref": "#/components/parameters/entitlement"
       responses:

@@ -77,6 +77,19 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		try await object(for: TimeSeriesDailyRequest(symbol: symbol, outputSize: outputSize))
 	}
 
+	/// Fetches daily OHLCV with adjusted close and split/dividend events. Premium.
+	///
+	/// - Parameters:
+	///   - symbol: Equity symbol, for example `IBM` or `TSCO.LON`.
+	///   - outputSize: `.compact` (latest 100 points, the default) or `.full` (25+ years). Left `nil`, it is not sent.
+	///   - entitlement: `.realtime` or `.delayed` data during the US trading day. Left `nil`, historical data.
+	/// - Returns: The decoded daily adjusted time series.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func timeSeriesDailyAdjusted(symbol: String, outputSize: OutputSize? = nil,
+	                                    entitlement: Entitlement? = nil) async throws -> TimeSeriesDailyAdjusted {
+		try await object(for: TimeSeriesDailyAdjustedRequest(symbol: symbol, outputSize: outputSize, entitlement: entitlement))
+	}
+
 	public func timeSeriesWeekly(symbol: String) async throws -> TimeSeriesWeekly {
 		try await object(for: TimeSeriesWeeklyRequest(symbol: symbol))
 	}
