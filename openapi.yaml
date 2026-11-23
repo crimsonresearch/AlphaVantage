@@ -326,7 +326,7 @@ paths:
       tags:
         - "Core Stock"
       summary: "Symbol search"
-      description: "Best-matching symbols and market information for keywords."
+      description: "Best-matching global stocks, ETFs and mutual funds for keywords, with market information and a match score (0 to 1) for building auto-complete and custom filtering. `7. timezone` is a fixed UTC offset such as `UTC-04` or `UTC+5.5`."
       operationId: getSymbolSearch
       parameters:
         - name: keywords
