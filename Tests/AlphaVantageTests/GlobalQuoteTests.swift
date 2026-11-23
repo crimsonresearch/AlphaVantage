@@ -31,7 +31,7 @@ final class GlobalQuoteTests: XCTestCase {
 		let data = try Data(contentsOf: url)
 		let decoder = JSONDecoder()
 		let formatter = DateFormatter()
-		formatter.dateFormat = "yyyy-mm-dd"
+		formatter.dateFormat = "yyyy-MM-dd"
 		decoder.dateDecodingStrategy = .formatted(formatter)
 		let quoteReponse = try decoder.decode(GlobalQuoteResponse.self, from: data)
 		let quote = quoteReponse.globalQuote

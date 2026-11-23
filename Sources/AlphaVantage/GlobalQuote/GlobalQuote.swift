@@ -65,7 +65,8 @@ public struct GlobalQuote: Codable, Hashable, Sendable {
 		self.price = Decimal(string: valueString) ?? .zero
 		valueString = try container.decode(String.self, forKey: .volume)
 		self.volume = Int64(valueString) ?? .zero
-		self.latestTradingDay = try container.decode(Date.self, forKey: .latestTradingDay)
+		// The quote names no time zone; Alpha Vantage reports trading days in US/Eastern.
+		self.latestTradingDay = try container.decodeMarketDate(forKey: .latestTradingDay, in: MarketDate.defaultTimeZone)
 		valueString = try container.decode(String.self, forKey: .previousClose)
 		self.previousClose = Decimal(string: valueString) ?? .zero
 		valueString = try container.decode(String.self, forKey: .change)

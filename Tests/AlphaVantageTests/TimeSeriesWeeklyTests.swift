@@ -31,7 +31,7 @@ final class TimeSeriesWeeklyTests: XCTestCase {
 		let data = try Data(contentsOf: url)
 		let decoder = JSONDecoder()
 		let formatter = DateFormatter()
-		formatter.dateFormat = "yyyy-mm-dd"
+		formatter.dateFormat = "yyyy-MM-dd"
 		decoder.dateDecodingStrategy = .formatted(formatter)
 		let timeSeries = try decoder.decode(TimeSeriesWeekly.self, from: data)
 		let metadata = timeSeries.metadata

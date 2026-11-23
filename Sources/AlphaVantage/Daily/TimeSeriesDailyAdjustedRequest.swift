@@ -25,19 +25,4 @@ public struct TimeSeriesDailyAdjustedRequest: HTTPRequestConfigurable {
 			queryItems.append(URLQueryItem(name: "entitlement", value: entitlement.rawValue))
 		}
 	}
-
-	static var dateFormatter: DateFormatter {
-		let formatter = DateFormatter()
-		formatter.locale = Locale(identifier: "en_US_POSIX")
-		formatter.dateFormat = "yyyy-MM-dd"
-		return formatter
-	}
-
-	public var responseDataTransformer: Transformer<Data, ResultType> {
-		{ data in
-			let decoder = JSONDecoder()
-			decoder.dateDecodingStrategy = .formatted(Self.dateFormatter)
-			return try decoder.decode(ResultType.self, from: data)
-		}
-	}
 }

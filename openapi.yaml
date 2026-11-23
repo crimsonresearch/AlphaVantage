@@ -149,7 +149,7 @@ paths:
       tags:
         - "Core Stock"
       summary: "Weekly time series"
-      description: "Weekly OHLCV (last trading day of each week)."
+      description: "Weekly OHLCV (keyed by the last trading day of each week) for a global equity, covering 25+ years. Symbols include an exchange suffix outside the US, e.g. `TSCO.LON`."
       operationId: getTimeSeriesWeekly
       parameters:
         - "$ref": "#/components/parameters/symbol"

@@ -41,11 +41,8 @@ struct TimeSeriesDailyAdjustedTests {
 		#expect(metadata.information == "Daily Time Series with Splits and Dividend Events")
 		#expect(metadata.outputSize == "Compact")
 		#expect(metadata.timeZone == TimeZone(identifier: "US/Eastern"))
-		// Last refreshed is 2026-11-20; checks the month is parsed as a month, not minutes.
-		var calendar = Calendar(identifier: .gregorian)
-		calendar.timeZone = .current
-		let parts = calendar.dateComponents([.year, .month, .day], from: metadata.lastRefreshed)
-		#expect(parts.year == 2026 && parts.month == 11 && parts.day == 20)
+		// 2026-11-20 at midnight US/Eastern (UTC-5).
+		#expect(metadata.lastRefreshed == ISO8601DateFormatter().date(from: "2026-11-20T05:00:00Z"))
 	}
 
 	@Test func decodesBars() throws {

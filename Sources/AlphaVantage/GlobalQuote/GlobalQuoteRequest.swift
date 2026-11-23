@@ -17,21 +17,9 @@ public struct GlobalQuoteRequest: HTTPRequestConfigurable {
 		queryItems.append(item)
 	}
 
-	static var dateFormatter: DateFormatter {
-		let formatter = DateFormatter()
-		formatter.dateFormat = "yyyy-mm-dd"
-		return formatter
-	}
-
-	var dateFormatter: DateFormatter {
-		Self.dateFormatter
-	}
-
 	public var responseDataTransformer: Transformer<Data, ResultType> {
 		{ data in
-			let decoder = JSONDecoder()
-			decoder.dateDecodingStrategy = .formatted(Self.dateFormatter)
-			return try decoder.decode(GlobalQuoteResponse.self, from: data).globalQuote
+			try JSONDecoder().decode(GlobalQuoteResponse.self, from: data).globalQuote
 		}
 	}
 }

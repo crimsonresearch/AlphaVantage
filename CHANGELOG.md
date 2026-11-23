@@ -11,6 +11,13 @@ All notable changes to this project will be documented in this file.
 - `Entitlement` (`realtime`, `delayed`) and `YearMonth`, a validated `YYYY-MM` month.
 - `APIKeyModifier`, an `HTTPRequestModifier` that adds the `apikey` query parameter. It only sends the key to `www.alphavantage.co` and throws if the key is empty.
 
+### Fixed
+- Dates from `GLOBAL_QUOTE`, `TIME_SERIES_DAILY`, `TIME_SERIES_WEEKLY` and `TIME_SERIES_MONTHLY` were parsed with the format `yyyy-mm-dd`, where `mm` is minutes, so every month decoded as January. They now use `yyyy-MM-dd`.
+- Date formatters use the `en_US_POSIX` locale, so device settings such as a 12-hour clock or a non-Gregorian calendar can't break parsing.
+- Dates and timestamps are parsed in the market's time zone instead of the device's. Metadata `lastRefreshed` uses the response's `Time Zone`. `GlobalQuote.latestTradingDay`, which has no zone in the response, uses US/Eastern. Previously a device outside Eastern time got the wrong instant, and near midnight the wrong day.
+- `SearchSymbol.timeZone` was always the device's time zone, because Alpha Vantage sends fixed offsets such as `UTC-05` that `TimeZone(identifier:)` can't parse. It now parses `UTC±hh`, `UTC±h.h` and `UTC±hh:mm` offsets as well as named zones, and an unrecognised value throws `DecodingError`. Offsets are fixed and don't follow daylight saving time.
+- An unrecognised `Time Zone` falls back to US/Eastern instead of the device's zone, and an unparseable date now throws `DecodingError` instead of decoding.
+
 ### Changed
 - **Breaking:** Dropped the `get` prefix from the client methods: `globalQuote`, `timeSeriesIntraday`, `timeSeriesDaily`, `timeSeriesWeekly`, `timeSeriesMonthly`, `symbolSearch`, `globalMarketStatus` and `topGainersLosers`.
 - **Breaking:** Renamed the request types from `*Requestable` to `*Request` (for example `GlobalQuoteRequestable` is now `GlobalQuoteRequest`).

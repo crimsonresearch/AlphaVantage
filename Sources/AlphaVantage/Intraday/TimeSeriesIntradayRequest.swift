@@ -45,22 +45,4 @@ public struct TimeSeriesIntradayRequest<T: Decodable>: HTTPRequestConfigurable {
 			queryItems.append(URLQueryItem(name: "entitlement", value: entitlement.rawValue))
 		}
 	}
-
-	static var dateFormatter: DateFormatter {
-		let formatter = DateFormatter()
-		formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-		return formatter
-	}
-
-	var dateFormatter: DateFormatter {
-		Self.dateFormatter
-	}
-
-	public var responseDataTransformer: Transformer<Data, ResultType> {
-		{ data in
-			let decoder = JSONDecoder()
-			decoder.dateDecodingStrategy = .formatted(Self.dateFormatter)
-			return try decoder.decode(T.self, from: data)
-		}
-	}
 }

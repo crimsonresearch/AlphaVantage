@@ -30,9 +30,9 @@ public struct TimeSeriesMonthly: Codable, Hashable, Sendable {
 			let container = try decoder.container(keyedBy: CodingKeys.self)
 			self.information = try container.decode(String.self, forKey: .information)
 			self.symbol = try container.decode(String.self, forKey: .symbol)
-			self.lastRefreshed = try container.decode(Date.self, forKey: .lastRefreshed)
-			let valueString = try container.decode(String.self, forKey: .timeZone)
-			self.timeZone = TimeZone(identifier: valueString) ?? .current
+			let timeZone = MarketDate.timeZone(named: try container.decode(String.self, forKey: .timeZone))
+			self.timeZone = timeZone
+			self.lastRefreshed = try container.decodeMarketDate(forKey: .lastRefreshed, in: timeZone)
 		}
 
 		private enum CodingKeys: String, CodingKey {

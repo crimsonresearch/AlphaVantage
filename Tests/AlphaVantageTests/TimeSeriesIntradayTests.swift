@@ -31,7 +31,7 @@ final class TimeSeriesIntradayTests: XCTestCase {
 		let data = try Data(contentsOf: url)
 		let decoder = JSONDecoder()
 		let formatter = DateFormatter()
-		formatter.dateFormat = "yyyy-mm-dd HH:mm:ss"
+		formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
 		decoder.dateDecodingStrategy = .formatted(formatter)
 		let intradaySeries = try decoder.decode(TimeSeriesIntraday1Min.self, from: data)
 		XCTAssertEqual(intradaySeries.metadata.symbol, "AAPL")
@@ -55,7 +55,7 @@ final class TimeSeriesIntradayTests: XCTestCase {
 		let data = try Data(contentsOf: url)
 		let decoder = JSONDecoder()
 		let formatter = DateFormatter()
-		formatter.dateFormat = "yyyy-mm-dd HH:mm:ss"
+		formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
 		decoder.dateDecodingStrategy = .formatted(formatter)
 		let intradaySeries = try decoder.decode(TimeSeriesIntraday5Min.self, from: data)
 		XCTAssertEqual(intradaySeries.metadata.symbol, "AAPL")
@@ -79,7 +79,7 @@ final class TimeSeriesIntradayTests: XCTestCase {
 		let data = try Data(contentsOf: url)
 		let decoder = JSONDecoder()
 		let formatter = DateFormatter()
-		formatter.dateFormat = "yyyy-mm-dd HH:mm:ss"
+		formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
 		decoder.dateDecodingStrategy = .formatted(formatter)
 		let intradaySeries = try decoder.decode(TimeSeriesIntraday15Min.self, from: data)
 		XCTAssertEqual(intradaySeries.metadata.symbol, "AAPL")
@@ -103,7 +103,7 @@ final class TimeSeriesIntradayTests: XCTestCase {
 		let data = try Data(contentsOf: url)
 		let decoder = JSONDecoder()
 		let formatter = DateFormatter()
-		formatter.dateFormat = "yyyy-mm-dd HH:mm:ss"
+		formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
 		decoder.dateDecodingStrategy = .formatted(formatter)
 		let intradaySeries = try decoder.decode(TimeSeriesIntraday30Min.self, from: data)
 		XCTAssertEqual(intradaySeries.metadata.symbol, "AAPL")
@@ -127,7 +127,7 @@ final class TimeSeriesIntradayTests: XCTestCase {
 		let data = try Data(contentsOf: url)
 		let decoder = JSONDecoder()
 		let formatter = DateFormatter()
-		formatter.dateFormat = "yyyy-mm-dd HH:mm:ss"
+		formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
 		decoder.dateDecodingStrategy = .formatted(formatter)
 		let intradaySeries = try decoder.decode(TimeSeriesIntraday60Min.self, from: data)
 		XCTAssertEqual(intradaySeries.metadata.symbol, "AAPL")
