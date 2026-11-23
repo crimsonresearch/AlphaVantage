@@ -5,9 +5,12 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- `TimeSeriesIntradayRequest` and `timeSeriesIntraday` accept the optional `adjusted`, `extendedHours`, `month`, `outputSize` and `entitlement` parameters. Parameters left `nil` are not sent. Existing calls are unchanged.
+- `Entitlement` (`realtime`, `delayed`) and `YearMonth`, a validated `YYYY-MM` month.
 - `APIKeyModifier`, an `HTTPRequestModifier` that adds the `apikey` query parameter. It only sends the key to `www.alphavantage.co` and throws if the key is empty.
 
 ### Changed
+- **Breaking:** Dropped the `get` prefix from the client methods: `globalQuote`, `timeSeriesIntraday`, `timeSeriesDaily`, `timeSeriesWeekly`, `timeSeriesMonthly`, `symbolSearch`, `globalMarketStatus` and `topGainersLosers`.
 - **Breaking:** Renamed the request types from `*Requestable` to `*Request` (for example `GlobalQuoteRequestable` is now `GlobalQuoteRequest`).
 - **Breaking:** `AlphaVantage` now gets its API key from an `APIKeyModifier` in `requestModifiers`. Removed `apiKey`, `apiKitQueryItem`, `init(session:)` and `init(apiKey:session:)`. Create an `APIKeyModifier` yourself and pass it to `init(session:requestModifiers:)`; the client no longer holds the key.
 - **Breaking:** `AlphaVantage` is now a `final class` and checked `Sendable` (previously `@unchecked Sendable`).

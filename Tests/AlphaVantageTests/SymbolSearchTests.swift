@@ -48,7 +48,7 @@ final class SymbolSearchTests: XCTestCase {
 		let symbol = "Tencent"
 		try await MockURLProtocol.respond(withFixture: "SymbolSearch", forIdentifier: testIdentifier)
 
-		let symbols = try await api?.getSymbolSearch(query: symbol)
+		let symbols = try await api?.symbolSearch(query: symbol)
 		XCTAssertNotNil(symbols)
 		XCTAssertEqual(symbols?.count, 6)
 	}

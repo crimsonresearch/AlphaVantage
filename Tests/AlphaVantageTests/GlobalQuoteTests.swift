@@ -47,7 +47,7 @@ final class GlobalQuoteTests: XCTestCase {
 		let symbol = "IBM"
 		try await MockURLProtocol.respond(withFixture: "GlobalQuote", forIdentifier: testIdentifier)
 
-		let quote = try await api?.getGlobalQuote(symbol: symbol)
+		let quote = try await api?.globalQuote(symbol: symbol)
 		XCTAssertNotNil(quote)
 		XCTAssertEqual(quote!.symbol, symbol)
 	}

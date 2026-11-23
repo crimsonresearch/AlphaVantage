@@ -42,7 +42,7 @@ final class TimeSeriesMonthlyTests: XCTestCase {
 		let symbol = "AAPL"
 		try await MockURLProtocol.respond(withFixture: "TimeSeriesMonthly", forIdentifier: testIdentifier)
 
-		let monthly = try await api?.getTimeSeriesMonthly(symbol: symbol)
+		let monthly = try await api?.timeSeriesMonthly(symbol: symbol)
 		XCTAssertNotNil(monthly)
 		XCTAssertEqual(monthly?.timeSeries.count, 288)
 		XCTAssertEqual(monthly?.metadata.symbol, symbol)

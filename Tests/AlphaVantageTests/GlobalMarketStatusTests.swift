@@ -38,7 +38,7 @@ final class GlobalMarketStatusTests: XCTestCase {
 	func testGlobalMarketStatus() async throws {
 		try await MockURLProtocol.respond(withFixture: "GlobalMarketStatus", forIdentifier: testIdentifier)
 
-		let markets = try await api?.getGlobalMarketStatus()
+		let markets = try await api?.globalMarketStatus()
 		XCTAssertNotNil(markets)
 		XCTAssertEqual(markets?.count, 16)
 	}

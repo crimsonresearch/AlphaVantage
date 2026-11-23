@@ -58,7 +58,7 @@ struct APIKeyModifierTests {
 		let api = AlphaVantage.mocked(testIdentifier: testIdentifier)
 
 		#expect(api.requestModifiers.first is APIKeyModifier)
-		_ = try await api.getGlobalQuote(symbol: "IBM")
+		_ = try await api.globalQuote(symbol: "IBM")
 		#expect(apiKeys(captured.withLock { $0 }) == ["demo"])
 	}
 }

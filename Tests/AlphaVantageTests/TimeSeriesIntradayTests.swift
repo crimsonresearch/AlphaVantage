@@ -42,7 +42,7 @@ final class TimeSeriesIntradayTests: XCTestCase {
 		let symbol = "AAPL"
 		try await MockURLProtocol.respond(withFixture: "TimeSeriesIntraday1min", forIdentifier: testIdentifier)
 
-		let intraday: TimeSeriesIntraday1Min? = try await api?.getTimeSeriesIntraday(symbol: symbol, interval: .oneMinute)
+		let intraday: TimeSeriesIntraday1Min? = try await api?.timeSeriesIntraday(symbol: symbol, interval: .oneMinute)
 		XCTAssertNotNil(intraday)
 		XCTAssertEqual(intraday?.timeSeries.count, 100)
 		XCTAssertEqual(intraday?.metadata.symbol, symbol)
@@ -66,7 +66,7 @@ final class TimeSeriesIntradayTests: XCTestCase {
 		let symbol = "AAPL"
 		try await MockURLProtocol.respond(withFixture: "TimeSeriesIntraday5min", forIdentifier: testIdentifier)
 
-		let intraday: TimeSeriesIntraday5Min? = try await api?.getTimeSeriesIntraday(symbol: symbol, interval: .fiveMinutes)
+		let intraday: TimeSeriesIntraday5Min? = try await api?.timeSeriesIntraday(symbol: symbol, interval: .fiveMinutes)
 		XCTAssertNotNil(intraday)
 		XCTAssertEqual(intraday?.timeSeries.count, 100)
 		XCTAssertEqual(intraday?.metadata.symbol, symbol)
@@ -90,7 +90,7 @@ final class TimeSeriesIntradayTests: XCTestCase {
 		let symbol = "AAPL"
 		try await MockURLProtocol.respond(withFixture: "TimeSeriesIntraday15min", forIdentifier: testIdentifier)
 
-		let intraday: TimeSeriesIntraday15Min? = try await api?.getTimeSeriesIntraday(symbol: symbol, interval: .fifteenMinutes)
+		let intraday: TimeSeriesIntraday15Min? = try await api?.timeSeriesIntraday(symbol: symbol, interval: .fifteenMinutes)
 		XCTAssertNotNil(intraday)
 		XCTAssertEqual(intraday?.timeSeries.count, 100)
 		XCTAssertEqual(intraday?.metadata.symbol, symbol)
@@ -114,7 +114,7 @@ final class TimeSeriesIntradayTests: XCTestCase {
 		let symbol = "AAPL"
 		try await MockURLProtocol.respond(withFixture: "TimeSeriesIntraday30min", forIdentifier: testIdentifier)
 
-		let intraday: TimeSeriesIntraday30Min? = try await api?.getTimeSeriesIntraday(symbol: symbol, interval: .thirtyMinutes)
+		let intraday: TimeSeriesIntraday30Min? = try await api?.timeSeriesIntraday(symbol: symbol, interval: .thirtyMinutes)
 		XCTAssertNotNil(intraday)
 		XCTAssertEqual(intraday?.timeSeries.count, 100)
 		XCTAssertEqual(intraday?.metadata.symbol, symbol)
@@ -138,7 +138,7 @@ final class TimeSeriesIntradayTests: XCTestCase {
 		let symbol = "AAPL"
 		try await MockURLProtocol.respond(withFixture: "TimeSeriesIntraday60min", forIdentifier: testIdentifier)
 
-		let intraday: TimeSeriesIntraday60Min? = try await api?.getTimeSeriesIntraday(symbol: symbol, interval: .oneHour)
+		let intraday: TimeSeriesIntraday60Min? = try await api?.timeSeriesIntraday(symbol: symbol, interval: .oneHour)
 		XCTAssertNotNil(intraday)
 		XCTAssertEqual(intraday?.timeSeries.count, 100)
 		XCTAssertEqual(intraday?.metadata.symbol, symbol)

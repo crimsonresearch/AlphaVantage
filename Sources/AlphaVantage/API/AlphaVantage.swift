@@ -40,35 +40,52 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		self.requestModifiers = requestModifiers
 	}
 
-	public func getGlobalQuote(symbol: String) async throws -> GlobalQuote {
+	public func globalQuote(symbol: String) async throws -> GlobalQuote {
 		try await object(for: GlobalQuoteRequest(symbol: symbol))
 	}
 
-	public func getTimeSeriesIntraday<T: Decodable>(symbol: String, interval: IntradayInterval) async throws -> T {
-		try await object(for: TimeSeriesIntradayRequest<T>(symbol: symbol, interval: interval))
+	/// Fetches intraday OHLCV bars. Optional parameters left `nil` are not sent; see
+	/// ``TimeSeriesIntradayRequest/init(symbol:interval:adjusted:extendedHours:month:outputSize:entitlement:)``.
+	///
+	/// - Parameters:
+	///   - symbol: Equity symbol, for example `IBM`.
+	///   - interval: Time between two consecutive data points.
+	///   - adjusted: `false` returns raw (as-traded) values.
+	///   - extendedHours: `false` returns regular trading hours only.
+	///   - month: A month in history to query, since 2000-01.
+	///   - outputSize: `.compact` (latest 100 points) or `.full`.
+	///   - entitlement: `.realtime` or `.delayed` data (premium).
+	/// - Returns: The decoded time series, for example ``TimeSeriesIntraday5Min``.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func timeSeriesIntraday<T: Decodable>(symbol: String, interval: IntradayInterval, adjusted: Bool? = nil,
+	                                             extendedHours: Bool? = nil, month: YearMonth? = nil,
+	                                             outputSize: OutputSize? = nil, entitlement: Entitlement? = nil) async throws -> T {
+		try await object(for: TimeSeriesIntradayRequest<T>(symbol: symbol, interval: interval, adjusted: adjusted,
+		                                                   extendedHours: extendedHours, month: month,
+		                                                   outputSize: outputSize, entitlement: entitlement))
 	}
 
-	public func getTimeSeriesDaily(symbol: String) async throws -> TimeSeriesDaily {
+	public func timeSeriesDaily(symbol: String) async throws -> TimeSeriesDaily {
 		try await object(for: TimeSeriesDailyRequest(symbol: symbol))
 	}
 
-	public func getTimeSeriesWeekly(symbol: String) async throws -> TimeSeriesWeekly {
+	public func timeSeriesWeekly(symbol: String) async throws -> TimeSeriesWeekly {
 		try await object(for: TimeSeriesWeeklyRequest(symbol: symbol))
 	}
 
-	public func getTimeSeriesMonthly(symbol: String) async throws -> TimeSeriesMonthly {
+	public func timeSeriesMonthly(symbol: String) async throws -> TimeSeriesMonthly {
 		try await object(for: TimeSeriesMonthlyRequest(symbol: symbol))
 	}
 
-	public func getSymbolSearch(query: String) async throws -> [SearchSymbol] {
+	public func symbolSearch(query: String) async throws -> [SearchSymbol] {
 		try await object(for: SymbolSearchRequest(query: query))
 	}
 
-	public func getGlobalMarketStatus() async throws -> [GlobalMarketStatus.Market] {
+	public func globalMarketStatus() async throws -> [GlobalMarketStatus.Market] {
 		try await object(for: GlobalMarketStatusRequest()).markets
 	}
 
-	public func getTopGainersLosers() async throws -> TopGainersLosers {
+	public func topGainersLosers() async throws -> TopGainersLosers {
 		try await object(for: TopGainersLosersRequest())
 	}
 }

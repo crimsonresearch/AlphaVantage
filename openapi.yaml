@@ -53,7 +53,16 @@ paths:
             type: boolean
             default: true
         - "$ref": "#/components/parameters/month"
-        - "$ref": "#/components/parameters/outputsize"
+        - name: outputsize
+          in: query
+          required: false
+          description: "`compact` (default) returns the latest 100 data points. `full` returns the trailing 30 days of intraday data, or the full month when `month` is set."
+          schema:
+            type: string
+            enum:
+              - compact
+              - full
+            default: compact
         - "$ref": "#/components/parameters/datatype"
         - "$ref": "#/components/parameters/entitlement"
       responses:

@@ -42,7 +42,7 @@ final class TimeSeriesDailyTests: XCTestCase {
 		let symbol = "AAPL"
 		try await MockURLProtocol.respond(withFixture: "TimeSeriesDaily", forIdentifier: testIdentifier)
 
-		let daily = try await api?.getTimeSeriesDaily(symbol: symbol)
+		let daily = try await api?.timeSeriesDaily(symbol: symbol)
 		XCTAssertNotNil(daily)
 		XCTAssertEqual(daily?.timeSeries.count, 100)
 		XCTAssertEqual(daily?.metadata.symbol, symbol)
