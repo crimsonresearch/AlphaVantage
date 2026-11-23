@@ -26,6 +26,7 @@ All notable changes to this project will be documented in this file.
 - An unrecognised `Time Zone` falls back to US/Eastern instead of the device's zone, and an unparseable date now throws `DecodingError` instead of decoding.
 
 ### Changed
+- **Breaking:** `GlobalMarketStatus.Market.marketType` is now the enum `MarketType` (`.equity`, `.forex`, `.cryptocurrency`) and `currentStatus` is the enum `Status` (`.open`, `.closed`), instead of `String`. A new `isOpen` property is `true` when the venue is open. Decoding throws for a value the enums don't know.
 - **Breaking:** `Function` has new cases, `realtimeBulkQuotes` and `realtimeBulkBidAskPrices`. Exhaustive `switch` statements over `Function` need to handle them.
 - **Breaking:** `TopGainersLosers.Ticker.changePercentage` is now `Double` (percentage points, `"201.3333%"` is `201.3333`) instead of `Decimal`. Currency values are `Decimal` throughout; percentages and scores (`GlobalQuote.changePercent`, `SearchSymbol.matchScore`) are `Double`.
 - **Breaking:** Dropped the `get` prefix from the client methods: `globalQuote`, `timeSeriesIntraday`, `timeSeriesDaily`, `timeSeriesWeekly`, `timeSeriesMonthly`, `symbolSearch`, `globalMarketStatus` and `topGainersLosers`.

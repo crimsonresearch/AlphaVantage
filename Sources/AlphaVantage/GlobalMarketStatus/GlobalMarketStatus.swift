@@ -16,15 +16,38 @@ public struct GlobalMarketStatus: Codable, Hashable, Sendable {
 	}
 
 	public struct Market: Codable, Hashable, Sendable {
-		public let marketType: String
+		/// Whether a venue is trading.
+		public enum Status: String, Codable, Hashable, CaseIterable, Sendable {
+			case open
+			case closed
+		}
+
+		/// The asset class a venue trades.
+		public enum MarketType: String, Codable, Hashable, CaseIterable, Sendable {
+			case equity = "Equity"
+			case forex = "Forex"
+			case cryptocurrency = "Cryptocurrency"
+		}
+
+		/// Asset class. Decoding throws for a type Alpha Vantage adds that this enum doesn't know.
+		public let marketType: MarketType
 		public let region: String
 		public let primaryExchanges: String
+		/// Opening time, `HH:MM` in the venue's local time.
 		public let localOpen: String
+		/// Closing time, `HH:MM` in the venue's local time.
 		public let localClose: String
-		public let currentStatus: String
+		/// Open or closed now. Decoding throws for any other value.
+		public let currentStatus: Status
+		/// Extra detail such as a lunch break; empty when there is none.
 		public let notes: String
 
-		public init(marketType: String, region: String, primaryExchanges: String, localOpen: String, localClose: String, currentStatus: String, notes: String) {
+		/// Whether the venue is open now.
+		public var isOpen: Bool {
+			currentStatus == .open
+		}
+
+		public init(marketType: MarketType, region: String, primaryExchanges: String, localOpen: String, localClose: String, currentStatus: Status, notes: String) {
 			self.marketType = marketType
 			self.region = region
 			self.primaryExchanges = primaryExchanges

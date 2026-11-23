@@ -354,7 +354,7 @@ paths:
       tags:
         - "Core Stock"
       summary: "Global market status"
-      description: "Current open/closed status of major equity, forex and crypto venues."
+      description: "Current market status (open vs. closed) of major trading venues for equities, forex and cryptocurrencies around the world. Takes no parameters besides `apikey`. `local_open`/`local_close` are `HH:MM` in each venue's local time; `current_status` is `open` or `closed`."
       operationId: getMarketStatus
       parameters: []
       responses:
@@ -4097,20 +4097,39 @@ components:
           items:
             type: object
             properties:
-              market_type:
-                type: string
               region:
                 type: string
               primary_exchanges:
                 type: string
-              local_open:
-                type: string
-              local_close:
-                type: string
-              current_status:
-                type: string
               notes:
                 type: string
+              market_type:
+                type: string
+                enum:
+                  - Equity
+                  - Forex
+                  - Cryptocurrency
+              local_open:
+                type: string
+                pattern: "^\\d{2}:\\d{2}$"
+                description: "`HH:MM`, venue local time."
+              local_close:
+                type: string
+                pattern: "^\\d{2}:\\d{2}$"
+                description: "`HH:MM`, venue local time."
+              current_status:
+                type: string
+                enum:
+                  - open
+                  - closed
+            required:
+              - market_type
+              - region
+              - primary_exchanges
+              - local_open
+              - local_close
+              - current_status
+              - notes
             additionalProperties: true
       additionalProperties: true
     TopMover:
