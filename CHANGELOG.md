@@ -6,6 +6,8 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 - `TimeSeriesIntradayRequest` and `timeSeriesIntraday` accept the optional `adjusted`, `extendedHours`, `month`, `outputSize` and `entitlement` parameters. Parameters left `nil` are not sent. Existing calls are unchanged.
+- `REALTIME_BULK_BID_ASK_PRICES` (premium): `RealtimeBulkBidAskRequest`, `realtimeBulkBidAsk(symbols:)` and the `RealtimeBidAsk` model (bid and ask price and size, plus `spread`). Same 1–100 symbol validation as bulk quotes.
+- `REALTIME_BULK_QUOTES` (premium): `RealtimeBulkQuotesRequest`, `realtimeBulkQuotes(symbols:)` and the `RealtimeBulkQuote` model, with optional extended-hours fields. The request throws `AlphaVantageError.invalid` for an empty list, more than 100 symbols, or a symbol that is empty or contains a comma, instead of letting Alpha Vantage silently drop symbols past the 100th.
 - `TIME_SERIES_DAILY_ADJUSTED` (premium): `TimeSeriesDailyAdjustedRequest`, `timeSeriesDailyAdjusted(symbol:outputSize:entitlement:)`, and the `TimeSeriesDailyAdjusted` and `DailyAdjustedQuote` models with adjusted close, dividend amount and split coefficient.
 - `TIME_SERIES_WEEKLY_ADJUSTED`: `TimeSeriesWeeklyAdjustedRequest`, `timeSeriesWeeklyAdjusted(symbol:)`, and the `TimeSeriesWeeklyAdjusted` and `PeriodAdjustedQuote` models with adjusted close and weekly dividend amount.
 - `TIME_SERIES_MONTHLY_ADJUSTED`: `TimeSeriesMonthlyAdjustedRequest`, `timeSeriesMonthlyAdjusted(symbol:)` and the `TimeSeriesMonthlyAdjusted` model, using `PeriodAdjustedQuote`.
@@ -24,6 +26,7 @@ All notable changes to this project will be documented in this file.
 - An unrecognised `Time Zone` falls back to US/Eastern instead of the device's zone, and an unparseable date now throws `DecodingError` instead of decoding.
 
 ### Changed
+- **Breaking:** `Function` has new cases, `realtimeBulkQuotes` and `realtimeBulkBidAskPrices`. Exhaustive `switch` statements over `Function` need to handle them.
 - **Breaking:** `TopGainersLosers.Ticker.changePercentage` is now `Double` (percentage points, `"201.3333%"` is `201.3333`) instead of `Decimal`. Currency values are `Decimal` throughout; percentages and scores (`GlobalQuote.changePercent`, `SearchSymbol.matchScore`) are `Double`.
 - **Breaking:** Dropped the `get` prefix from the client methods: `globalQuote`, `timeSeriesIntraday`, `timeSeriesDaily`, `timeSeriesWeekly`, `timeSeriesMonthly`, `symbolSearch`, `globalMarketStatus` and `topGainersLosers`.
 - **Breaking:** Renamed the request types from `*Requestable` to `*Request` (for example `GlobalQuoteRequestable` is now `GlobalQuoteRequest`).

@@ -91,6 +91,26 @@
         }
       }
     },
+    "function_realtime_bulk_bid_ask_prices" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Realtime Bulk Bid & Ask Prices"
+          }
+        }
+      }
+    },
+    "function_realtime_bulk_quotes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Realtime Bulk Quotes"
+          }
+        }
+      }
+    },
     "function_search" : {
       "localizations" : {
         "en" : {

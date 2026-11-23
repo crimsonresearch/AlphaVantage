@@ -73,6 +73,20 @@ extension KeyedDecodingContainer {
 		return value
 	}
 
+	/// Decodes an optional number sent as a string at `key`.
+	///
+	/// - Returns: `nil` if the key is missing, `null` or an empty string.
+	/// - Throws: `DecodingError.dataCorrupted` if a non-empty value is not entirely a number.
+	func decodeOptionalDecimalString(forKey key: Key) throws -> Decimal? {
+		guard let string = try decodeIfPresent(String.self, forKey: key), !string.isEmpty else {
+			return nil
+		}
+		guard let value = NumberString.decimal(string) else {
+			throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not a number: \(string)")
+		}
+		return value
+	}
+
 	/// Decodes a non-currency number sent as a string at `key`, such as a score, as a `Double`.
 	/// Currency values must use ``decodeDecimalString(forKey:)``.
 	///

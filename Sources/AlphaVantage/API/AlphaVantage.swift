@@ -84,6 +84,26 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		try await object(for: TimeSeriesDailyRequest(symbol: symbol, outputSize: outputSize))
 	}
 
+	/// Fetches realtime quotes for up to 100 US-traded symbols, including extended hours. Premium.
+	///
+	/// - Parameter symbols: 1 to 100 symbols, for example `["MSFT", "AAPL", "IBM"]`.
+	/// - Returns: One quote per symbol Alpha Vantage returned.
+	/// - Throws: `AlphaVantageError.invalid` for an empty or over-long symbol list, or network, HTTP or
+	///   decoding errors.
+	public func realtimeBulkQuotes(symbols: [String]) async throws -> [RealtimeBulkQuote] {
+		try await object(for: RealtimeBulkQuotesRequest(symbols: symbols))
+	}
+
+	/// Fetches top-of-book bid and ask for up to 100 US-traded symbols, including extended hours. Premium.
+	///
+	/// - Parameter symbols: 1 to 100 symbols, for example `["MSFT", "AAPL", "IBM"]`.
+	/// - Returns: One bid/ask quote per symbol Alpha Vantage returned.
+	/// - Throws: `AlphaVantageError.invalid` for an empty or over-long symbol list, or network, HTTP or
+	///   decoding errors.
+	public func realtimeBulkBidAsk(symbols: [String]) async throws -> [RealtimeBidAsk] {
+		try await object(for: RealtimeBulkBidAskRequest(symbols: symbols))
+	}
+
 	/// Fetches daily OHLCV with adjusted close and split/dividend events. Premium.
 	///
 	/// - Parameters:

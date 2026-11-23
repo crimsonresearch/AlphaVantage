@@ -15,6 +15,8 @@ public enum Function: String, Hashable, CaseIterable, Sendable, Codable {
 	case timeSeriesMonthly = "TIME_SERIES_MONTHLY"
 	case timeSeriesMonthlyAdjusted = "TIME_SERIES_MONTHLY_ADJUSTED"
 	case quote = "GLOBAL_QUOTE"
+	case realtimeBulkQuotes = "REALTIME_BULK_QUOTES"
+	case realtimeBulkBidAskPrices = "REALTIME_BULK_BID_ASK_PRICES"
 	case search = "SYMBOL_SEARCH"
 	case marketStatus = "MARKET_STATUS"
 	case newsSentiment = "NEWS_SENTIMENT"
@@ -40,6 +42,10 @@ extension Function: CustomStringConvertible {
 			String(localized: "function_monthly_adjusted_time_series", bundle: .module)
 		case .quote:
 			String(localized: "function_quote", bundle: .module)
+		case .realtimeBulkQuotes:
+			String(localized: "function_realtime_bulk_quotes", bundle: .module)
+		case .realtimeBulkBidAskPrices:
+			String(localized: "function_realtime_bulk_bid_ask_prices", bundle: .module)
 		case .search:
 			String(localized: "function_search", bundle: .module)
 		case .marketStatus:

@@ -49,11 +49,11 @@ enum MarketDate {
 		return TimeZone(secondsFromGMT: seconds)
 	}
 
-	/// Parses `string` as `yyyy-MM-dd HH:mm:ss` or `yyyy-MM-dd` in `timeZone`.
+	/// Parses `string` as `yyyy-MM-dd HH:mm:ss.SSS`, `yyyy-MM-dd HH:mm:ss` or `yyyy-MM-dd` in `timeZone`.
 	///
 	/// A date without a time is midnight at the start of that day in `timeZone`.
 	static func date(from string: String, in timeZone: TimeZone) -> Date? {
-		for format in ["yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd"] {
+		for format in ["yyyy-MM-dd HH:mm:ss.SSS", "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd"] {
 			let formatter = DateFormatter()
 			formatter.locale = Locale(identifier: "en_US_POSIX")
 			formatter.calendar = Calendar(identifier: .gregorian)

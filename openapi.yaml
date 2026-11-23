@@ -268,7 +268,7 @@ paths:
       tags:
         - "Core Stock"
       summary: "Realtime bulk quotes"
-      description: "Realtime quotes for up to 100 US symbols, including extended hours.\n\n**Premium endpoint.**"
+      description: "Realtime quotes for up to 100 US-traded symbols per request, covering regular and extended (pre-market and post-market) hours. A high-throughput alternative to GLOBAL_QUOTE.\n\n**Premium endpoint.**"
       operationId: getRealtimeBulkQuotes
       parameters:
         - name: symbol
@@ -286,7 +286,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/RealtimeBulkQuotes"
                   - "$ref": "#/components/schemas/ErrorMessage"
             text/csv:
               schema:
@@ -297,7 +297,7 @@ paths:
       tags:
         - "Core Stock"
       summary: "Realtime bulk bid/ask"
-      description: "Top-of-book bid and ask for up to 100 US symbols.\n\n**Premium endpoint.**"
+      description: "Realtime top-of-book (Level 2) bid and ask prices for up to 100 US-traded symbols per request, covering regular and extended (pre-market and post-market) hours.\n\n**Premium endpoint.**"
       operationId: getRealtimeBulkBidAskPrices
       parameters:
         - name: symbol
@@ -315,7 +315,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/RealtimeBulkBidAsk"
                   - "$ref": "#/components/schemas/ErrorMessage"
             text/csv:
               schema:
@@ -4456,6 +4456,106 @@ components:
             additionalProperties:
               type: string
       description: "Generic `{symbol, data: [...]}` envelope."
+      additionalProperties: true
+    RealtimeBulkQuote:
+      type: object
+      properties:
+        symbol:
+          type: string
+        open:
+          type: string
+        high:
+          type: string
+        low:
+          type: string
+        close:
+          type: string
+        volume:
+          type: string
+        previous_close:
+          type: string
+        change:
+          type: string
+        timestamp:
+          type: string
+          description: "US/Eastern, `YYYY-MM-DD HH:MM:SS.sss`."
+        change_percent:
+          type: string
+          description: "Percentage points without a `%`, e.g. `0.3456`."
+        extended_hours_quote:
+          type: string
+        extended_hours_change:
+          type: string
+        extended_hours_change_percent:
+          type: string
+          description: "Percentage points without a `%`."
+      required:
+        - symbol
+        - timestamp
+        - open
+        - high
+        - low
+        - close
+        - volume
+        - previous_close
+        - change
+        - change_percent
+      additionalProperties: true
+    RealtimeBulkQuotes:
+      type: object
+      properties:
+        endpoint:
+          type: string
+        message:
+          type: string
+          description: "Present on demo responses only."
+        data:
+          type: array
+          items:
+            "$ref": "#/components/schemas/RealtimeBulkQuote"
+      required:
+        - data
+      description: "Shape taken from the documented demo response, whose sample data Alpha Vantage labels illustrative."
+      additionalProperties: true
+    RealtimeBidAsk:
+      type: object
+      properties:
+        symbol:
+          type: string
+        timestamp:
+          type: string
+          description: "US/Eastern, `YYYY-MM-DD HH:MM:SS.sss`."
+        bid_price:
+          type: string
+        bid_size:
+          type: string
+        ask_price:
+          type: string
+        ask_size:
+          type: string
+      required:
+        - symbol
+        - timestamp
+        - bid_price
+        - bid_size
+        - ask_price
+        - ask_size
+      additionalProperties: true
+    RealtimeBulkBidAsk:
+      type: object
+      properties:
+        endpoint:
+          type: string
+        message:
+          type: string
+          description: "Present on demo responses only."
+        data:
+          type: array
+          items:
+            "$ref": "#/components/schemas/RealtimeBidAsk"
+      required:
+        - data
+      description: "Shape taken from the documented demo response, whose sample data Alpha Vantage labels illustrative."
       additionalProperties: true
     GenericObject:
       type: object
