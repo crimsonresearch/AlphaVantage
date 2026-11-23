@@ -237,12 +237,20 @@ paths:
       tags:
         - "Core Stock"
       summary: Quote
-      description: "Latest price and volume for a ticker. Realtime/delayed entitlement requires premium."
+      description: "Latest price and volume for one global ticker, e.g. `IBM` or `300135.SHZ`. For up to 100 tickers per request, use REALTIME_BULK_QUOTES. Without `entitlement`, data is updated at end of day."
       operationId: getGlobalQuote
       parameters:
         - "$ref": "#/components/parameters/symbol"
         - "$ref": "#/components/parameters/datatype"
-        - "$ref": "#/components/parameters/entitlement"
+        - name: entitlement
+          in: query
+          required: false
+          description: "Unset returns end-of-day data. `realtime` returns realtime US market data and `delayed` returns 15-minute delayed US market data; both require a premium plan."
+          schema:
+            type: string
+            enum:
+              - realtime
+              - delayed
       responses:
         "200":
           description: "Success. Errors and rate-limit notices are also returned with HTTP 200 (see `ErrorMessage`)."

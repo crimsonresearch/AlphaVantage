@@ -9,18 +9,22 @@ All notable changes to this project will be documented in this file.
 - `TIME_SERIES_DAILY_ADJUSTED` (premium): `TimeSeriesDailyAdjustedRequest`, `timeSeriesDailyAdjusted(symbol:outputSize:entitlement:)`, and the `TimeSeriesDailyAdjusted` and `DailyAdjustedQuote` models with adjusted close, dividend amount and split coefficient.
 - `TIME_SERIES_WEEKLY_ADJUSTED`: `TimeSeriesWeeklyAdjustedRequest`, `timeSeriesWeeklyAdjusted(symbol:)`, and the `TimeSeriesWeeklyAdjusted` and `PeriodAdjustedQuote` models with adjusted close and weekly dividend amount.
 - `TIME_SERIES_MONTHLY_ADJUSTED`: `TimeSeriesMonthlyAdjustedRequest`, `timeSeriesMonthlyAdjusted(symbol:)` and the `TimeSeriesMonthlyAdjusted` model, using `PeriodAdjustedQuote`.
+- `GlobalQuoteRequest` and `globalQuote` accept an optional `entitlement` (`.realtime` or `.delayed`, premium). It is not sent when `nil`.
 - `TimeSeriesDailyRequest` and `timeSeriesDaily` accept an optional `outputSize` (`.full` requires a premium key). It is not sent when `nil`.
 - `Entitlement` (`realtime`, `delayed`) and `YearMonth`, a validated `YYYY-MM` month.
 - `APIKeyModifier`, an `HTTPRequestModifier` that adds the `apikey` query parameter. It only sends the key to `www.alphavantage.co` and throws if the key is empty.
 
 ### Fixed
 - Dates from `GLOBAL_QUOTE`, `TIME_SERIES_DAILY`, `TIME_SERIES_WEEKLY` and `TIME_SERIES_MONTHLY` were parsed with the format `yyyy-mm-dd`, where `mm` is minutes, so every month decoded as January. They now use `yyyy-MM-dd`.
+- Number fields in `GlobalQuote`, `IntradayQuote` (daily, weekly, monthly and intraday bars), `TopGainersLosers.Ticker` and `SearchSymbol` silently decoded unparseable values as `0`. They now throw `DecodingError`. Number parsing also requires the whole string to be numeric: `Decimal(string:)` accepted `"12abc"` as 12 and `"1.2.3"` as 1.2, which affected the adjusted bar types too. Percentages must end in `%`.
+- `GlobalQuote.changePercent` was parsed with the device's locale, so in locales such as German or French `"0.2501%"` failed to parse and silently became `0`. It now uses `en_US_POSIX`.
 - Date formatters use the `en_US_POSIX` locale, so device settings such as a 12-hour clock or a non-Gregorian calendar can't break parsing.
 - Dates and timestamps are parsed in the market's time zone instead of the device's. Metadata `lastRefreshed` uses the response's `Time Zone`. `GlobalQuote.latestTradingDay`, which has no zone in the response, uses US/Eastern. Previously a device outside Eastern time got the wrong instant, and near midnight the wrong day.
 - `SearchSymbol.timeZone` was always the device's time zone, because Alpha Vantage sends fixed offsets such as `UTC-05` that `TimeZone(identifier:)` can't parse. It now parses `UTC±hh`, `UTC±h.h` and `UTC±hh:mm` offsets as well as named zones, and an unrecognised value throws `DecodingError`. Offsets are fixed and don't follow daylight saving time.
 - An unrecognised `Time Zone` falls back to US/Eastern instead of the device's zone, and an unparseable date now throws `DecodingError` instead of decoding.
 
 ### Changed
+- **Breaking:** `TopGainersLosers.Ticker.changePercentage` is now `Double` (percentage points, `"201.3333%"` is `201.3333`) instead of `Decimal`. Currency values are `Decimal` throughout; percentages and scores (`GlobalQuote.changePercent`, `SearchSymbol.matchScore`) are `Double`.
 - **Breaking:** Dropped the `get` prefix from the client methods: `globalQuote`, `timeSeriesIntraday`, `timeSeriesDaily`, `timeSeriesWeekly`, `timeSeriesMonthly`, `symbolSearch`, `globalMarketStatus` and `topGainersLosers`.
 - **Breaking:** Renamed the request types from `*Requestable` to `*Request` (for example `GlobalQuoteRequestable` is now `GlobalQuoteRequest`).
 - **Breaking:** `AlphaVantage` now gets its API key from an `APIKeyModifier` in `requestModifiers`. Removed `apiKey`, `apiKitQueryItem`, `init(session:)` and `init(apiKey:session:)`. Create an `APIKeyModifier` yourself and pass it to `init(session:requestModifiers:)`; the client no longer holds the key.

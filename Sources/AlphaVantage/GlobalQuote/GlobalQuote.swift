@@ -29,13 +29,8 @@ public struct GlobalQuote: Codable, Hashable, Sendable {
 	public let latestTradingDay: Date
 	public let previousClose: Decimal
 	public let change: Decimal
+	/// Change as a fraction of the previous close: `"0.2501%"` decodes as `0.002501`.
 	public let changePercent: Double
-
-	static var percentFormatter: NumberFormatter {
-		let formatter = NumberFormatter()
-		formatter.numberStyle = .percent
-		return formatter
-	}
 
 	public init(symbol: String, open: Decimal, high: Decimal, low: Decimal, price: Decimal, volume: Int64, latestTradingDay: Date,
 	            previousClose: Decimal, change: Decimal, changePercent: Double)
@@ -55,24 +50,16 @@ public struct GlobalQuote: Codable, Hashable, Sendable {
 	public init(from decoder: any Decoder) throws {
 		let container = try decoder.container(keyedBy: CodingKeys.self)
 		self.symbol = try container.decode(String.self, forKey: .symbol)
-		var valueString = try container.decode(String.self, forKey: .open)
-		self.open = Decimal(string: valueString) ?? .zero
-		valueString = try container.decode(String.self, forKey: .high)
-		self.high = Decimal(string: valueString) ?? .zero
-		valueString = try container.decode(String.self, forKey: .low)
-		self.low = Decimal(string: valueString) ?? .zero
-		valueString = try container.decode(String.self, forKey: .price)
-		self.price = Decimal(string: valueString) ?? .zero
-		valueString = try container.decode(String.self, forKey: .volume)
-		self.volume = Int64(valueString) ?? .zero
+		self.open = try container.decodeDecimalString(forKey: .open)
+		self.high = try container.decodeDecimalString(forKey: .high)
+		self.low = try container.decodeDecimalString(forKey: .low)
+		self.price = try container.decodeDecimalString(forKey: .price)
+		self.volume = try container.decodeInt64String(forKey: .volume)
 		// The quote names no time zone; Alpha Vantage reports trading days in US/Eastern.
 		self.latestTradingDay = try container.decodeMarketDate(forKey: .latestTradingDay, in: MarketDate.defaultTimeZone)
-		valueString = try container.decode(String.self, forKey: .previousClose)
-		self.previousClose = Decimal(string: valueString) ?? .zero
-		valueString = try container.decode(String.self, forKey: .change)
-		self.change = Decimal(string: valueString) ?? .zero
-		let changePercentString = try container.decode(String.self, forKey: .changePercent)
-		self.changePercent = Self.percentFormatter.number(from: changePercentString)?.doubleValue ?? 0.0
+		self.previousClose = try container.decodeDecimalString(forKey: .previousClose)
+		self.change = try container.decodeDecimalString(forKey: .change)
+		self.changePercent = (try container.decodePercentagePointsString(forKey: .changePercent) / 100).doubleValue
 	}
 
 	private enum CodingKeys: String, CodingKey {

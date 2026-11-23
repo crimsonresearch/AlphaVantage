@@ -40,8 +40,15 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		self.requestModifiers = requestModifiers
 	}
 
-	public func globalQuote(symbol: String) async throws -> GlobalQuote {
-		try await object(for: GlobalQuoteRequest(symbol: symbol))
+	/// Fetches the latest price and volume for one ticker.
+	///
+	/// - Parameters:
+	///   - symbol: Global ticker, for example `IBM` or `300135.SHZ`.
+	///   - entitlement: `.realtime` or `.delayed` US market data (premium). Left `nil`, end-of-day data.
+	/// - Returns: The decoded quote.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func globalQuote(symbol: String, entitlement: Entitlement? = nil) async throws -> GlobalQuote {
+		try await object(for: GlobalQuoteRequest(symbol: symbol, entitlement: entitlement))
 	}
 
 	/// Fetches intraday OHLCV bars. Optional parameters left `nil` are not sent; see

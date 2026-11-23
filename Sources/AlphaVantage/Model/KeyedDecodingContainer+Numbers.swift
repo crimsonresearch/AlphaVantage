@@ -1,18 +1,62 @@
 //
 //  KeyedDecodingContainer+Numbers.swift
 //
-//  Alpha Vantage sends numbers as strings ("224.4400"). These decode them strictly.
+//  Alpha Vantage sends numbers as strings ("224.4400", "0.2501%"). These decode them strictly:
+//  the whole string must be a number, so "12abc" or "1.2.3" fail instead of decoding as 12 or 1.2.
 //
 
 import Foundation
 
+enum NumberString {
+	private static let posix = Locale(identifier: "en_US_POSIX")
+
+	/// Parses a plain decimal string, or returns `nil` if any part of it is not a number.
+	///
+	/// Accepts an optional sign and digits with an optional fraction; no exponent, spaces or symbols.
+	static func decimal(_ string: String) -> Decimal? {
+		// A byte scan rather than a regex: this runs for every number in a response.
+		var bytes = string.utf8[...]
+		if let first = bytes.first, first == UInt8(ascii: "+") || first == UInt8(ascii: "-") {
+			bytes = bytes.dropFirst()
+		}
+		var digits = 0
+		var dots = 0
+		for byte in bytes {
+			switch byte {
+			case UInt8(ascii: "0") ... UInt8(ascii: "9"): digits += 1
+			case UInt8(ascii: "."): dots += 1
+			default: return nil
+			}
+		}
+		guard digits > 0, dots <= 1 else { return nil }
+		return Decimal(string: string, locale: posix)
+	}
+
+	/// Parses a percentage such as `"0.2501%"` into percentage points (`0.2501`).
+	/// The trailing `%` is required.
+	static func percentagePoints(_ string: String) -> Decimal? {
+		guard string.hasSuffix("%") else { return nil }
+		return decimal(String(string.dropLast()))
+	}
+}
+
+extension Decimal {
+	/// The nearest `Double`. For non-currency values such as percentages and scores.
+	///
+	/// Converts through the decimal string, because `NSDecimalNumber.doubleValue` is not correctly
+	/// rounded (`0.002501` would not equal the literal `0.002501`).
+	var doubleValue: Double {
+		Double(description) ?? NSDecimalNumber(decimal: self).doubleValue
+	}
+}
+
 extension KeyedDecodingContainer {
 	/// Decodes a number sent as a string at `key`.
 	///
-	/// - Throws: `DecodingError.dataCorrupted` if the value is not a number.
+	/// - Throws: `DecodingError.dataCorrupted` if the value is not entirely a number.
 	func decodeDecimalString(forKey key: Key) throws -> Decimal {
 		let string = try decode(String.self, forKey: key)
-		guard let value = Decimal(string: string, locale: Locale(identifier: "en_US_POSIX")) else {
+		guard let value = NumberString.decimal(string) else {
 			throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not a number: \(string)")
 		}
 		return value
@@ -20,11 +64,30 @@ extension KeyedDecodingContainer {
 
 	/// Decodes an integer sent as a string at `key`.
 	///
-	/// - Throws: `DecodingError.dataCorrupted` if the value is not an integer.
+	/// - Throws: `DecodingError.dataCorrupted` if the value is not entirely an integer.
 	func decodeInt64String(forKey key: Key) throws -> Int64 {
 		let string = try decode(String.self, forKey: key)
 		guard let value = Int64(string) else {
 			throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not an integer: \(string)")
+		}
+		return value
+	}
+
+	/// Decodes a non-currency number sent as a string at `key`, such as a score, as a `Double`.
+	/// Currency values must use ``decodeDecimalString(forKey:)``.
+	///
+	/// - Throws: `DecodingError.dataCorrupted` if the value is not entirely a number.
+	func decodeDoubleString(forKey key: Key) throws -> Double {
+		try decodeDecimalString(forKey: key).doubleValue
+	}
+
+	/// Decodes a percentage such as `"0.2501%"` at `key` into percentage points (`0.2501`).
+	///
+	/// - Throws: `DecodingError.dataCorrupted` if the value is not a number followed by `%`.
+	func decodePercentagePointsString(forKey key: Key) throws -> Decimal {
+		let string = try decode(String.self, forKey: key)
+		guard let value = NumberString.percentagePoints(string) else {
+			throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not a percentage: \(string)")
 		}
 		return value
 	}

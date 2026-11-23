@@ -23,16 +23,11 @@ public struct IntradayQuote: Codable, Hashable, Sendable {
 
 	public init(from decoder: any Decoder) throws {
 		let container = try decoder.container(keyedBy: CodingKeys.self)
-		var valueString = try container.decode(String.self, forKey: .open)
-		self.open = Decimal(string: valueString) ?? .zero
-		valueString = try container.decode(String.self, forKey: .high)
-		self.high = Decimal(string: valueString) ?? .zero
-		valueString = try container.decode(String.self, forKey: .low)
-		self.low = Decimal(string: valueString) ?? .zero
-		valueString = try container.decode(String.self, forKey: .close)
-		self.close = Decimal(string: valueString) ?? .zero
-		valueString = try container.decode(String.self, forKey: .volume)
-		self.volume = Int64(valueString) ?? .zero
+		self.open = try container.decodeDecimalString(forKey: .open)
+		self.high = try container.decodeDecimalString(forKey: .high)
+		self.low = try container.decodeDecimalString(forKey: .low)
+		self.close = try container.decodeDecimalString(forKey: .close)
+		self.volume = try container.decodeInt64String(forKey: .volume)
 	}
 
 	private enum CodingKeys: String, CodingKey {

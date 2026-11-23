@@ -25,10 +25,11 @@ public struct TopGainersLosers: Codable, Hashable, Sendable {
 		public let ticker: String
 		public let price: Decimal
 		public let changeAmount: Decimal
-		public let changePercentage: Decimal
+		/// Change in percentage points: `"201.3333%"` decodes as `201.3333`.
+		public let changePercentage: Double
 		public let volume: Int64
 
-		public init(ticker: String, price: Decimal, changeAmount: Decimal, changePercentage: Decimal, volume: Int64) {
+		public init(ticker: String, price: Decimal, changeAmount: Decimal, changePercentage: Double, volume: Int64) {
 			self.ticker = ticker
 			self.price = price
 			self.changeAmount = changeAmount
@@ -39,14 +40,10 @@ public struct TopGainersLosers: Codable, Hashable, Sendable {
 		public init(from decoder: any Decoder) throws {
 			let container = try decoder.container(keyedBy: CodingKeys.self)
 			self.ticker = try container.decode(String.self, forKey: .ticker)
-			var valueString = try container.decode(String.self, forKey: .price)
-			self.price = Decimal(string: valueString) ?? .zero
-			valueString = try container.decode(String.self, forKey: .changeAmount)
-			self.changeAmount = Decimal(string: valueString) ?? .zero
-			valueString = try container.decode(String.self, forKey: .changePercentage)
-			self.changePercentage = Decimal(string: valueString) ?? .zero
-			valueString = try container.decode(String.self, forKey: .volume)
-			self.volume = Int64(valueString) ?? .zero
+			self.price = try container.decodeDecimalString(forKey: .price)
+			self.changeAmount = try container.decodeDecimalString(forKey: .changeAmount)
+			self.changePercentage = try container.decodePercentagePointsString(forKey: .changePercentage).doubleValue
+			self.volume = try container.decodeInt64String(forKey: .volume)
 		}
 
 		private enum CodingKeys: String, CodingKey {

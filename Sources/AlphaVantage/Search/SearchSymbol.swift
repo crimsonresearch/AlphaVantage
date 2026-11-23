@@ -17,6 +17,7 @@ public struct SearchSymbol: Codable, Hashable, Sendable {
 	/// does not follow daylight saving time.
 	public let timeZone: TimeZone
 	public let currency: String
+	/// How well the symbol matches the search keywords, from `0` to `1`.
 	public let matchScore: Double
 
 	public init(symbol: String, name: String, type: String, region: String, marketOpen: String, marketClose: String, timeZone: TimeZone, currency: String, matchScore: Double) {
@@ -46,8 +47,7 @@ public struct SearchSymbol: Codable, Hashable, Sendable {
 		}
 		self.timeZone = timeZone
 		self.currency = try container.decode(String.self, forKey: .currency)
-		let valueString = try container.decode(String.self, forKey: .matchScore)
-		self.matchScore = Double(valueString) ?? .zero
+		self.matchScore = try container.decodeDoubleString(forKey: .matchScore)
 	}
 
 	private enum CodingKeys: String, CodingKey {
