@@ -107,6 +107,15 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		try await object(for: TimeSeriesMonthlyRequest(symbol: symbol))
 	}
 
+	/// Fetches monthly OHLCV with adjusted close and monthly dividends, covering 25+ years.
+	///
+	/// - Parameter symbol: Equity symbol, for example `IBM` or `TSCO.LON`.
+	/// - Returns: The decoded monthly adjusted time series.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func timeSeriesMonthlyAdjusted(symbol: String) async throws -> TimeSeriesMonthlyAdjusted {
+		try await object(for: TimeSeriesMonthlyAdjustedRequest(symbol: symbol))
+	}
+
 	public func symbolSearch(query: String) async throws -> [SearchSymbol] {
 		try await object(for: SymbolSearchRequest(query: query))
 	}

@@ -193,7 +193,7 @@ paths:
       tags:
         - "Core Stock"
       summary: "Monthly time series"
-      description: "Monthly OHLCV (last trading day of each month)."
+      description: "Monthly OHLCV (keyed by the last trading day of each month) for a global equity, covering 25+ years. Symbols include an exchange suffix outside the US, e.g. `TSCO.LON`."
       operationId: getTimeSeriesMonthly
       parameters:
         - "$ref": "#/components/parameters/symbol"
@@ -215,7 +215,7 @@ paths:
       tags:
         - "Core Stock"
       summary: "Monthly adjusted time series"
-      description: "Monthly OHLCV with adjusted close and dividend."
+      description: "Monthly OHLCV (keyed by the last trading day of each month) with adjusted close and monthly dividend, covering 25+ years. Always returns the full history. Symbols include an exchange suffix outside the US, e.g. `TSCO.LON`."
       operationId: getTimeSeriesMonthlyAdjusted
       parameters:
         - "$ref": "#/components/parameters/symbol"
