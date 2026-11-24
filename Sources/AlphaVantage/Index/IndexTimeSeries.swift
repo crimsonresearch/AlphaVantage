@@ -31,6 +31,9 @@ public struct IndexTimeSeries: Codable, Hashable, Sendable {
 }
 
 /// One data point of an ``IndexTimeSeries``. Index levels are `Decimal`. Indices report no volume.
+///
+/// Values come through exactly as Alpha Vantage reports them. A few historical bars are inconsistent
+/// (for example a VIX open below the low in 2004), so don't assume `low <= open <= high` for old data.
 public struct IndexBar: Codable, Hashable, Sendable {
 	/// The period's date, `YYYY-MM-DD`. For weekly and monthly data, the period's last trading day; the
 	/// current, incomplete period is dated by its latest trading day so far.

@@ -10,6 +10,8 @@
 //  trimmed the same way (oldest 1997-04-04).
 //  Fixture: https://www.alphavantage.co/query?function=INDEX_DATA&symbol=NDX&interval=weekly&apikey=demo (2026-11-23),
 //  trimmed the same way (oldest 2017-01-06: NDX has only ~10 years of history, 517 weeks).
+//  Fixture: https://www.alphavantage.co/query?function=INDEX_DATA&symbol=VIX&interval=weekly&apikey=demo (2026-11-23),
+//  trimmed the same way (oldest 1990-01-05: VIX has the longest history, 1926 weeks).
 //
 
 @testable import AlphaVantage
@@ -30,7 +32,8 @@ struct IndexDataTests {
 		return try IndexDataRequest(symbol: .dji, interval: .weekly).responseDataTransformer(data)
 	}
 
-	private static let fixtures = ["IndexDataDJIWeekly", "IndexDataSPXWeekly", "IndexDataCOMPWeekly", "IndexDataNDXWeekly"]
+	private static let fixtures = ["IndexDataDJIWeekly", "IndexDataSPXWeekly", "IndexDataCOMPWeekly", "IndexDataNDXWeekly",
+	                                      "IndexDataVIXWeekly"]
 
 	// MARK: - Request
 
@@ -132,6 +135,32 @@ struct IndexDataTests {
 		#expect(oldest.close == Decimal(string: "5007.08"))
 	}
 
+	@Test func decodesVIX() throws {
+		let series = try decodeFixture("IndexDataVIXWeekly")
+		#expect(series.symbol == .vix)
+		#expect(series.name == "Cboe Volatility Index")
+		#expect(series.interval == .weekly)
+		#expect(series.data.count == 61)
+		let current = try #require(series.data.first)
+		#expect(current.date == "2026-11-23")
+		#expect(current.open == Decimal(string: "31.38"))
+		#expect(current.high == Decimal(string: "35.08"))
+		#expect(current.low == Decimal(string: "15.39"))
+		#expect(current.close == Decimal(string: "26.62"))
+		let oldest = try #require(series.data.last)
+		#expect(oldest.date == "1990-01-05")
+		#expect(oldest.close == Decimal(string: "20.11"))
+	}
+
+	@Test func inconsistentSourceDataDecodesUnchanged() throws {
+		// The full VIX history has bars Alpha Vantage got wrong, e.g. an open below the low. Decoding
+		// checks format only, so these come through as-is rather than failing the whole series.
+		let data = Data(#"{"date": "2004-11-12", "open": "2.58", "high": "14.48", "low": "12.64", "close": "13.33"}"#.utf8)
+		let bar = try JSONDecoder().decode(IndexBar.self, from: data)
+		#expect(bar.open == Decimal(string: "2.58"))
+		#expect(bar.open < bar.low)
+	}
+
 	@Test func indicesCoverTheSameWeeks() throws {
 		// All trimmed fixtures keep the 60 most recent weeks, fetched the same day.
 		let dji = try decodeFixture().data.prefix(60).map(\.date)
@@ -149,7 +178,8 @@ struct IndexDataTests {
 	@Test(arguments: fixtures)
 	func completedWeeksEndOnLastTradingDay(fixture: String) throws {
 		// Friday, or Thursday when Friday is a market holiday (e.g. Good Friday). The first bar is the
-		// current, incomplete week.
+		// current, incomplete week. Not universal: the full VIX history has a week ending Monday
+		// 2001-09-10, when markets closed after 9/11; the trimmed fixtures don't reach back that far.
 		var calendar = Calendar(identifier: .gregorian)
 		calendar.timeZone = .gmt
 		let parser = DateFormatter()
