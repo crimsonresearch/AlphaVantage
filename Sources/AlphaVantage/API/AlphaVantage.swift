@@ -94,6 +94,17 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		try await object(for: RealtimeBulkQuotesRequest(symbols: symbols))
 	}
 
+	/// Fetches daily, weekly or monthly OHLC history for a market index. Premium.
+	///
+	/// - Parameters:
+	///   - symbol: The index, for example `.dji` or `.spx`.
+	///   - interval: Time between data points.
+	/// - Returns: The index time series, most recent first.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func indexData(symbol: MarketIndex, interval: IndexInterval) async throws -> IndexTimeSeries {
+		try await object(for: IndexDataRequest(symbol: symbol, interval: interval))
+	}
+
 	/// Fetches top-of-book bid and ask for up to 100 US-traded symbols, including extended hours. Premium.
 	///
 	/// - Parameter symbols: 1 to 100 symbols, for example `["MSFT", "AAPL", "IBM"]`.

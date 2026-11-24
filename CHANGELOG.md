@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 - `TimeSeriesIntradayRequest` and `timeSeriesIntraday` accept the optional `adjusted`, `extendedHours`, `month`, `outputSize` and `entitlement` parameters. Parameters left `nil` are not sent. Existing calls are unchanged.
+- `INDEX_DATA` (premium): `IndexDataRequest`, `indexData(symbol:interval:)`, the `IndexTimeSeries` and `IndexBar` models, `IndexInterval` (`daily`, `weekly`, `monthly`) and `MarketIndex`, with constants for `DJI`, `SPX`, `COMP`, `NDX`, `VIX` and `RUT` and support for any other catalog symbol.
 - `REALTIME_BULK_BID_ASK_PRICES` (premium): `RealtimeBulkBidAskRequest`, `realtimeBulkBidAsk(symbols:)` and the `RealtimeBidAsk` model (bid and ask price and size, plus `spread`). Same 1–100 symbol validation as bulk quotes.
 - `REALTIME_BULK_QUOTES` (premium): `RealtimeBulkQuotesRequest`, `realtimeBulkQuotes(symbols:)` and the `RealtimeBulkQuote` model, with optional extended-hours fields. The request throws `AlphaVantageError.invalid` for an empty list, more than 100 symbols, or a symbol that is empty or contains a comma, instead of letting Alpha Vantage silently drop symbols past the 100th.
 - `TIME_SERIES_DAILY_ADJUSTED` (premium): `TimeSeriesDailyAdjustedRequest`, `timeSeriesDailyAdjusted(symbol:outputSize:entitlement:)`, and the `TimeSeriesDailyAdjusted` and `DailyAdjustedQuote` models with adjusted close, dividend amount and split coefficient.
@@ -27,7 +28,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 - **Breaking:** `GlobalMarketStatus.Market.marketType` is now the enum `MarketType` (`.equity`, `.forex`, `.cryptocurrency`) and `currentStatus` is the enum `Status` (`.open`, `.closed`), instead of `String`. A new `isOpen` property is `true` when the venue is open. Decoding throws for a value the enums don't know.
-- **Breaking:** `Function` has new cases, `realtimeBulkQuotes` and `realtimeBulkBidAskPrices`. Exhaustive `switch` statements over `Function` need to handle them.
+- **Breaking:** `Function` has new cases, `realtimeBulkQuotes`, `realtimeBulkBidAskPrices` and `indexData`. Exhaustive `switch` statements over `Function` need to handle them.
 - **Breaking:** `TopGainersLosers.Ticker.changePercentage` is now `Double` (percentage points, `"201.3333%"` is `201.3333`) instead of `Decimal`. Currency values are `Decimal` throughout; percentages and scores (`GlobalQuote.changePercent`, `SearchSymbol.matchScore`) are `Double`.
 - **Breaking:** Dropped the `get` prefix from the client methods: `globalQuote`, `timeSeriesIntraday`, `timeSeriesDaily`, `timeSeriesWeekly`, `timeSeriesMonthly`, `symbolSearch`, `globalMarketStatus` and `topGainersLosers`.
 - **Breaking:** Renamed the request types from `*Requestable` to `*Request` (for example `GlobalQuoteRequestable` is now `GlobalQuoteRequest`).

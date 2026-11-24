@@ -41,6 +41,16 @@
         }
       }
     },
+    "function_index_data" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Index Data"
+          }
+        }
+      }
+    },
     "function_market_status" : {
       "localizations" : {
         "en" : {

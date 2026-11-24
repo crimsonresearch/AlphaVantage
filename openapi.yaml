@@ -371,20 +371,20 @@ paths:
       tags:
         - "Index Data"
       summary: "Index time series"
-      description: "Daily/weekly/monthly history for a market index.\n\n**Premium endpoint.**"
+      description: "Decades of daily, weekly or monthly open, high, low, close (OHLC) history for a market index, most recent first. Weekly and monthly points are dated by the period's last trading day; the current period by its latest trading day so far. Indices report no volume.\n\n**Premium endpoint.**"
       operationId: getIndexData
       parameters:
         - name: symbol
           in: query
           required: true
-          description: "Index symbol, e.g. `SPX`, `DJI`, `COMP`, `NDX`, `VIX`, `RUT`. See INDEX_CATALOG."
+          description: "Index symbol, e.g. `DJI` (Dow Jones Industrial Average), `SPX` (S&P 500), `COMP` (Nasdaq Composite), `NDX` (Nasdaq-100), `VIX`, `RUT` (Russell 2000). See INDEX_CATALOG for others."
           schema:
             type: string
-          example: SPX
+          example: DJI
         - name: interval
           in: query
           required: true
-          description: "Time interval."
+          description: "Time interval between two consecutive data points."
           schema:
             type: string
             enum:
@@ -399,7 +399,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/IndexTimeSeries"
                   - "$ref": "#/components/schemas/ErrorMessage"
             text/csv:
               schema:
@@ -4575,6 +4575,48 @@ components:
       required:
         - data
       description: "Shape taken from the documented demo response, whose sample data Alpha Vantage labels illustrative."
+      additionalProperties: true
+    IndexTimeSeries:
+      type: object
+      properties:
+        symbol:
+          type: string
+        name:
+          type: string
+        interval:
+          type: string
+          enum:
+            - daily
+            - weekly
+            - monthly
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              date:
+                type: string
+                format: date
+              open:
+                type: string
+              high:
+                type: string
+              low:
+                type: string
+              close:
+                type: string
+            required:
+              - date
+              - open
+              - high
+              - low
+              - close
+            additionalProperties: true
+      required:
+        - symbol
+        - name
+        - interval
+        - data
       additionalProperties: true
     GenericObject:
       type: object
