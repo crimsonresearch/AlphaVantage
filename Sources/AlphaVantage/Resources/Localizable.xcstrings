@@ -51,6 +51,16 @@
         }
       }
     },
+    "function_historical_options" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historical Options"
+          }
+        }
+      }
+    },
     "function_index_catalog" : {
       "localizations" : {
         "en" : {

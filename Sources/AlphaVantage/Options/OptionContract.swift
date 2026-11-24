@@ -10,10 +10,10 @@ public enum OptionType: String, Codable, Hashable, CaseIterable, Sendable {
 	case put
 }
 
-/// One US option contract from an options chain (`REALTIME_OPTIONS`).
+/// One US option contract from an options chain (`REALTIME_OPTIONS` or `HISTORICAL_OPTIONS`).
 ///
-/// Prices are `Decimal`. Implied volatility and greeks are `Double` and are present only when greeks are
-/// requested.
+/// Prices are `Decimal`. Implied volatility and greeks are `Double`: historical chains always include them,
+/// realtime chains only when greeks are requested.
 public struct OptionContract: Codable, Hashable, Sendable {
 	/// OCC contract ID, for example `IBM270115C00390000`.
 	public let contractID: String

@@ -474,17 +474,18 @@ paths:
       tags:
         - Options
       summary: "Historical options chain"
-      description: "Full historical options chain with IV and greeks, since 2008-01-01.\n\n**Premium endpoint.**"
+      description: "Full options chain for a symbol on one trading day, covering 15+ years (since 2008-01-01). Implied volatility and greeks are always included. Sorted by expiration date, then by strike from low to high. Same contract shape as REALTIME_OPTIONS with greeks.\n\n**Premium endpoint.**"
       operationId: getHistoricalOptions
       parameters:
         - "$ref": "#/components/parameters/symbol"
         - name: date
           in: query
           required: false
-          description: "Trading date (`YYYY-MM-DD`); defaults to the previous session."
+          description: "Trading date (`YYYY-MM-DD`, from 2008-01-01); defaults to the previous session."
           schema:
             type: string
             format: date
+          example: "2017-11-15"
         - name: contract
           in: query
           required: false
@@ -506,7 +507,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/OptionsChain"
                   - "$ref": "#/components/schemas/ErrorMessage"
             text/csv:
               schema:

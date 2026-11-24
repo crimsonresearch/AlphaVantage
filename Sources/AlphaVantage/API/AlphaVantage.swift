@@ -113,6 +113,21 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		                                             expiration: expiration))
 	}
 
+	/// Fetches the full options chain for a symbol on one trading day, with implied volatility and greeks. Premium.
+	///
+	/// - Parameters:
+	///   - symbol: Underlying equity, for example `IBM`.
+	///   - date: Trading day, from 2008-01-01. `nil` returns the previous trading session.
+	///   - contract: One OCC contract ID instead of the whole chain.
+	///   - expiration: Only contracts expiring on this day.
+	/// - Returns: The contracts, sorted by expiration and then strike.
+	/// - Throws: `AlphaVantageError.invalid` for a date before 2008-01-01 or an empty `contract`, or network,
+	///   HTTP or decoding errors.
+	public func historicalOptions(symbol: String, date: MarketDay? = nil, contract: String? = nil,
+	                              expiration: MarketDay? = nil) async throws -> [OptionContract] {
+		try await object(for: HistoricalOptionsRequest(symbol: symbol, date: date, contract: contract, expiration: expiration))
+	}
+
 	/// Fetches realtime put-call ratios for a symbol's whole option chain and per expiration date.
 	///
 	/// - Parameter symbol: Underlying equity, for example `IBM`.
