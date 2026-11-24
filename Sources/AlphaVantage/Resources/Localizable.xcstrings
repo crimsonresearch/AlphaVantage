@@ -121,6 +121,16 @@
         }
       }
     },
+    "function_realtime_volume_open_interest_ratio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Realtime Volume-to-Open-Interest Ratio"
+          }
+        }
+      }
+    },
     "function_realtime_put_call_ratio" : {
       "localizations" : {
         "en" : {

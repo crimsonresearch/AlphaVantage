@@ -535,10 +535,16 @@ paths:
       tags:
         - Options
       summary: "Realtime volume/open-interest ratio"
-      description: "Realtime options volume to open interest ratio."
+      description: "Realtime volume-to-open-interest ratio for every contract in the option chain, sorted by expiration then strike. A high ratio suggests heavy trading relative to existing positions; a low ratio, positions mostly held. The ratio is `null` when there is none, typically for contracts without open interest (about a quarter of the NVDA demo chain). The full chain is large: about 4,750 contracts, 1.4 MB, for NVDA."
       operationId: getRealtimeVolumeOpenInterestRatio
       parameters:
-        - "$ref": "#/components/parameters/symbol"
+        - name: symbol
+          in: query
+          required: true
+          description: "Underlying equity, e.g. `NVDA`."
+          schema:
+            type: string
+          example: NVDA
       responses:
         "200":
           description: "Success. Errors and rate-limit notices are also returned with HTTP 200 (see `ErrorMessage`)."
@@ -546,7 +552,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/VolumeOpenInterestRatio"
                   - "$ref": "#/components/schemas/ErrorMessage"
   "/query?function=HISTORICAL_PUT_CALL_RATIO":
     get:
@@ -4738,6 +4744,52 @@ components:
         - symbol
         - put_call_ratio_full_chain
         - put_call_ratio_by_expiration
+      additionalProperties: true
+    VolumeOpenInterestRatio:
+      type: object
+      properties:
+        symbol:
+          type: string
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              contractID:
+                type: string
+                description: "OCC contract ID, e.g. `NVDA261123C00085000`."
+              symbol:
+                type: string
+              expiration:
+                type: string
+                format: date
+              strike:
+                type: string
+              type:
+                type: string
+                enum:
+                  - call
+                  - put
+              date:
+                type: string
+                format: date
+              volume_open_interest_ratio:
+                type:
+                  - string
+                  - "null"
+                description: "e.g. `1.63157895`; `null` when none."
+            required:
+              - contractID
+              - symbol
+              - expiration
+              - strike
+              - type
+              - date
+              - volume_open_interest_ratio
+            additionalProperties: true
+      required:
+        - symbol
+        - data
       additionalProperties: true
     GenericObject:
       type: object

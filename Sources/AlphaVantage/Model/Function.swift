@@ -21,6 +21,7 @@ public enum Function: String, Hashable, CaseIterable, Sendable, Codable {
 	case indexCatalog = "INDEX_CATALOG"
 	case realtimeOptions = "REALTIME_OPTIONS"
 	case realtimePutCallRatio = "REALTIME_PUT_CALL_RATIO"
+	case realtimeVolumeOpenInterestRatio = "REALTIME_VOLUME_OPEN_INTEREST_RATIO"
 	case search = "SYMBOL_SEARCH"
 	case marketStatus = "MARKET_STATUS"
 	case newsSentiment = "NEWS_SENTIMENT"
@@ -58,6 +59,8 @@ extension Function: CustomStringConvertible {
 			String(localized: "function_realtime_options", bundle: .module)
 		case .realtimePutCallRatio:
 			String(localized: "function_realtime_put_call_ratio", bundle: .module)
+		case .realtimeVolumeOpenInterestRatio:
+			String(localized: "function_realtime_volume_open_interest_ratio", bundle: .module)
 		case .search:
 			String(localized: "function_search", bundle: .module)
 		case .marketStatus:

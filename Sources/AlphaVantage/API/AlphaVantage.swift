@@ -122,6 +122,15 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		try await object(for: RealtimePutCallRatioRequest(symbol: symbol))
 	}
 
+	/// Fetches the realtime volume-to-open-interest ratio for every contract in a symbol's option chain.
+	///
+	/// - Parameter symbol: Underlying equity, for example `NVDA`.
+	/// - Returns: One ratio per contract, sorted by expiration and then strike. A ratio is `nil` when none is reported.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func realtimeVolumeOpenInterestRatio(symbol: String) async throws -> VolumeOpenInterestRatio {
+		try await object(for: RealtimeVolumeOpenInterestRatioRequest(symbol: symbol))
+	}
+
 	/// Fetches every index symbol ``indexData(symbol:interval:)`` supports, with its long-form name.
 	///
 	/// - Returns: Index symbol to name. Names are exactly as Alpha Vantage sends them; no order is implied.

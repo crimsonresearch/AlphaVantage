@@ -23,14 +23,13 @@ public struct MarketDay: Hashable, Sendable, Comparable, Codable, CustomStringCo
 	///   - day: Day of the month.
 	/// - Returns: `nil` if the date doesn't exist, for example February 30.
 	public init?(year: Int, month: Int, day: Int) {
-		guard (1000 ... 9999).contains(year), (1 ... 12).contains(month), (1 ... 31).contains(day) else {
+		// Gregorian arithmetic rather than a Calendar: this runs for every date in large option chains.
+		guard (1000 ... 9999).contains(year), (1 ... 12).contains(month) else {
 			return nil
 		}
-		var calendar = Calendar(identifier: .gregorian)
-		calendar.timeZone = .gmt
-		guard let date = calendar.date(from: DateComponents(year: year, month: month, day: day)),
-		      calendar.dateComponents([.year, .month, .day], from: date) == DateComponents(year: year, month: month, day: day)
-		else {
+		let isLeapYear = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0
+		let daysInMonth = [31, isLeapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1]
+		guard (1 ... daysInMonth).contains(day) else {
 			return nil
 		}
 		self.year = year
