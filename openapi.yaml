@@ -410,7 +410,7 @@ paths:
       tags:
         - "Index Data"
       summary: "Index catalog"
-      description: "List of supported index symbols and names.\n\n**Premium endpoint.**"
+      description: "Full list of index symbols supported by INDEX_DATA, as one object mapping each symbol to its long-form name (327 entries as of 2026-11). Names match INDEX_DATA's `name`; a few contain stray spaces."
       operationId: getIndexCatalog
       parameters:
         - "$ref": "#/components/parameters/datatype"
@@ -421,12 +421,11 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/IndexCatalog"
                   - "$ref": "#/components/schemas/ErrorMessage"
             text/csv:
               schema:
                 type: string
-      x-premium: true
   "/query?function=REALTIME_OPTIONS":
     get:
       tags:
@@ -4618,6 +4617,11 @@ components:
         - interval
         - data
       additionalProperties: true
+    IndexCatalog:
+      type: object
+      additionalProperties:
+        type: string
+      description: "Index symbol to long-form name, e.g. `\"DJI\": \"Dow Jones Industrial Average\"`."
     GenericObject:
       type: object
       additionalProperties: true

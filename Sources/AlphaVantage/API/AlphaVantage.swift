@@ -22,8 +22,9 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 	/// Modifiers applied to every outgoing request, in order.
 	public let requestModifiers: [any HTTPRequestModifier]
 
-	/// Interceptors applied to every response. None by default.
-	public var interceptors: [any HTTPInterceptor] { [] }
+	/// Interceptors applied to every response. The first is always an ``AlphaVantageNoticeInterceptor``,
+	/// which turns Alpha Vantage's error and rate-limit notices into ``AlphaVantageError``.
+	public let interceptors: [any HTTPInterceptor]
 
 	/// Retry policy for failed requests. `nil` disables retries.
 	public var retryPolicy: RetryPolicy? { nil }
@@ -35,9 +36,12 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 	///   - requestModifiers: Modifiers applied to every request, in order. Include an
 	///     ``APIKeyModifier``; without one, requests are sent without an API key and
 	///     Alpha Vantage rejects them.
-	public init(session: URLSession = .shared, requestModifiers: [any HTTPRequestModifier]) {
+	///   - interceptors: Additional response interceptors, applied after the notice interceptor.
+	public init(session: URLSession = .shared, requestModifiers: [any HTTPRequestModifier],
+	            interceptors: [any HTTPInterceptor] = []) {
 		self.session = session
 		self.requestModifiers = requestModifiers
+		self.interceptors = [AlphaVantageNoticeInterceptor()] + interceptors
 	}
 
 	/// Fetches the latest price and volume for one ticker.
@@ -92,6 +96,14 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 	///   decoding errors.
 	public func realtimeBulkQuotes(symbols: [String]) async throws -> [RealtimeBulkQuote] {
 		try await object(for: RealtimeBulkQuotesRequest(symbols: symbols))
+	}
+
+	/// Fetches every index symbol ``indexData(symbol:interval:)`` supports, with its long-form name.
+	///
+	/// - Returns: Index symbol to name. Names are exactly as Alpha Vantage sends them; no order is implied.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func indexCatalog() async throws -> [MarketIndex: String] {
+		try await object(for: IndexCatalogRequest())
 	}
 
 	/// Fetches daily, weekly or monthly OHLC history for a market index. Premium.

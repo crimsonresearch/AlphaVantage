@@ -11,6 +11,16 @@
         }
       }
     },
+    "error_message" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alpha Vantage error"
+          }
+        }
+      }
+    },
     "function_daily_adjusted_time_series" : {
       "localizations" : {
         "en" : {
@@ -37,6 +47,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Intraday time series"
+          }
+        }
+      }
+    },
+    "function_index_catalog" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Index Catalog"
           }
         }
       }
@@ -207,6 +227,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "60 min"
+          }
+        }
+      }
+    },
+    "information" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alpha Vantage notice"
           }
         }
       }

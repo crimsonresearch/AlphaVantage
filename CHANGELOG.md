@@ -5,7 +5,10 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- Alpha Vantage's error, rate-limit and premium notices (`{"Error Message": ...}`, `{"Information": ...}`, `{"Note": ...}`, sent with HTTP 200) now throw `AlphaVantageError.errorMessage` or `.information` carrying the message, from every client method. Previously they surfaced as a generic `DecodingError`. This is done by `AlphaVantageNoticeInterceptor`, which `AlphaVantage` always installs first.
+- `AlphaVantage.init(session:requestModifiers:interceptors:)` accepts additional response interceptors, applied after the notice interceptor.
 - `TimeSeriesIntradayRequest` and `timeSeriesIntraday` accept the optional `adjusted`, `extendedHours`, `month`, `outputSize` and `entitlement` parameters. Parameters left `nil` are not sent. Existing calls are unchanged.
+- `INDEX_CATALOG`: `IndexCatalogRequest` and `indexCatalog()`, returning every supported index symbol mapped to its long-form name (`[MarketIndex: String]`). An error or rate-limit notice throws `AlphaVantageError` with its message even when the transformer is used directly, since it would otherwise decode as a one-entry catalog.
 - `INDEX_DATA` (premium): `IndexDataRequest`, `indexData(symbol:interval:)`, the `IndexTimeSeries` and `IndexBar` models, `IndexInterval` (`daily`, `weekly`, `monthly`) and `MarketIndex`, with constants for `DJI`, `SPX`, `COMP`, `NDX`, `VIX` and `RUT` and support for any other catalog symbol.
 - `REALTIME_BULK_BID_ASK_PRICES` (premium): `RealtimeBulkBidAskRequest`, `realtimeBulkBidAsk(symbols:)` and the `RealtimeBidAsk` model (bid and ask price and size, plus `spread`). Same 1–100 symbol validation as bulk quotes.
 - `REALTIME_BULK_QUOTES` (premium): `RealtimeBulkQuotesRequest`, `realtimeBulkQuotes(symbols:)` and the `RealtimeBulkQuote` model, with optional extended-hours fields. The request throws `AlphaVantageError.invalid` for an empty list, more than 100 symbols, or a symbol that is empty or contains a comma, instead of letting Alpha Vantage silently drop symbols past the 100th.
@@ -27,8 +30,9 @@ All notable changes to this project will be documented in this file.
 - An unrecognised `Time Zone` falls back to US/Eastern instead of the device's zone, and an unparseable date now throws `DecodingError` instead of decoding.
 
 ### Changed
+- **Breaking:** `AlphaVantageError` has new cases, `errorMessage(String)` and `information(String)`. Exhaustive `switch` statements over it need to handle them.
 - **Breaking:** `GlobalMarketStatus.Market.marketType` is now the enum `MarketType` (`.equity`, `.forex`, `.cryptocurrency`) and `currentStatus` is the enum `Status` (`.open`, `.closed`), instead of `String`. A new `isOpen` property is `true` when the venue is open. Decoding throws for a value the enums don't know.
-- **Breaking:** `Function` has new cases, `realtimeBulkQuotes`, `realtimeBulkBidAskPrices` and `indexData`. Exhaustive `switch` statements over `Function` need to handle them.
+- **Breaking:** `Function` has new cases, `realtimeBulkQuotes`, `realtimeBulkBidAskPrices`, `indexData` and `indexCatalog`. Exhaustive `switch` statements over `Function` need to handle them.
 - **Breaking:** `TopGainersLosers.Ticker.changePercentage` is now `Double` (percentage points, `"201.3333%"` is `201.3333`) instead of `Decimal`. Currency values are `Decimal` throughout; percentages and scores (`GlobalQuote.changePercent`, `SearchSymbol.matchScore`) are `Double`.
 - **Breaking:** Dropped the `get` prefix from the client methods: `globalQuote`, `timeSeriesIntraday`, `timeSeriesDaily`, `timeSeriesWeekly`, `timeSeriesMonthly`, `symbolSearch`, `globalMarketStatus` and `topGainersLosers`.
 - **Breaking:** Renamed the request types from `*Requestable` to `*Request` (for example `GlobalQuoteRequestable` is now `GlobalQuoteRequest`).
