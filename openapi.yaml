@@ -618,7 +618,7 @@ paths:
       tags:
         - "Alpha Intelligence"
       summary: "News and sentiment"
-      description: "Live and historical market news with sentiment scores."
+      description: "Live and historical market news and sentiment from premier outlets, covering stocks, crypto, forex and topics such as fiscal policy, M&A and IPOs. `time_published` is `YYYYMMDDTHHMMSS` in UTC. Topics in the response use either the query value (`retail_wholesale`) or a display name (`Retail & Wholesale`), depending on the article. `overall_sentiment_score` is a JSON number; other scores are strings. `banner_image` can be `null`."
       operationId: getNewsSentiment
       parameters:
         - name: tickers
@@ -638,7 +638,7 @@ paths:
         - name: time_from
           in: query
           required: false
-          description: "Start time, `YYYYMMDDTHHMM`."
+          description: "Start time, `YYYYMMDDTHHMM` in UTC."
           schema:
             type: string
             pattern: "^\\d{8}T\\d{4}$"
@@ -646,7 +646,7 @@ paths:
         - name: time_to
           in: query
           required: false
-          description: "End time, `YYYYMMDDTHHMM`. Defaults to now."
+          description: "End time, `YYYYMMDDTHHMM` in UTC. Defaults to now."
           schema:
             type: string
             pattern: "^\\d{8}T\\d{4}$"
@@ -664,7 +664,7 @@ paths:
         - name: limit
           in: query
           required: false
-          description: "Maximum number of results (up to 1000)."
+          description: "Maximum number of results (up to 1000). Fewer are returned when fewer match."
           schema:
             type: integer
             default: 50

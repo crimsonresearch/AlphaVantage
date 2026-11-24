@@ -168,6 +168,23 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		try await object(for: HistoricalVolumeOpenInterestRatioRequest(symbol: symbol, date: date))
 	}
 
+	/// Fetches live and historical market news with sentiment. Premium.
+	///
+	/// - Parameters:
+	///   - tickers: Only articles mentioning all of these, for example `["COIN", "CRYPTO:BTC", "FOREX:USD"]`.
+	///   - topics: Only articles covering all of these topics.
+	///   - timeFrom: Only articles published at or after this time (UTC, to the minute).
+	///   - timeTo: Only articles published at or before this time.
+	///   - sort: Result order; Alpha Vantage defaults to latest first.
+	///   - limit: Most articles, `1` to `1000`; Alpha Vantage defaults to `50`.
+	/// - Returns: The matching articles.
+	/// - Throws: `AlphaVantageError.invalid` for invalid parameters, or network, HTTP or decoding errors.
+	public func newsSentiment(tickers: [String]? = nil, topics: [NewsTopics]? = nil, timeFrom: Date? = nil,
+	                          timeTo: Date? = nil, sort: NewsSort? = nil, limit: Int? = nil) async throws -> NewsSentiment {
+		try await object(for: NewsSentimentRequest(tickers: tickers, topics: topics, timeFrom: timeFrom, timeTo: timeTo,
+		                                           sort: sort, limit: limit))
+	}
+
 	/// Fetches every index symbol ``indexData(symbol:interval:)`` supports, with its long-form name.
 	///
 	/// - Returns: Index symbol to name. Names are exactly as Alpha Vantage sends them; no order is implied.
