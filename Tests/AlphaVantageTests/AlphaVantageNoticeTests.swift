@@ -113,6 +113,7 @@ struct AlphaVantageNoticeTests {
 		("historicalPutCallRatio", { _ = try await $0.historicalPutCallRatio(symbol: "IBM") }),
 		("historicalVolumeOpenInterestRatio", { _ = try await $0.historicalVolumeOpenInterestRatio(symbol: "NVDA") }),
 		("newsSentiment", { _ = try await $0.newsSentiment(tickers: ["AAPL"]) }),
+		("earningsCallTranscript", { _ = try await $0.earningsCallTranscript(symbol: "IBM", quarter: FiscalQuarter("2024Q1")!) }),
 	]
 
 	private func respond(_ body: Data, identifier: String) async throws {

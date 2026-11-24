@@ -25,6 +25,7 @@ public enum Function: String, Hashable, CaseIterable, Sendable, Codable {
 	case historicalOptions = "HISTORICAL_OPTIONS"
 	case historicalPutCallRatio = "HISTORICAL_PUT_CALL_RATIO"
 	case historicalVolumeOpenInterestRatio = "HISTORICAL_VOLUME_OPEN_INTEREST_RATIO"
+	case earningsCallTranscript = "EARNINGS_CALL_TRANSCRIPT"
 	case search = "SYMBOL_SEARCH"
 	case marketStatus = "MARKET_STATUS"
 	case newsSentiment = "NEWS_SENTIMENT"
@@ -70,6 +71,8 @@ extension Function: CustomStringConvertible {
 			String(localized: "function_historical_put_call_ratio", bundle: .module)
 		case .historicalVolumeOpenInterestRatio:
 			String(localized: "function_historical_volume_open_interest_ratio", bundle: .module)
+		case .earningsCallTranscript:
+			String(localized: "function_earnings_call_transcript", bundle: .module)
 		case .search:
 			String(localized: "function_search", bundle: .module)
 		case .marketStatus:

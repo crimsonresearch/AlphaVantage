@@ -51,6 +51,16 @@
         }
       }
     },
+    "function_earnings_call_transcript" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earnings Call Transcript"
+          }
+        }
+      }
+    },
     "function_historical_options" : {
       "localizations" : {
         "en" : {

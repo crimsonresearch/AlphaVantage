@@ -185,6 +185,17 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		                                           sort: sort, limit: limit))
 	}
 
+	/// Fetches a company's earnings call transcript for one fiscal quarter, with turn-by-turn sentiment.
+	///
+	/// - Parameters:
+	///   - symbol: Company symbol, for example `IBM`.
+	///   - quarter: Fiscal quarter, from 2010Q1.
+	/// - Returns: The transcript, turns in order.
+	/// - Throws: `AlphaVantageError.invalid` for a quarter before 2010Q1, or network, HTTP or decoding errors.
+	public func earningsCallTranscript(symbol: String, quarter: FiscalQuarter) async throws -> EarningsCallTranscript {
+		try await object(for: EarningsCallTranscriptRequest(symbol: symbol, quarter: quarter))
+	}
+
 	/// Fetches every index symbol ``indexData(symbol:interval:)`` supports, with its long-form name.
 	///
 	/// - Returns: Index symbol to name. Names are exactly as Alpha Vantage sends them; no order is implied.

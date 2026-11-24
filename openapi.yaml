@@ -684,14 +684,14 @@ paths:
       tags:
         - "Alpha Intelligence"
       summary: "Earnings call transcript"
-      description: "Earnings call transcript with sentiment, since 2010Q1."
+      description: "A company's earnings call transcript for one fiscal quarter, covering 15+ years (since 2010Q1), with turn-by-turn sentiment. The documentation calls the quarter format `YYYYQM`, but it is `YYYYQn` (e.g. `2024Q1`)."
       operationId: getEarningsCallTranscript
       parameters:
         - "$ref": "#/components/parameters/symbol"
         - name: quarter
           in: query
           required: true
-          description: "Fiscal quarter, `YYYYQn`, e.g. `2024Q1`."
+          description: "Fiscal quarter, `YYYYQn`, e.g. `2024Q1`, from 2010Q1."
           schema:
             type: string
             pattern: "^\\d{4}Q[1-4]$"
@@ -703,7 +703,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/EarningsCallTranscript"
                   - "$ref": "#/components/schemas/ErrorMessage"
   "/query?function=TOP_GAINERS_LOSERS":
     get:
@@ -4821,6 +4821,40 @@ components:
       required:
         - symbol
         - data
+      additionalProperties: true
+    EarningsCallTranscript:
+      type: object
+      properties:
+        symbol:
+          type: string
+        quarter:
+          type: string
+          pattern: "^\\d{4}Q[1-4]$"
+        transcript:
+          type: array
+          items:
+            type: object
+            properties:
+              speaker:
+                type: string
+              title:
+                type: string
+                description: "Role, e.g. `CEO`, `CFO`, `Analyst`, `Operator`."
+              content:
+                type: string
+              sentiment:
+                type: string
+                description: "Sentiment score, e.g. `0.6`."
+            required:
+              - speaker
+              - title
+              - content
+              - sentiment
+            additionalProperties: true
+      required:
+        - symbol
+        - quarter
+        - transcript
       additionalProperties: true
     GenericObject:
       type: object
