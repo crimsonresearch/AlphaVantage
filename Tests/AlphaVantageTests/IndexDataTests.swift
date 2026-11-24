@@ -12,6 +12,8 @@
 //  trimmed the same way (oldest 2017-01-06: NDX has only ~10 years of history, 517 weeks).
 //  Fixture: https://www.alphavantage.co/query?function=INDEX_DATA&symbol=VIX&interval=weekly&apikey=demo (2026-11-23),
 //  trimmed the same way (oldest 1990-01-05: VIX has the longest history, 1926 weeks).
+//  Fixture: https://www.alphavantage.co/query?function=INDEX_DATA&symbol=RUT&interval=weekly&apikey=demo (2026-11-23),
+//  trimmed the same way (oldest 2017-01-06, like NDX: 517 weeks).
 //
 
 @testable import AlphaVantage
@@ -33,7 +35,7 @@ struct IndexDataTests {
 	}
 
 	private static let fixtures = ["IndexDataDJIWeekly", "IndexDataSPXWeekly", "IndexDataCOMPWeekly", "IndexDataNDXWeekly",
-	                                      "IndexDataVIXWeekly"]
+	                                      "IndexDataVIXWeekly", "IndexDataRUTWeekly"]
 
 	// MARK: - Request
 
@@ -150,6 +152,28 @@ struct IndexDataTests {
 		let oldest = try #require(series.data.last)
 		#expect(oldest.date == "1990-01-05")
 		#expect(oldest.close == Decimal(string: "20.11"))
+	}
+
+	@Test func decodesRUT() throws {
+		let series = try decodeFixture("IndexDataRUTWeekly")
+		#expect(series.symbol == .rut)
+		#expect(series.name == "Russell 2000 Index")
+		#expect(series.interval == .weekly)
+		#expect(series.data.count == 61)
+		let current = try #require(series.data.first)
+		#expect(current.date == "2026-11-23")
+		#expect(current.open == Decimal(string: "2631.59"))
+		#expect(current.high == Decimal(string: "2671.76"))
+		#expect(current.low == Decimal(string: "2631.59"))
+		#expect(current.close == Decimal(string: "2669.66"))
+		let oldest = try #require(series.data.last)
+		#expect(oldest.date == "2017-01-06")
+		#expect(oldest.close == Decimal(string: "1367.28"))
+	}
+
+	@Test func everyDocumentedIndexHasAFixture() throws {
+		let decoded = try Self.fixtures.map { try decodeFixture($0).symbol }
+		#expect(Set(decoded) == [.dji, .spx, .comp, .ndx, .vix, .rut])
 	}
 
 	@Test func inconsistentSourceDataDecodesUnchanged() throws {

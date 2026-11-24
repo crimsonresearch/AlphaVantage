@@ -371,7 +371,7 @@ paths:
       tags:
         - "Index Data"
       summary: "Index time series"
-      description: "Decades of daily, weekly or monthly open, high, low, close (OHLC) history for a market index, most recent first. Weekly and monthly points are dated by the period's last trading day; the current period by its latest trading day so far. Indices report no volume. History length varies by index: VIX goes back to 1990, DJI, SPX and COMP to 1997, NDX only to 2017. A few historical bars have inconsistent OHLC values (e.g. open below low).\n\n**Premium endpoint.**"
+      description: "Decades of daily, weekly or monthly open, high, low, close (OHLC) history for a market index, most recent first. Weekly and monthly points are dated by the period's last trading day; the current period by its latest trading day so far. Indices report no volume. History length varies by index: VIX goes back to 1990, DJI, SPX and COMP to 1997, NDX and RUT only to 2017. A few historical bars have inconsistent OHLC values (e.g. open below low).\n\n**Premium endpoint.**"
       operationId: getIndexData
       parameters:
         - name: symbol
