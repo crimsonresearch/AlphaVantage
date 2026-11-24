@@ -1,0 +1,158 @@
+{
+    "symbol": "IBM",
+    "total_institutional_holders": "3937",
+    "total_institutional_shares": "698016770",
+    "holders_with_increased_holdings": "1684",
+    "shares_with_increased_holdings": "27714743",
+    "holders_with_decreased_holdings": "1848",
+    "shares_with_decreased_holdings": "41233775",
+    "holders_with_unchanged_holdings": "405",
+    "shares_with_unchanged_holdings": "629068252",
+    "total_institutional_ownership_percentage": "74%",
+    "holdings": [
+        {
+            "holder_name": "VANGUARD GROUP INC",
+            "shares_held": "97216131",
+            "shares_changed": "1439824",
+            "shares_changed_percentage": "1.50%",
+            "change_type": "increased",
+            "last_reported": "2025-12-31"
+        },
+        {
+            "holder_name": "BLACKROCK",
+            "shares_held": "75972691",
+            "shares_changed": "-790790",
+            "shares_changed_percentage": "-1.03%",
+            "change_type": "decreased",
+            "last_reported": "2026-09-30"
+        },
+        {
+            "holder_name": "VANGUARD CAPITAL MANAGEMENT LLC",
+            "shares_held": "61668152",
+            "shares_changed": "282786",
+            "shares_changed_percentage": "0.46%",
+            "change_type": "increased",
+            "last_reported": "2026-09-30"
+        },
+        {
+            "holder_name": "STATE STREET CORP",
+            "shares_held": "55859074",
+            "shares_changed": "-185981",
+            "shares_changed_percentage": "-0.33%",
+            "change_type": "decreased",
+            "last_reported": "2026-09-30"
+        },
+        {
+            "holder_name": "VANGUARD PORTFOLIO MANAGEMENT LLC",
+            "shares_held": "28494218",
+            "shares_changed": "145923",
+            "shares_changed_percentage": "0.52%",
+            "change_type": "increased",
+            "last_reported": "2026-09-30"
+        },
+        {
+            "holder_name": "GEODE CAPITAL MANAGEMENT",
+            "shares_held": "23948239",
+            "shares_changed": "499739",
+            "shares_changed_percentage": "2.13%",
+            "change_type": "increased",
+            "last_reported": "2026-09-30"
+        },
+        {
+            "holder_name": "MORGAN STANLEY",
+            "shares_held": "16929285",
+            "shares_changed": "-530543",
+            "shares_changed_percentage": "-3.04%",
+            "change_type": "decreased",
+            "last_reported": "2026-09-30"
+        },
+        {
+            "holder_name": "BANK OF AMERICA CORP",
+            "shares_held": "15699618",
+            "shares_changed": "711290",
+            "shares_changed_percentage": "4.75%",
+            "change_type": "increased",
+            "last_reported": "2026-09-30"
+        },
+        {
+            "holder_name": "CAPITAL WORLD INVESTORS",
+            "shares_held": "10939006",
+            "shares_changed": "-5268899",
+            "shares_changed_percentage": "-32.51%",
+            "change_type": "decreased",
+            "last_reported": "2026-09-30"
+        },
+        {
+            "holder_name": "JPMORGAN CHASE & CO",
+            "shares_held": "10708997",
+            "shares_changed": "-1736414",
+            "shares_changed_percentage": "-13.95%",
+            "change_type": "decreased",
+            "last_reported": "2026-09-30"
+        },
+        {
+            "holder_name": "NORGES BANK",
+            "shares_held": "8416339",
+            "shares_changed": "157236",
+            "shares_changed_percentage": "1.90%",
+            "change_type": "increased",
+            "last_reported": "2026-06-30"
+        },
+        {
+            "holder_name": "TCTC HOLDINGS",
+            "shares_held": "353804",
+            "shares_changed": "0",
+            "shares_changed_percentage": "0.00%",
+            "change_type": "unchanged",
+            "last_reported": "2026-09-30"
+        },
+        {
+            "holder_name": "CWM",
+            "shares_held": "311283",
+            "shares_changed": "90714",
+            "shares_changed_percentage": "41.13%",
+            "change_type": "increased",
+            "last_reported": "2026-03-31"
+        },
+        {
+            "holder_name": "ACHMEA INVESTMENT MANAGEMENT B.V.",
+            "shares_held": "200108",
+            "shares_changed": "200108",
+            "shares_changed_percentage": "n/a",
+            "change_type": "initiated",
+            "last_reported": "2026-09-30"
+        },
+        {
+            "holder_name": "1015 CAPITAL PARTNERS",
+            "shares_held": "0",
+            "shares_changed": "-684",
+            "shares_changed_percentage": "-100.00%",
+            "change_type": "sold out",
+            "last_reported": "2026-09-30"
+        },
+        {
+            "holder_name": "WT WEALTH MANAGEMENT",
+            "shares_held": "0",
+            "shares_changed": "-1035",
+            "shares_changed_percentage": "-100.00%",
+            "change_type": "sold out",
+            "last_reported": "2026-09-30"
+        },
+        {
+            "holder_name": "ZEVIN ASSET MANAGEMENT LLC",
+            "shares_held": "0",
+            "shares_changed": "-742",
+            "shares_changed_percentage": "-100.00%",
+            "change_type": "sold out",
+            "last_reported": "2026-09-30"
+        },
+        {
+            "holder_name": "ZURICH INSURANCE GROUP LTD",
+            "shares_held": "0",
+            "shares_changed": "-209181",
+            "shares_changed_percentage": "-100.00%",
+            "change_type": "sold out",
+            "last_reported": "2026-09-30"
+        }
+    ]
+}

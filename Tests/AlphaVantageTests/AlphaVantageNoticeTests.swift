@@ -116,6 +116,7 @@ struct AlphaVantageNoticeTests {
 		("earningsCallTranscript", { _ = try await $0.earningsCallTranscript(symbol: "IBM", quarter: FiscalQuarter("2024Q1")!) }),
 		("insiderTransactions", { _ = try await $0.insiderTransactions(symbol: "IBM") }),
 		("congressTrades", { _ = try await $0.congressTrades(symbol: "AAPL") }),
+		("institutionalHoldings", { _ = try await $0.institutionalHoldings(symbol: "IBM") }),
 	]
 
 	private func respond(_ body: Data, identifier: String) async throws {

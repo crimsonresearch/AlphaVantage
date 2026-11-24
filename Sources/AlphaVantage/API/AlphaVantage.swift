@@ -219,6 +219,15 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		try await object(for: CongressTradesRequest(symbol: symbol, bioguideID: bioguideID))
 	}
 
+	/// Fetches institutional ownership and holdings for an equity.
+	///
+	/// - Parameter symbol: Company symbol, for example `IBM`.
+	/// - Returns: The ownership summary and every institutional holder, most shares first.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func institutionalHoldings(symbol: String) async throws -> InstitutionalHoldings {
+		try await object(for: InstitutionalHoldingsRequest(symbol: symbol))
+	}
+
 	/// Fetches every index symbol ``indexData(symbol:interval:)`` supports, with its long-form name.
 	///
 	/// - Returns: Index symbol to name. Names are exactly as Alpha Vantage sends them; no order is implied.

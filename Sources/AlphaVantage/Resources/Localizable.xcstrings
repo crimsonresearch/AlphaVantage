@@ -121,6 +121,16 @@
         }
       }
     },
+    "function_institutional_holdings" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Institutional Holdings"
+          }
+        }
+      }
+    },
     "function_insider_transactions" : {
       "localizations" : {
         "en" : {

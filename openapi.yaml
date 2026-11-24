@@ -814,7 +814,7 @@ paths:
       tags:
         - "Alpha Intelligence"
       summary: "Institutional holdings"
-      description: "Institutional ownership for a symbol."
+      description: "Institutional ownership and holdings for an equity: a summary plus every institutional holder, most shares first. `holders_with_increased_holdings` includes `initiated` positions and `holders_with_decreased_holdings` includes `sold out` ones. `shares_changed_percentage` is `n/a` for initiated positions."
       operationId: getInstitutionalHoldings
       parameters:
         - "$ref": "#/components/parameters/symbol"
@@ -825,7 +825,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/InstitutionalHoldings"
                   - "$ref": "#/components/schemas/ErrorMessage"
   "/query?function=ANALYTICS_FIXED_WINDOW":
     get:
@@ -5072,6 +5072,79 @@ components:
             additionalProperties: true
       required:
         - trades
+      additionalProperties: true
+    InstitutionalHoldings:
+      type: object
+      properties:
+        symbol:
+          type: string
+        total_institutional_holders:
+          type: string
+          pattern: "^\\d+$"
+        total_institutional_shares:
+          type: string
+          pattern: "^\\d+$"
+        holders_with_increased_holdings:
+          type: string
+          pattern: "^\\d+$"
+        shares_with_increased_holdings:
+          type: string
+          pattern: "^\\d+$"
+        holders_with_decreased_holdings:
+          type: string
+          pattern: "^\\d+$"
+        shares_with_decreased_holdings:
+          type: string
+          pattern: "^\\d+$"
+        holders_with_unchanged_holdings:
+          type: string
+          pattern: "^\\d+$"
+        shares_with_unchanged_holdings:
+          type: string
+          pattern: "^\\d+$"
+        total_institutional_ownership_percentage:
+          type: string
+          description: "e.g. `74%`."
+        holdings:
+          type: array
+          items:
+            type: object
+            properties:
+              holder_name:
+                type: string
+              shares_held:
+                type: string
+                pattern: "^\\d+$"
+              shares_changed:
+                type: string
+                pattern: "^-?\\d+$"
+              shares_changed_percentage:
+                type: string
+                description: "e.g. `1.50%`; `n/a` for initiated positions."
+              change_type:
+                type: string
+                enum:
+                  - increased
+                  - decreased
+                  - unchanged
+                  - initiated
+                  - "sold out"
+              last_reported:
+                type: string
+                format: date
+            required:
+              - holder_name
+              - shares_held
+              - shares_changed
+              - shares_changed_percentage
+              - change_type
+              - last_reported
+            additionalProperties: true
+      required:
+        - symbol
+        - total_institutional_holders
+        - total_institutional_shares
+        - holdings
       additionalProperties: true
     GenericObject:
       type: object
