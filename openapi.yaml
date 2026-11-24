@@ -518,7 +518,7 @@ paths:
       tags:
         - Options
       summary: "Realtime put/call ratio"
-      description: "Realtime put-call ratios for the entire option chain and for each expiration date, earliest first. Around 0.6 or below typically signals bullish sentiment and 1.0 or above bearish; extreme readings are often read as contrarian."
+      description: "Realtime put-call ratios for the entire option chain and for each expiration date, earliest first. Around 0.6 or below typically signals bullish sentiment and 1.0 or above bearish; extreme readings are often read as contrarian. A per-expiration `value` can be `null`."
       operationId: getRealtimePutCallRatio
       parameters:
         - "$ref": "#/components/parameters/symbol"
@@ -560,11 +560,18 @@ paths:
       tags:
         - Options
       summary: "Historical put/call ratio"
-      description: "Historical put/call ratio for a symbol."
+      description: "Put-call ratios for the entire option chain and for each expiration date, on one trading day since 2008-01-01. Same shape as REALTIME_PUT_CALL_RATIO plus a top-level `date`. A per-expiration `value` can be `null`."
       operationId: getHistoricalPutCallRatio
       parameters:
         - "$ref": "#/components/parameters/symbol"
-        - "$ref": "#/components/parameters/date"
+        - name: date
+          in: query
+          required: false
+          description: "Trading date (`YYYY-MM-DD`, from 2008-01-01); defaults to the previous session."
+          schema:
+            type: string
+            format: date
+          example: "2026-03-12"
       responses:
         "200":
           description: "Success. Errors and rate-limit notices are also returned with HTTP 200 (see `ErrorMessage`)."
@@ -572,7 +579,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/PutCallRatio"
                   - "$ref": "#/components/schemas/ErrorMessage"
   "/query?function=HISTORICAL_VOLUME_OPEN_INTEREST_RATIO":
     get:
@@ -4735,12 +4742,18 @@ components:
                 format: date
                 description: "Expiration date."
               value:
-                type: string
-                description: "Ratio for that expiration."
+                type:
+                  - string
+                  - "null"
+                description: "Ratio for that expiration; `null` when none."
             required:
               - date
               - value
             additionalProperties: true
+        date:
+          type: string
+          format: date
+          description: "Trading day; HISTORICAL_PUT_CALL_RATIO only."
       required:
         - symbol
         - put_call_ratio_full_chain

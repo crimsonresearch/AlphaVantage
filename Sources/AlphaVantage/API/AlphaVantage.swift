@@ -137,6 +137,17 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		try await object(for: RealtimePutCallRatioRequest(symbol: symbol))
 	}
 
+	/// Fetches put-call ratios for a symbol's whole option chain and per expiration date, on one trading day.
+	///
+	/// - Parameters:
+	///   - symbol: Underlying equity, for example `IBM`.
+	///   - date: Trading day, from 2008-01-01. `nil` returns the previous trading session.
+	/// - Returns: The ratios, with `date` set to the trading day they are for.
+	/// - Throws: `AlphaVantageError.invalid` for a date before 2008-01-01, or network, HTTP or decoding errors.
+	public func historicalPutCallRatio(symbol: String, date: MarketDay? = nil) async throws -> PutCallRatio {
+		try await object(for: HistoricalPutCallRatioRequest(symbol: symbol, date: date))
+	}
+
 	/// Fetches the realtime volume-to-open-interest ratio for every contract in a symbol's option chain.
 	///
 	/// - Parameter symbol: Underlying equity, for example `NVDA`.

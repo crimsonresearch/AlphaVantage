@@ -53,13 +53,13 @@ struct RealtimePutCallRatioTests {
 		let ratios = try decodeFixture()
 		let _: Double = ratios.fullChain
 		#expect(ratios.fullChain >= 0)
-		#expect(ratios.byExpiration.allSatisfy { $0.ratio >= 0 })
+		#expect(ratios.byExpiration.compactMap(\.ratio).allSatisfy { $0 >= 0 })
 	}
 
 	@Test(arguments: [
 		#"{"symbol": "IBM", "put_call_ratio_full_chain": "n/a", "put_call_ratio_by_expiration": []}"#,
 		#"{"symbol": "IBM", "put_call_ratio_full_chain": "0.56", "put_call_ratio_by_expiration": [{"date": "2026-13-01", "value": "1"}]}"#,
-		#"{"symbol": "IBM", "put_call_ratio_full_chain": "0.56", "put_call_ratio_by_expiration": [{"date": "2026-11-27", "value": ""}]}"#,
+		#"{"symbol": "IBM", "put_call_ratio_full_chain": "0.56", "put_call_ratio_by_expiration": [{"date": "2026-11-27", "value": "n/a"}]}"#,
 		#"{"symbol": "IBM", "put_call_ratio_full_chain": "0.56"}"#,
 	])
 	func malformedResponsesFailDecoding(json: String) {
