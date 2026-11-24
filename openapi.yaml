@@ -431,7 +431,7 @@ paths:
       tags:
         - Options
       summary: "Realtime options chain"
-      description: "Realtime US options chain, optionally with greeks and IV.\n\n**Premium endpoint.**"
+      description: "Realtime US options data with full market coverage. Chains are sorted by expiration date, then by strike from low to high. Greeks and implied volatility are included only with `require_greeks=true`.\n\n**Premium endpoint.**"
       operationId: getRealtimeOptions
       parameters:
         - "$ref": "#/components/parameters/symbol"
@@ -463,7 +463,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/OptionsChain"
                   - "$ref": "#/components/schemas/ErrorMessage"
             text/csv:
               schema:
@@ -4622,6 +4622,94 @@ components:
       additionalProperties:
         type: string
       description: "Index symbol to long-form name, e.g. `\"DJI\": \"Dow Jones Industrial Average\"`."
+    OptionContract:
+      type: object
+      properties:
+        contractID:
+          type: string
+          description: "OCC contract ID, e.g. `IBM270115C00390000`."
+        symbol:
+          type: string
+        expiration:
+          type: string
+          format: date
+        strike:
+          type: string
+        type:
+          type: string
+          enum:
+            - call
+            - put
+        last:
+          type: string
+        mark:
+          type: string
+        bid:
+          type: string
+        bid_size:
+          type: string
+        ask:
+          type: string
+        ask_size:
+          type: string
+        volume:
+          type: string
+        open_interest:
+          type: string
+        date:
+          type: string
+          format: date
+          description: "Trading day of the quote."
+        implied_volatility:
+          type: string
+          description: "Fraction, e.g. `0.23766`. Only with `require_greeks=true`."
+        delta:
+          type: string
+          description: "Only with `require_greeks=true`."
+        gamma:
+          type: string
+          description: "Only with `require_greeks=true`."
+        theta:
+          type: string
+          description: "Only with `require_greeks=true`."
+        vega:
+          type: string
+          description: "Only with `require_greeks=true`."
+        rho:
+          type: string
+          description: "Only with `require_greeks=true`."
+      required:
+        - contractID
+        - symbol
+        - expiration
+        - strike
+        - type
+        - last
+        - mark
+        - bid
+        - bid_size
+        - ask
+        - ask_size
+        - volume
+        - open_interest
+        - date
+      additionalProperties: true
+    OptionsChain:
+      type: object
+      properties:
+        endpoint:
+          type: string
+        message:
+          type: string
+          description: "Present on demo responses only."
+        data:
+          type: array
+          items:
+            "$ref": "#/components/schemas/OptionContract"
+      required:
+        - data
+      description: "Shape taken from the documented demo responses, whose sample data Alpha Vantage labels illustrative."
+      additionalProperties: true
     GenericObject:
       type: object
       additionalProperties: true

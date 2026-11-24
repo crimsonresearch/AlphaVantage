@@ -121,6 +121,16 @@
         }
       }
     },
+    "function_realtime_options" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Realtime Options"
+          }
+        }
+      }
+    },
     "function_realtime_bulk_bid_ask_prices" : {
       "localizations" : {
         "en" : {

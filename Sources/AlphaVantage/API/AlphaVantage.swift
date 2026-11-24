@@ -98,6 +98,21 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		try await object(for: RealtimeBulkQuotesRequest(symbols: symbols))
 	}
 
+	/// Fetches the realtime US options chain for a symbol, sorted by expiration and then strike. Premium.
+	///
+	/// - Parameters:
+	///   - symbol: Underlying equity, for example `IBM`.
+	///   - requireGreeks: `true` adds implied volatility and greeks.
+	///   - contract: One OCC contract ID instead of the whole chain.
+	///   - expiration: Only contracts expiring on this day (today or later).
+	/// - Returns: The matching contracts.
+	/// - Throws: `AlphaVantageError.invalid` for an empty `contract`, or network, HTTP or decoding errors.
+	public func realtimeOptions(symbol: String, requireGreeks: Bool? = nil, contract: String? = nil,
+	                            expiration: MarketDay? = nil) async throws -> [OptionContract] {
+		try await object(for: RealtimeOptionsRequest(symbol: symbol, requireGreeks: requireGreeks, contract: contract,
+		                                             expiration: expiration))
+	}
+
 	/// Fetches every index symbol ``indexData(symbol:interval:)`` supports, with its long-form name.
 	///
 	/// - Returns: Index symbol to name. Names are exactly as Alpha Vantage sends them; no order is implied.

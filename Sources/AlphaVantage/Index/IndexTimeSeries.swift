@@ -72,8 +72,7 @@ public struct IndexBar: Codable, Hashable, Sendable {
 	public init(from decoder: any Decoder) throws {
 		let container = try decoder.container(keyedBy: CodingKeys.self)
 		let date = try container.decode(String.self, forKey: .date)
-		// Validate only. A shared Sendable parse strategy: creating a DateFormatter per bar is slow.
-		guard date.utf8.count == 10, (try? Date(date, strategy: Self.dateStrategy)) != nil else {
+		guard MarketDay(date) != nil else {
 			throw DecodingError.dataCorruptedError(forKey: .date, in: container, debugDescription: "Not a YYYY-MM-DD date: \(date)")
 		}
 		self.date = date
@@ -82,9 +81,6 @@ public struct IndexBar: Codable, Hashable, Sendable {
 		self.low = try container.decodeDecimalString(forKey: .low)
 		self.close = try container.decodeDecimalString(forKey: .close)
 	}
-
-	/// `YYYY-MM-DD`, rejecting out-of-range months and days.
-	private static let dateStrategy = Date.ISO8601FormatStyle(timeZone: .gmt).year().month().day()
 
 	private enum CodingKeys: String, CodingKey {
 		case date
