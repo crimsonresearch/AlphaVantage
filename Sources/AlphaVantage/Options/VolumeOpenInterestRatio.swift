@@ -4,7 +4,8 @@
 
 import Foundation
 
-/// Volume-to-open-interest ratios for each contract in a symbol's option chain.
+/// Volume-to-open-interest ratios for each contract in a symbol's option chain, from
+/// `REALTIME_VOLUME_OPEN_INTEREST_RATIO` or `HISTORICAL_VOLUME_OPEN_INTEREST_RATIO`.
 ///
 /// A high ratio (volume much larger than open interest) suggests heavy trading relative to existing
 /// positions; a low ratio suggests positions are mostly being held. Ratios are `Double`: they are not currency.
@@ -88,6 +89,8 @@ public struct VolumeOpenInterestRatio: Codable, Hashable, Sendable {
 
 	/// Underlying symbol.
 	public let symbol: String
+	/// Trading day the ratios are for. Present for `HISTORICAL_VOLUME_OPEN_INTEREST_RATIO`; `nil` for realtime.
+	public let date: MarketDay?
 	/// Every contract in the chain, sorted by expiration and then strike.
 	public let contracts: [Contract]
 
@@ -95,14 +98,36 @@ public struct VolumeOpenInterestRatio: Codable, Hashable, Sendable {
 	///
 	/// - Parameters:
 	///   - symbol: Underlying symbol.
+	///   - date: Trading day the ratios are for, for historical ratios.
 	///   - contracts: Contract ratios.
-	public init(symbol: String, contracts: [Contract]) {
+	public init(symbol: String, date: MarketDay? = nil, contracts: [Contract]) {
 		self.symbol = symbol
+		self.date = date
 		self.contracts = contracts
+	}
+
+	/// Decodes a ratio response.
+	///
+	/// - Throws: `DecodingError` if `symbol` or `data` is missing, `date` is present but malformed, or a contract
+	///   fails to decode.
+	public init(from decoder: any Decoder) throws {
+		let container = try decoder.container(keyedBy: CodingKeys.self)
+		self.symbol = try container.decode(String.self, forKey: .symbol)
+		self.date = try container.decodeIfPresent(MarketDay.self, forKey: .date)
+		self.contracts = try container.decode([Contract].self, forKey: .contracts)
+	}
+
+	/// Encodes in Alpha Vantage's shape; `date` only when set.
+	public func encode(to encoder: any Encoder) throws {
+		var container = encoder.container(keyedBy: CodingKeys.self)
+		try container.encode(symbol, forKey: .symbol)
+		try container.encodeIfPresent(date, forKey: .date)
+		try container.encode(contracts, forKey: .contracts)
 	}
 
 	private enum CodingKeys: String, CodingKey {
 		case symbol
+		case date
 		case contracts = "data"
 	}
 }

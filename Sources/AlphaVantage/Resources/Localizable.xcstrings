@@ -71,6 +71,16 @@
         }
       }
     },
+    "function_historical_volume_open_interest_ratio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historical Volume-to-Open-Interest Ratio"
+          }
+        }
+      }
+    },
     "function_index_catalog" : {
       "localizations" : {
         "en" : {

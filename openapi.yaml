@@ -586,11 +586,24 @@ paths:
       tags:
         - Options
       summary: "Historical volume/open-interest ratio"
-      description: "Historical options volume to open interest ratio."
+      description: "Volume-to-open-interest ratio for every contract in the option chain on one trading day since 2008-01-01, sorted by expiration then strike. Same shape as REALTIME_VOLUME_OPEN_INTEREST_RATIO plus a top-level `date`. The ratio is `null` when there is none (about a quarter of the NVDA demo chain)."
       operationId: getHistoricalVolumeOpenInterestRatio
       parameters:
-        - "$ref": "#/components/parameters/symbol"
-        - "$ref": "#/components/parameters/date"
+        - name: symbol
+          in: query
+          required: true
+          description: "Underlying equity, e.g. `NVDA`."
+          schema:
+            type: string
+          example: NVDA
+        - name: date
+          in: query
+          required: false
+          description: "Trading date (`YYYY-MM-DD`, from 2008-01-01); defaults to the previous session."
+          schema:
+            type: string
+            format: date
+          example: "2026-04-06"
       responses:
         "200":
           description: "Success. Errors and rate-limit notices are also returned with HTTP 200 (see `ErrorMessage`)."
@@ -598,7 +611,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/VolumeOpenInterestRatio"
                   - "$ref": "#/components/schemas/ErrorMessage"
   "/query?function=NEWS_SENTIMENT":
     get:
@@ -4801,6 +4814,10 @@ components:
               - date
               - volume_open_interest_ratio
             additionalProperties: true
+        date:
+          type: string
+          format: date
+          description: "Trading day; HISTORICAL_VOLUME_OPEN_INTEREST_RATIO only."
       required:
         - symbol
         - data

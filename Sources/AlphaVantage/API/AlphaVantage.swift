@@ -157,6 +157,17 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		try await object(for: RealtimeVolumeOpenInterestRatioRequest(symbol: symbol))
 	}
 
+	/// Fetches the volume-to-open-interest ratio for every contract in a symbol's option chain, on one trading day.
+	///
+	/// - Parameters:
+	///   - symbol: Underlying equity, for example `NVDA`.
+	///   - date: Trading day, from 2008-01-01. `nil` returns the previous trading session.
+	/// - Returns: One ratio per contract, with `date` set. A ratio is `nil` when none is reported.
+	/// - Throws: `AlphaVantageError.invalid` for a date before 2008-01-01, or network, HTTP or decoding errors.
+	public func historicalVolumeOpenInterestRatio(symbol: String, date: MarketDay? = nil) async throws -> VolumeOpenInterestRatio {
+		try await object(for: HistoricalVolumeOpenInterestRatioRequest(symbol: symbol, date: date))
+	}
+
 	/// Fetches every index symbol ``indexData(symbol:interval:)`` supports, with its long-form name.
 	///
 	/// - Returns: Index symbol to name. Names are exactly as Alpha Vantage sends them; no order is implied.
