@@ -196,6 +196,17 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		try await object(for: EarningsCallTranscriptRequest(symbol: symbol, quarter: quarter))
 	}
 
+	/// Fetches latest and historical insider transactions for a company.
+	///
+	/// - Parameters:
+	///   - symbol: Company symbol, for example `IBM`.
+	///   - from: Only transactions on or after this day. `nil` returns all.
+	/// - Returns: The transactions, newest first.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func insiderTransactions(symbol: String, from: MarketDay? = nil) async throws -> [InsiderTransaction] {
+		try await object(for: InsiderTransactionsRequest(symbol: symbol, from: from))
+	}
+
 	/// Fetches every index symbol ``indexData(symbol:interval:)`` supports, with its long-form name.
 	///
 	/// - Returns: Index symbol to name. Names are exactly as Alpha Vantage sends them; no order is implied.

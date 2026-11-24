@@ -736,7 +736,7 @@ paths:
       tags:
         - "Alpha Intelligence"
       summary: "Insider transactions"
-      description: "Latest and historical insider transactions."
+      description: "Latest and historical insider transactions by key stakeholders (founders, executives, board members), newest first. `acquisition_or_disposal` holds the SEC Form 4 transaction code: A grant/award, F payment of exercise price or tax, G gift, I discretionary, J other, M exercise or conversion of a derivative, P open-market or private purchase, S open-market or private sale. A, M and F are usually equity compensation; P and S are typically the most relevant for insider trading analysis. `share_price` is `0.0` when there is no price."
       operationId: getInsiderTransactions
       parameters:
         - "$ref": "#/components/parameters/symbol"
@@ -747,6 +747,7 @@ paths:
           schema:
             type: string
             format: date
+          example: "2026-03-01"
       responses:
         "200":
           description: "Success. Errors and rate-limit notices are also returned with HTTP 200 (see `ErrorMessage`)."
@@ -754,7 +755,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/InsiderTransactions"
                   - "$ref": "#/components/schemas/ErrorMessage"
   "/query?function=CONGRESS_TRADES":
     get:
@@ -4863,6 +4864,69 @@ components:
         - symbol
         - quarter
         - transcript
+      additionalProperties: true
+    InsiderTransactions:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              transaction_date:
+                type: string
+                format: date
+              ticker:
+                type: string
+              executive:
+                type: string
+                description: "Insider's name, usually `LAST, FIRST`."
+              executive_title:
+                type: string
+              security_type:
+                type: string
+              acquisition_or_disposal:
+                type: string
+                description: "SEC Form 4 transaction code."
+                enum:
+                  - A
+                  - F
+                  - G
+                  - I
+                  - J
+                  - M
+                  - P
+                  - S
+                  - C
+                  - D
+                  - E
+                  - H
+                  - K
+                  - L
+                  - O
+                  - U
+                  - V
+                  - W
+                  - X
+                  - Z
+              shares:
+                type: string
+                description: "Can be fractional, e.g. `8375.5601`."
+              share_price:
+                type: string
+                description: "`0.0` when there is no price (most grants and gifts)."
+            required:
+              - transaction_date
+              - ticker
+              - executive
+              - executive_title
+              - security_type
+              - acquisition_or_disposal
+              - shares
+              - share_price
+            additionalProperties: true
+      required:
+        - data
       additionalProperties: true
     GenericObject:
       type: object

@@ -1,0 +1,224 @@
+{
+    "data": [
+        {
+            "transaction_date": "2026-09-30",
+            "ticker": "IBM",
+            "executive": "MIEBACH, MICHAEL",
+            "executive_title": "Director",
+            "security_type": "Promised Fee Share",
+            "acquisition_or_disposal": "A",
+            "shares": "415.0",
+            "share_price": "219.93"
+        },
+        {
+            "transaction_date": "2026-09-30",
+            "ticker": "IBM",
+            "executive": "BUBERL, THOMAS",
+            "executive_title": "Director",
+            "security_type": "Promised Fee Share",
+            "acquisition_or_disposal": "A",
+            "shares": "444.0",
+            "share_price": "219.93"
+        },
+        {
+            "transaction_date": "2026-09-30",
+            "ticker": "IBM",
+            "executive": "BROWN, MARIANNE CATHERINE",
+            "executive_title": "Director",
+            "security_type": "Promised Fee Share",
+            "acquisition_or_disposal": "A",
+            "shares": "415.0",
+            "share_price": "219.93"
+        },
+        {
+            "transaction_date": "2026-09-30",
+            "ticker": "IBM",
+            "executive": "FARR, DAVID N",
+            "executive_title": "Director",
+            "security_type": "Promised Fee Share",
+            "acquisition_or_disposal": "A",
+            "shares": "268.0",
+            "share_price": "219.93"
+        },
+        {
+            "transaction_date": "2026-09-30",
+            "ticker": "IBM",
+            "executive": "ZOLLAR, ALFRED W",
+            "executive_title": "Director",
+            "security_type": "Promised Fee Share",
+            "acquisition_or_disposal": "A",
+            "shares": "415.0",
+            "share_price": "219.93"
+        },
+        {
+            "transaction_date": "2026-09-30",
+            "ticker": "IBM",
+            "executive": "VOSER, PETER R.",
+            "executive_title": "Director",
+            "security_type": "Promised Fee Share",
+            "acquisition_or_disposal": "A",
+            "shares": "455.0",
+            "share_price": "219.93"
+        },
+        {
+            "transaction_date": "2026-09-30",
+            "ticker": "IBM",
+            "executive": "MCNABB, FREDERICK WILLIAM III",
+            "executive_title": "Director",
+            "security_type": "Promised Fee Share",
+            "acquisition_or_disposal": "A",
+            "shares": "415.0",
+            "share_price": "219.93"
+        },
+        {
+            "transaction_date": "2026-09-30",
+            "ticker": "IBM",
+            "executive": "LIVERIS, ANDREW N",
+            "executive_title": "Director",
+            "security_type": "Promised Fee Share",
+            "acquisition_or_disposal": "A",
+            "shares": "444.0",
+            "share_price": "219.93"
+        },
+        {
+            "transaction_date": "2026-09-30",
+            "ticker": "IBM",
+            "executive": "HOWARD, MICHELLE J",
+            "executive_title": "Director",
+            "security_type": "Promised Fee Share",
+            "acquisition_or_disposal": "A",
+            "shares": "291.0",
+            "share_price": "219.93"
+        },
+        {
+            "transaction_date": "2026-09-30",
+            "ticker": "IBM",
+            "executive": "GORSKY, ALEX",
+            "executive_title": "Director",
+            "security_type": "Promised Fee Share",
+            "acquisition_or_disposal": "A",
+            "shares": "489.0",
+            "share_price": "219.93"
+        },
+        {
+            "transaction_date": "2026-09-30",
+            "ticker": "IBM",
+            "executive": "LAGUARTA, RAMON",
+            "executive_title": "Director",
+            "security_type": "Promised Fee Share",
+            "acquisition_or_disposal": "A",
+            "shares": "415.0",
+            "share_price": "219.93"
+        },
+        {
+            "transaction_date": "2026-09-30",
+            "ticker": "IBM",
+            "executive": "POLLACK, MARTHA E",
+            "executive_title": "Director",
+            "security_type": "Promised Fee Share",
+            "acquisition_or_disposal": "A",
+            "shares": "268.0",
+            "share_price": "219.93"
+        },
+        {
+            "transaction_date": "2026-08-27",
+            "ticker": "IBM",
+            "executive": "KRISHNA, ARVIND",
+            "executive_title": "Director, Chairman, President & CEO",
+            "security_type": "Phantom Stock",
+            "acquisition_or_disposal": "I",
+            "shares": "8375.5601",
+            "share_price": "238.79"
+        },
+        {
+            "transaction_date": "2026-08-26",
+            "ticker": "IBM",
+            "executive": "THOMAS, ROBERT DAVID",
+            "executive_title": "Senior Vice President",
+            "security_type": "Common Stock",
+            "acquisition_or_disposal": "S",
+            "shares": "25000.0",
+            "share_price": "230.3235"
+        },
+        {
+            "transaction_date": "2026-07-01",
+            "ticker": "IBM",
+            "executive": "ROBINSON, ANNE",
+            "executive_title": "Senior Vice President",
+            "security_type": "Common Stock",
+            "acquisition_or_disposal": "F",
+            "shares": "3254.0",
+            "share_price": "286.725"
+        },
+        {
+            "transaction_date": "2026-07-01",
+            "ticker": "IBM",
+            "executive": "ROBINSON, ANNE",
+            "executive_title": "Senior Vice President",
+            "security_type": "Common Stock",
+            "acquisition_or_disposal": "M",
+            "shares": "5883.0",
+            "share_price": "0.0"
+        },
+        {
+            "transaction_date": "2026-06-04",
+            "ticker": "IBM",
+            "executive": "FEHRING, NICOLAS A.",
+            "executive_title": "VP, Controller",
+            "security_type": "Common Stock",
+            "acquisition_or_disposal": "G",
+            "shares": "400.0",
+            "share_price": "0.0"
+        },
+        {
+            "transaction_date": "2026-02-25",
+            "ticker": "IBM",
+            "executive": "MIEBACH, MICHAEL",
+            "executive_title": "Director",
+            "security_type": "Common Stock",
+            "acquisition_or_disposal": "P",
+            "shares": "434.0",
+            "share_price": "233.3261"
+        },
+        {
+            "transaction_date": "2021-11-03",
+            "ticker": "IBM",
+            "executive": "INTERNATIONAL, BUSINESS MACHINES CORP",
+            "executive_title": "Director, 10% Owner",
+            "security_type": "Common stock, par value $0.01 per share",
+            "acquisition_or_disposal": "J",
+            "shares": "179532969.0",
+            "share_price": "0.0"
+        },
+        {
+            "transaction_date": "2013-08-07",
+            "ticker": "IBM",
+            "executive": "GHERSON, DIANE J",
+            "executive_title": "Senior Vice President",
+            "security_type": "Phantom Stock Unit",
+            "acquisition_or_disposal": "A",
+            "shares": "9.0",
+            "share_price": "0.0"
+        },
+        {
+            "transaction_date": "2013-05-29",
+            "ticker": "IBM",
+            "executive": "KELLY, JOHN E III",
+            "executive_title": "Senior Vice President",
+            "security_type": "Common Stock",
+            "acquisition_or_disposal": "G",
+            "shares": "1200.0",
+            "share_price": "0.0"
+        },
+        {
+            "transaction_date": "2013-05-29",
+            "ticker": "IBM",
+            "executive": "KELLY, JOHN E III",
+            "executive_title": "Senior Vice President",
+            "security_type": "Common Stock",
+            "acquisition_or_disposal": "G",
+            "shares": "498.0",
+            "share_price": "0.0"
+        }
+    ]
+}

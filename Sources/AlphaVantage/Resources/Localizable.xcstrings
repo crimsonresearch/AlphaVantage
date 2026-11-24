@@ -111,6 +111,16 @@
         }
       }
     },
+    "function_insider_transactions" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insider Transactions"
+          }
+        }
+      }
+    },
     "function_market_status" : {
       "localizations" : {
         "en" : {
