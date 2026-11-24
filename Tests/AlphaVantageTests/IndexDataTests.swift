@@ -4,6 +4,8 @@
 //  INDEX_DATA request, decoding and client.
 //  Fixture: https://www.alphavantage.co/query?function=INDEX_DATA&symbol=DJI&interval=weekly&apikey=demo (2026-11-23),
 //  trimmed to the 60 most recent weeks plus the oldest (1997-04-04).
+//  Fixture: https://www.alphavantage.co/query?function=INDEX_DATA&symbol=SPX&interval=weekly&apikey=demo (2026-11-23),
+//  trimmed the same way (oldest 1997-03-07).
 //
 
 @testable import AlphaVantage
@@ -19,10 +21,12 @@ struct IndexDataTests {
 		return Dictionary(items.map { ($0.name, $0.value ?? "") }, uniquingKeysWith: { first, _ in first })
 	}
 
-	private func decodeFixture() throws -> IndexTimeSeries {
-		let data = try Bundle.module.mockData(forResource: "IndexDataDJIWeekly", withExtension: "json", subdirectory: "TestData")
+	private func decodeFixture(_ name: String = "IndexDataDJIWeekly") throws -> IndexTimeSeries {
+		let data = try Bundle.module.mockData(forResource: name, withExtension: "json", subdirectory: "TestData")
 		return try IndexDataRequest(symbol: .dji, interval: .weekly).responseDataTransformer(data)
 	}
+
+	private static let fixtures = ["IndexDataDJIWeekly", "IndexDataSPXWeekly"]
 
 	// MARK: - Request
 
@@ -72,12 +76,38 @@ struct IndexDataTests {
 		#expect(oldest.close == Decimal(string: "6526.07"))
 	}
 
-	@Test func mostRecentFirst() throws {
-		let dates = try decodeFixture().data.map(\.date)
+	@Test func decodesSPX() throws {
+		let series = try decodeFixture("IndexDataSPXWeekly")
+		#expect(series.symbol == .spx)
+		#expect(series.name == "S&P 500 INDEX")
+		#expect(series.interval == .weekly)
+		#expect(series.data.count == 61)
+		let current = try #require(series.data.first)
+		#expect(current.date == "2026-11-23")
+		#expect(current.open == Decimal(string: "7227.41"))
+		#expect(current.high == Decimal(string: "7295.6"))
+		#expect(current.low == Decimal(string: "7152.66"))
+		#expect(current.close == Decimal(string: "7237.17"))
+		let oldest = try #require(series.data.last)
+		#expect(oldest.date == "1997-03-07")
+		#expect(oldest.close == Decimal(string: "804.97"))
+	}
+
+	@Test func spxAndDJICoverTheSameWeeks() throws {
+		// Both trimmed fixtures keep the 60 most recent weeks from the same day.
+		let dji = try decodeFixture().data.prefix(60).map(\.date)
+		let spx = try decodeFixture("IndexDataSPXWeekly").data.prefix(60).map(\.date)
+		#expect(dji == spx)
+	}
+
+	@Test(arguments: fixtures)
+	func mostRecentFirst(fixture: String) throws {
+		let dates = try decodeFixture(fixture).data.map(\.date)
 		#expect(dates == dates.sorted(by: >))
 	}
 
-	@Test func completedWeeksEndOnLastTradingDay() throws {
+	@Test(arguments: fixtures)
+	func completedWeeksEndOnLastTradingDay(fixture: String) throws {
 		// Friday, or Thursday when Friday is a market holiday (e.g. Good Friday). The first bar is the
 		// current, incomplete week.
 		var calendar = Calendar(identifier: .gregorian)
@@ -86,14 +116,15 @@ struct IndexDataTests {
 		parser.locale = Locale(identifier: "en_US_POSIX")
 		parser.timeZone = .gmt
 		parser.dateFormat = "yyyy-MM-dd"
-		for bar in try decodeFixture().data.dropFirst() {
+		for bar in try decodeFixture(fixture).data.dropFirst() {
 			let weekday = calendar.component(.weekday, from: try #require(parser.date(from: bar.date)))
 			#expect([5, 6].contains(weekday), "\(bar.date) is not a Thursday or Friday")
 		}
 	}
 
-	@Test func barsAreConsistent() throws {
-		for bar in try decodeFixture().data {
+	@Test(arguments: fixtures)
+	func barsAreConsistent(fixture: String) throws {
+		for bar in try decodeFixture(fixture).data {
 			#expect(bar.low <= bar.open && bar.open <= bar.high, "\(bar.date)")
 			#expect(bar.low <= bar.close && bar.close <= bar.high, "\(bar.date)")
 		}
