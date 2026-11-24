@@ -710,10 +710,18 @@ paths:
       tags:
         - "Alpha Intelligence"
       summary: "Top gainers, losers and most active"
-      description: "Top 20 gainers, losers and most actively traded US tickers."
+      description: "Top 20 gainers, losers and most actively traded tickers in the US market. `last_updated` is `YYYY-MM-DD HH:MM:SS US/Eastern`; `change_percentage` carries a `%` sign."
       operationId: getTopGainersLosers
       parameters:
-        - "$ref": "#/components/parameters/entitlement"
+        - name: entitlement
+          in: query
+          required: false
+          description: "Unset returns end-of-day data. `realtime` returns realtime data and `delayed` 15-minute delayed data during the US trading day; both require a premium plan."
+          schema:
+            type: string
+            enum:
+              - realtime
+              - delayed
       responses:
         "200":
           description: "Success. Errors and rate-limit notices are also returned with HTTP 200 (see `ErrorMessage`)."

@@ -272,7 +272,13 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		try await object(for: GlobalMarketStatusRequest()).markets
 	}
 
-	public func topGainersLosers() async throws -> TopGainersLosers {
-		try await object(for: TopGainersLosersRequest())
+	/// Fetches the top 20 gainers, losers and most actively traded tickers in the US market.
+	///
+	/// - Parameter entitlement: `.realtime` or `.delayed` data during the US trading day (premium). Left `nil`,
+	///   end-of-day data.
+	/// - Returns: The three lists.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func topGainersLosers(entitlement: Entitlement? = nil) async throws -> TopGainersLosers {
+		try await object(for: TopGainersLosersRequest(entitlement: entitlement))
 	}
 }

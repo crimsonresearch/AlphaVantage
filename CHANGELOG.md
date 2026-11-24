@@ -26,6 +26,8 @@ All notable changes to this project will be documented in this file.
 - `TIME_SERIES_DAILY_ADJUSTED` (premium): `TimeSeriesDailyAdjustedRequest`, `timeSeriesDailyAdjusted(symbol:outputSize:entitlement:)`, and the `TimeSeriesDailyAdjusted` and `DailyAdjustedQuote` models with adjusted close, dividend amount and split coefficient.
 - `TIME_SERIES_WEEKLY_ADJUSTED`: `TimeSeriesWeeklyAdjustedRequest`, `timeSeriesWeeklyAdjusted(symbol:)`, and the `TimeSeriesWeeklyAdjusted` and `PeriodAdjustedQuote` models with adjusted close and weekly dividend amount.
 - `TIME_SERIES_MONTHLY_ADJUSTED`: `TimeSeriesMonthlyAdjustedRequest`, `timeSeriesMonthlyAdjusted(symbol:)` and the `TimeSeriesMonthlyAdjusted` model, using `PeriodAdjustedQuote`.
+- `TopGainersLosersRequest` and `topGainersLosers` accept an optional `entitlement` (`.realtime` or `.delayed`, premium). It is not sent when `nil`; existing calls are unchanged.
+- `TopGainersLosers.lastUpdatedDate`: `lastUpdated` as a `Date`, interpreted in the time zone the string names (for example `US/Eastern`). `nil` if it doesn't parse. `lastUpdated` itself is unchanged.
 - `GlobalQuoteRequest` and `globalQuote` accept an optional `entitlement` (`.realtime` or `.delayed`, premium). It is not sent when `nil`.
 - `TimeSeriesDailyRequest` and `timeSeriesDaily` accept an optional `outputSize` (`.full` requires a premium key). It is not sent when `nil`.
 - `Entitlement` (`realtime`, `delayed`) and `YearMonth`, a validated `YYYY-MM` month.
