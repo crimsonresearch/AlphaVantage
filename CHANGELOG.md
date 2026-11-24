@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 - `AlphaVantage.init(session:requestModifiers:interceptors:)` accepts additional response interceptors, applied after the notice interceptor.
 - `TimeSeriesIntradayRequest` and `timeSeriesIntraday` accept the optional `adjusted`, `extendedHours`, `month`, `outputSize` and `entitlement` parameters. Parameters left `nil` are not sent. Existing calls are unchanged.
 - `REALTIME_OPTIONS` (premium): `RealtimeOptionsRequest`, `realtimeOptions(symbol:requireGreeks:contract:expiration:)`, the `OptionContract` model and `OptionType` (`.call`, `.put`). Prices are `Decimal`; implied volatility and greeks are optional `Double`s, present with `requireGreeks: true`.
+- `REALTIME_PUT_CALL_RATIO`: `RealtimePutCallRatioRequest`, `realtimePutCallRatio(symbol:)` and the `PutCallRatio` model, with the full-chain ratio and the ratio per expiration date (`Double`), plus `ratio(for:)` to look one up.
 - `MarketDay`, a validated `YYYY-MM-DD` trading day used for option expirations and quote dates.
 - `INDEX_CATALOG`: `IndexCatalogRequest` and `indexCatalog()`, returning every supported index symbol mapped to its long-form name (`[MarketIndex: String]`). An error or rate-limit notice throws `AlphaVantageError` with its message even when the transformer is used directly, since it would otherwise decode as a one-entry catalog.
 - `INDEX_DATA` (premium): `IndexDataRequest`, `indexData(symbol:interval:)`, the `IndexTimeSeries` and `IndexBar` models, `IndexInterval` (`daily`, `weekly`, `monthly`) and `MarketIndex`, with constants for `DJI`, `SPX`, `COMP`, `NDX`, `VIX` and `RUT` and support for any other catalog symbol.
@@ -34,7 +35,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 - **Breaking:** `AlphaVantageError` has new cases, `errorMessage(String)` and `information(String)`. Exhaustive `switch` statements over it need to handle them.
 - **Breaking:** `GlobalMarketStatus.Market.marketType` is now the enum `MarketType` (`.equity`, `.forex`, `.cryptocurrency`) and `currentStatus` is the enum `Status` (`.open`, `.closed`), instead of `String`. A new `isOpen` property is `true` when the venue is open. Decoding throws for a value the enums don't know.
-- **Breaking:** `Function` has new cases, `realtimeBulkQuotes`, `realtimeBulkBidAskPrices`, `indexData`, `indexCatalog` and `realtimeOptions`. Exhaustive `switch` statements over `Function` need to handle them.
+- **Breaking:** `Function` has new cases, `realtimeBulkQuotes`, `realtimeBulkBidAskPrices`, `indexData`, `indexCatalog`, `realtimeOptions` and `realtimePutCallRatio`. Exhaustive `switch` statements over `Function` need to handle them.
 - **Breaking:** `TopGainersLosers.Ticker.changePercentage` is now `Double` (percentage points, `"201.3333%"` is `201.3333`) instead of `Decimal`. Currency values are `Decimal` throughout; percentages and scores (`GlobalQuote.changePercent`, `SearchSymbol.matchScore`) are `Double`.
 - **Breaking:** Dropped the `get` prefix from the client methods: `globalQuote`, `timeSeriesIntraday`, `timeSeriesDaily`, `timeSeriesWeekly`, `timeSeriesMonthly`, `symbolSearch`, `globalMarketStatus` and `topGainersLosers`.
 - **Breaking:** Renamed the request types from `*Requestable` to `*Request` (for example `GlobalQuoteRequestable` is now `GlobalQuoteRequest`).

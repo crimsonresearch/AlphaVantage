@@ -113,6 +113,15 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		                                             expiration: expiration))
 	}
 
+	/// Fetches realtime put-call ratios for a symbol's whole option chain and per expiration date.
+	///
+	/// - Parameter symbol: Underlying equity, for example `IBM`.
+	/// - Returns: The full-chain ratio and the ratio per expiration, earliest first.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func realtimePutCallRatio(symbol: String) async throws -> PutCallRatio {
+		try await object(for: RealtimePutCallRatioRequest(symbol: symbol))
+	}
+
 	/// Fetches every index symbol ``indexData(symbol:interval:)`` supports, with its long-form name.
 	///
 	/// - Returns: Index symbol to name. Names are exactly as Alpha Vantage sends them; no order is implied.

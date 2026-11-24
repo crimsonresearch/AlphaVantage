@@ -107,6 +107,7 @@ struct AlphaVantageNoticeTests {
 		("indexData", { _ = try await $0.indexData(symbol: .dji, interval: .weekly) }),
 		("indexCatalog", { _ = try await $0.indexCatalog() }),
 		("realtimeOptions", { _ = try await $0.realtimeOptions(symbol: "IBM", requireGreeks: true) }),
+		("realtimePutCallRatio", { _ = try await $0.realtimePutCallRatio(symbol: "IBM") }),
 	]
 
 	private func respond(_ body: Data, identifier: String) async throws {

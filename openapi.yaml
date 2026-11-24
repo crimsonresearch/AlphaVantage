@@ -517,7 +517,7 @@ paths:
       tags:
         - Options
       summary: "Realtime put/call ratio"
-      description: "Realtime put/call ratio for a symbol."
+      description: "Realtime put-call ratios for the entire option chain and for each expiration date, earliest first. Around 0.6 or below typically signals bullish sentiment and 1.0 or above bearish; extreme readings are often read as contrarian."
       operationId: getRealtimePutCallRatio
       parameters:
         - "$ref": "#/components/parameters/symbol"
@@ -528,7 +528,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/PutCallRatio"
                   - "$ref": "#/components/schemas/ErrorMessage"
   "/query?function=REALTIME_VOLUME_OPEN_INTEREST_RATIO":
     get:
@@ -4709,6 +4709,35 @@ components:
       required:
         - data
       description: "Shape taken from the documented demo responses, whose sample data Alpha Vantage labels illustrative."
+      additionalProperties: true
+    PutCallRatio:
+      type: object
+      properties:
+        symbol:
+          type: string
+        put_call_ratio_full_chain:
+          type: string
+          description: "Ratio across the entire chain, e.g. `0.56`."
+        put_call_ratio_by_expiration:
+          type: array
+          items:
+            type: object
+            properties:
+              date:
+                type: string
+                format: date
+                description: "Expiration date."
+              value:
+                type: string
+                description: "Ratio for that expiration."
+            required:
+              - date
+              - value
+            additionalProperties: true
+      required:
+        - symbol
+        - put_call_ratio_full_chain
+        - put_call_ratio_by_expiration
       additionalProperties: true
     GenericObject:
       type: object
