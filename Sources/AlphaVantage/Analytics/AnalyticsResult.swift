@@ -104,7 +104,7 @@ public struct AnalyticsMatrix: Hashable, Sendable {
 
 /// `meta_data` of an analytics result.
 public struct AnalyticsMetadata: Codable, Hashable, Sendable {
-	/// Symbols analysed, as Alpha Vantage returns them (sorted).
+	/// Symbols analysed, as Alpha Vantage returns them. The order may differ from the request.
 	public let symbols: [String]
 	/// First data point used, as sent (for example `2023-07-03`, the first trading day in the range).
 	public let minDate: String
@@ -114,6 +114,8 @@ public struct AnalyticsMetadata: Codable, Hashable, Sendable {
 	public let ohlc: String
 	/// Interval, as sent (for example `DAILY`).
 	public let interval: String
+	/// Window size, for sliding-window analytics; `nil` for fixed-window analytics.
+	public let windowSize: Int?
 
 	/// Creates metadata.
 	///
@@ -123,12 +125,14 @@ public struct AnalyticsMetadata: Codable, Hashable, Sendable {
 	///   - maxDate: Last data point.
 	///   - ohlc: Price used.
 	///   - interval: Interval.
-	public init(symbols: [String], minDate: String, maxDate: String, ohlc: String, interval: String) {
+	///   - windowSize: Window size, for sliding-window analytics.
+	public init(symbols: [String], minDate: String, maxDate: String, ohlc: String, interval: String, windowSize: Int? = nil) {
 		self.symbols = symbols
 		self.minDate = minDate
 		self.maxDate = maxDate
 		self.ohlc = ohlc
 		self.interval = interval
+		self.windowSize = windowSize
 	}
 
 	/// Decodes metadata; `symbols` arrives comma-separated.
@@ -141,6 +145,7 @@ public struct AnalyticsMetadata: Codable, Hashable, Sendable {
 		self.maxDate = try container.decode(String.self, forKey: .maxDate)
 		self.ohlc = try container.decode(String.self, forKey: .ohlc)
 		self.interval = try container.decode(String.self, forKey: .interval)
+		self.windowSize = try container.decodeIfPresent(Int.self, forKey: .windowSize)
 	}
 
 	/// Encodes in Alpha Vantage's shape.
@@ -151,6 +156,7 @@ public struct AnalyticsMetadata: Codable, Hashable, Sendable {
 		try container.encode(maxDate, forKey: .maxDate)
 		try container.encode(ohlc, forKey: .ohlc)
 		try container.encode(interval, forKey: .interval)
+		try container.encodeIfPresent(windowSize, forKey: .windowSize)
 	}
 
 	private enum CodingKeys: String, CodingKey {
@@ -159,6 +165,19 @@ public struct AnalyticsMetadata: Codable, Hashable, Sendable {
 		case maxDate = "max_dt"
 		case ohlc
 		case interval
+		case windowSize = "window_size"
+	}
+}
+
+enum AnalyticsLookup {
+	/// Finds a calculation's result. Alpha Vantage upper-cases keys (`STDDEV(annualized=True)` comes back as
+	/// `STDDEV(ANNUALIZED=TRUE)`), so the full name and then the base name are matched ignoring case.
+	static func result(in calculations: [String: AnalyticsValue], for calculation: AnalyticsCalculation) -> AnalyticsValue? {
+		for name in [calculation.rawValue, calculation.name] {
+			if let exact = calculations[name] { return exact }
+			if let match = calculations.first(where: { $0.key.caseInsensitiveCompare(name) == .orderedSame }) { return match.value }
+		}
+		return nil
 	}
 }
 
@@ -179,12 +198,13 @@ public struct AnalyticsFixedWindow: Codable, Hashable, Sendable {
 		self.calculations = calculations
 	}
 
-	/// The raw result for a calculation, found by its full name (`STDDEV(annualized=True)`) or base name (`STDDEV`).
+	/// The raw result for a calculation, found by its full name (`STDDEV(annualized=True)`) or base name
+	/// (`STDDEV`), ignoring case.
 	///
 	/// - Parameter calculation: The calculation requested.
 	/// - Returns: The result as received, or `nil` if the response has none.
 	public func result(for calculation: AnalyticsCalculation) -> AnalyticsValue? {
-		calculations[calculation.rawValue] ?? calculations[calculation.name]
+		AnalyticsLookup.result(in: calculations, for: calculation)
 	}
 
 	/// A per-symbol result, such as `MEAN` or `STDDEV`: symbol to value.

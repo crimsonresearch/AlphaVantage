@@ -159,6 +159,15 @@ public enum AnalyticsCalculation: Hashable, Sendable {
 		}
 	}
 
+	/// `true` for the metrics `ANALYTICS_SLIDING_WINDOW` supports: mean, median, cumulative return, variance,
+	/// standard deviation, covariance and correlation.
+	public var supportsSlidingWindow: Bool {
+		switch self {
+		case .mean, .median, .cumulativeReturn, .variance, .standardDeviation, .covariance, .correlation: true
+		case .min, .max, .maxDrawdown, .histogram, .autocorrelation: false
+		}
+	}
+
 	/// Checks options.
 	///
 	/// - Throws: `AlphaVantageError.invalid` for a non-positive `bins` or `lag`.

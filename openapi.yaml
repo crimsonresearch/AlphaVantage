@@ -832,7 +832,7 @@ paths:
       tags:
         - "Alpha Intelligence"
       summary: "Analytics (fixed window)"
-      description: "Return analytics (min, max, mean, median, cumulative return, variance, standard deviation, max drawdown, histogram, autocorrelation, covariance, correlation) for symbols over one window. Results are under `payload.RETURNS_CALCULATIONS`, keyed by calculation: per-symbol metrics map symbol to a JSON number; matrix metrics such as CORRELATION send `index` (symbols) and the lower triangle. `meta_data.symbols` is sorted. Errors are `{\"error\": ..., \"trace\": ...}` rather than the usual notice keys. The demo key only accepts the documented example, so the other metrics' shapes are not confirmed."
+      description: "Return analytics (min, max, mean, median, cumulative return, variance, standard deviation, max drawdown, histogram, autocorrelation, covariance, correlation) for symbols over one window. Results are under `payload.RETURNS_CALCULATIONS`, keyed by calculation: per-symbol metrics map symbol to a JSON number; matrix metrics such as CORRELATION send `index` (symbols) and the lower triangle. `meta_data.symbols` may be in a different order from the request. Result keys are upper-cased (e.g. `STDDEV(ANNUALIZED=TRUE)`). Errors are `{\"error\": ..., \"trace\": ...}` rather than the usual notice keys. The demo key only accepts the documented example, so the other metrics' shapes are not confirmed."
       operationId: getAnalyticsFixedWindow
       parameters:
         - name: SYMBOLS
@@ -904,7 +904,7 @@ paths:
       tags:
         - "Alpha Intelligence"
       summary: "Analytics (sliding window)"
-      description: "Rolling statistics over a sliding window."
+      description: "Running return analytics over sliding windows, e.g. a moving variance over 5 years with a 100-point window. Supports MEAN, MEDIAN, CUMULATIVE_RETURN, VARIANCE, STDDEV, COVARIANCE and CORRELATION (free keys: one metric per request). Each result under `payload.RETURNS_CALCULATIONS` (keys upper-cased, e.g. `STDDEV(ANNUALIZED=TRUE)`) has `RUNNING_<METRIC>` (symbol to window end date to value), `window_start` (window end date to start date) and, for metrics with options, `params`. Errors are `{\"error\": ..., \"trace\": ...}`."
       operationId: getAnalyticsSlidingWindow
       parameters:
         - name: SYMBOLS
@@ -966,10 +966,10 @@ paths:
         - name: CALCULATIONS
           in: query
           required: true
-          description: "Comma-separated metrics: MEAN, MEDIAN, CUMULATIVE_RETURN, VARIANCE, STDDEV, COVARIANCE, CORRELATION. Free keys get one metric per request."
+          description: "Comma-separated metrics: MEAN, MEDIAN, CUMULATIVE_RETURN, VARIANCE, STDDEV, COVARIANCE, CORRELATION, some with options (e.g. `STDDEV(annualized=True)`). Free keys get one metric per request."
           schema:
             type: string
-          example: "MEAN,STDDEV"
+          example: "MEAN,STDDEV(annualized=True)"
       responses:
         "200":
           description: "Success. Errors and rate-limit notices are also returned with HTTP 200 (see `ErrorMessage`)."
@@ -977,7 +977,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/AnalyticsSlidingWindow"
                   - "$ref": "#/components/schemas/ErrorMessage"
   "/query?function=OVERVIEW":
     get:
@@ -5160,7 +5160,7 @@ components:
           properties:
             symbols:
               type: string
-              description: "Comma-separated, sorted, e.g. `AAPL,IBM,MSFT`."
+              description: "Comma-separated; order may differ from the request."
             min_dt:
               type: string
               description: "First data point used, e.g. `2023-07-03`."
@@ -5185,6 +5185,58 @@ components:
               type: object
               additionalProperties: true
               description: "Results keyed by calculation, e.g. `MEAN`: {symbol: number}; `CORRELATION`: {index: [symbols], correlation: [[lower triangle]]}."
+          required:
+            - RETURNS_CALCULATIONS
+          additionalProperties: true
+      required:
+        - meta_data
+        - payload
+      additionalProperties: true
+    AnalyticsSlidingWindow:
+      type: object
+      properties:
+        meta_data:
+          type: object
+          properties:
+            symbols:
+              type: string
+              description: "Comma-separated; order may differ from the request."
+            window_size:
+              type: integer
+            min_dt:
+              type: string
+            max_dt:
+              type: string
+            ohlc:
+              type: string
+            interval:
+              type: string
+          required:
+            - symbols
+            - window_size
+            - min_dt
+            - max_dt
+            - ohlc
+            - interval
+          additionalProperties: true
+        payload:
+          type: object
+          properties:
+            RETURNS_CALCULATIONS:
+              type: object
+              additionalProperties:
+                type: object
+                properties:
+                  window_start:
+                    type: object
+                    additionalProperties:
+                      type: string
+                  params:
+                    type: object
+                    additionalProperties: true
+                required:
+                  - window_start
+                additionalProperties: true
           required:
             - RETURNS_CALCULATIONS
           additionalProperties: true

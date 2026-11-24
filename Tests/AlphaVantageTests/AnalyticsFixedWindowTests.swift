@@ -113,7 +113,7 @@ struct AnalyticsFixedWindowTests {
 
 	@Test func decodesMetadata() throws {
 		let metadata = try decodeFixture().metadata
-		// Returned sorted, not in the requested order (AAPL, MSFT, IBM).
+		// Not in the requested order (AAPL, MSFT, IBM); the order Alpha Vantage returns is not guaranteed.
 		#expect(metadata.symbols == ["AAPL", "IBM", "MSFT"])
 		// The first trading day in the range, not the requested 2023-07-01.
 		#expect(metadata.minDate == "2023-07-03")

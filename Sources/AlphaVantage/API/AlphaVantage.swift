@@ -245,6 +245,25 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		                                                  calculations: calculations))
 	}
 
+	/// Calculates running return analytics (moving mean, variance, correlation and more) over sliding windows.
+	///
+	/// - Parameters:
+	///   - symbols: 1 to 50 symbols (free keys: up to 5).
+	///   - range: The data range.
+	///   - interval: Time between data points.
+	///   - ohlc: Price to use; Alpha Vantage defaults to close.
+	///   - windowSize: Data points per window, at least 10.
+	///   - calculations: Metrics to calculate; free keys may request one per call.
+	/// - Returns: The metadata and each calculation's running series.
+	/// - Throws: `AlphaVantageError.invalid` for invalid parameters, `AlphaVantageError.errorMessage` if Alpha
+	///   Vantage rejects the request, or network, HTTP or decoding errors.
+	public func analyticsSlidingWindow(symbols: [String], range: AnalyticsRange, interval: AnalyticsInterval,
+	                                   ohlc: AnalyticsOHLC? = nil, windowSize: Int,
+	                                   calculations: [AnalyticsCalculation]) async throws -> AnalyticsSlidingWindow {
+		try await object(for: AnalyticsSlidingWindowRequest(symbols: symbols, range: range, interval: interval, ohlc: ohlc,
+		                                                    windowSize: windowSize, calculations: calculations))
+	}
+
 	/// Fetches every index symbol ``indexData(symbol:interval:)`` supports, with its long-form name.
 	///
 	/// - Returns: Index symbol to name. Names are exactly as Alpha Vantage sends them; no order is implied.
