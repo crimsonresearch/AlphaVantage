@@ -21,6 +21,16 @@
         }
       }
     },
+    "function_analytics_fixed_window" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analytics (Fixed Window)"
+          }
+        }
+      }
+    },
     "function_congress_trades" : {
       "localizations" : {
         "en" : {

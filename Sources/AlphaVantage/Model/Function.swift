@@ -29,6 +29,7 @@ public enum Function: String, Hashable, CaseIterable, Sendable, Codable {
 	case insiderTransactions = "INSIDER_TRANSACTIONS"
 	case congressTrades = "CONGRESS_TRADES"
 	case institutionalHoldings = "INSTITUTIONAL_HOLDINGS"
+	case analyticsFixedWindow = "ANALYTICS_FIXED_WINDOW"
 	case search = "SYMBOL_SEARCH"
 	case marketStatus = "MARKET_STATUS"
 	case newsSentiment = "NEWS_SENTIMENT"
@@ -82,6 +83,8 @@ extension Function: CustomStringConvertible {
 			String(localized: "function_congress_trades", bundle: .module)
 		case .institutionalHoldings:
 			String(localized: "function_institutional_holdings", bundle: .module)
+		case .analyticsFixedWindow:
+			String(localized: "function_analytics_fixed_window", bundle: .module)
 		case .search:
 			String(localized: "function_search", bundle: .module)
 		case .marketStatus:

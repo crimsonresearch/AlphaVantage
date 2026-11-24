@@ -16,12 +16,18 @@ enum AlphaVantageNotice {
 	/// Returns the error a notice body represents, or `nil` for anything else.
 	///
 	/// A body is a notice only if it is a JSON object whose keys are all notice keys (`Error Message`,
-	/// `Information`, `Note`) with string values, so data that merely contains one of those keys is unaffected.
+	/// `Information`, `Note`) with string values, or only `error` and `trace` (the analytics endpoints' format),
+	/// so data that merely contains one of those keys is unaffected.
 	static func error(in data: Data) -> AlphaVantageError? {
 		guard data.count <= maximumNoticeSize,
 		      let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
 		      !object.isEmpty else {
 			return nil
+		}
+		// The analytics endpoints report errors as {"error": "...", "trace": "<server traceback>"}. The trace is
+		// internal detail, so only the message is kept.
+		if let message = object["error"] as? String, Set(object.keys).isSubset(of: ["error", "trace"]) {
+			return .errorMessage(message)
 		}
 		var messages: [String: String] = [:]
 		for (key, value) in object {

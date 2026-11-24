@@ -832,7 +832,7 @@ paths:
       tags:
         - "Alpha Intelligence"
       summary: "Analytics (fixed window)"
-      description: "Summary statistics over a fixed window, e.g. MEAN, STDDEV, MAX_DRAWDOWN, CORRELATION."
+      description: "Return analytics (min, max, mean, median, cumulative return, variance, standard deviation, max drawdown, histogram, autocorrelation, covariance, correlation) for symbols over one window. Results are under `payload.RETURNS_CALCULATIONS`, keyed by calculation: per-symbol metrics map symbol to a JSON number; matrix metrics such as CORRELATION send `index` (symbols) and the lower triangle. `meta_data.symbols` is sorted. Errors are `{\"error\": ..., \"trace\": ...}` rather than the usual notice keys. The demo key only accepts the documented example, so the other metrics' shapes are not confirmed."
       operationId: getAnalyticsFixedWindow
       parameters:
         - name: SYMBOLS
@@ -897,7 +897,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/AnalyticsFixedWindow"
                   - "$ref": "#/components/schemas/ErrorMessage"
   "/query?function=ANALYTICS_SLIDING_WINDOW":
     get:
@@ -3898,7 +3898,13 @@ components:
           type: string
         Note:
           type: string
-      description: "Alpha Vantage reports errors and rate-limit notices with HTTP 200 and one of these keys."
+        error:
+          type: string
+          description: "Analytics endpoints only."
+        trace:
+          type: string
+          description: "Server traceback; analytics endpoints only."
+      description: "Alpha Vantage reports errors and rate-limit notices with HTTP 200 and one of these keys. The analytics endpoints use `error` and `trace` instead."
       additionalProperties: true
     OHLCV:
       type: object
@@ -5145,6 +5151,46 @@ components:
         - total_institutional_holders
         - total_institutional_shares
         - holdings
+      additionalProperties: true
+    AnalyticsFixedWindow:
+      type: object
+      properties:
+        meta_data:
+          type: object
+          properties:
+            symbols:
+              type: string
+              description: "Comma-separated, sorted, e.g. `AAPL,IBM,MSFT`."
+            min_dt:
+              type: string
+              description: "First data point used, e.g. `2023-07-03`."
+            max_dt:
+              type: string
+            ohlc:
+              type: string
+              description: "e.g. `Close`."
+            interval:
+              type: string
+          required:
+            - symbols
+            - min_dt
+            - max_dt
+            - ohlc
+            - interval
+          additionalProperties: true
+        payload:
+          type: object
+          properties:
+            RETURNS_CALCULATIONS:
+              type: object
+              additionalProperties: true
+              description: "Results keyed by calculation, e.g. `MEAN`: {symbol: number}; `CORRELATION`: {index: [symbols], correlation: [[lower triangle]]}."
+          required:
+            - RETURNS_CALCULATIONS
+          additionalProperties: true
+      required:
+        - meta_data
+        - payload
       additionalProperties: true
     GenericObject:
       type: object

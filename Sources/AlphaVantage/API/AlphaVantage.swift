@@ -228,6 +228,23 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		try await object(for: InstitutionalHoldingsRequest(symbol: symbol))
 	}
 
+	/// Calculates return analytics (mean, variance, correlation and more) for symbols over one window.
+	///
+	/// - Parameters:
+	///   - symbols: 1 to 50 symbols (free keys: up to 5).
+	///   - range: The data range.
+	///   - interval: Time between data points.
+	///   - ohlc: Price to use; Alpha Vantage defaults to close.
+	///   - calculations: Metrics to calculate.
+	/// - Returns: The metadata and each calculation's result.
+	/// - Throws: `AlphaVantageError.invalid` for invalid parameters, `AlphaVantageError.errorMessage` if Alpha
+	///   Vantage rejects the request, or network, HTTP or decoding errors.
+	public func analyticsFixedWindow(symbols: [String], range: AnalyticsRange, interval: AnalyticsInterval,
+	                                 ohlc: AnalyticsOHLC? = nil, calculations: [AnalyticsCalculation]) async throws -> AnalyticsFixedWindow {
+		try await object(for: AnalyticsFixedWindowRequest(symbols: symbols, range: range, interval: interval, ohlc: ohlc,
+		                                                  calculations: calculations))
+	}
+
 	/// Fetches every index symbol ``indexData(symbol:interval:)`` supports, with its long-form name.
 	///
 	/// - Returns: Index symbol to name. Names are exactly as Alpha Vantage sends them; no order is implied.
