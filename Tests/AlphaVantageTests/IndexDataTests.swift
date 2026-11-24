@@ -8,6 +8,8 @@
 //  trimmed the same way (oldest 1997-03-07).
 //  Fixture: https://www.alphavantage.co/query?function=INDEX_DATA&symbol=COMP&interval=weekly&apikey=demo (2026-11-23),
 //  trimmed the same way (oldest 1997-04-04).
+//  Fixture: https://www.alphavantage.co/query?function=INDEX_DATA&symbol=NDX&interval=weekly&apikey=demo (2026-11-23),
+//  trimmed the same way (oldest 2017-01-06: NDX has only ~10 years of history, 517 weeks).
 //
 
 @testable import AlphaVantage
@@ -28,7 +30,7 @@ struct IndexDataTests {
 		return try IndexDataRequest(symbol: .dji, interval: .weekly).responseDataTransformer(data)
 	}
 
-	private static let fixtures = ["IndexDataDJIWeekly", "IndexDataSPXWeekly", "IndexDataCOMPWeekly"]
+	private static let fixtures = ["IndexDataDJIWeekly", "IndexDataSPXWeekly", "IndexDataCOMPWeekly", "IndexDataNDXWeekly"]
 
 	// MARK: - Request
 
@@ -110,6 +112,24 @@ struct IndexDataTests {
 		let oldest = try #require(series.data.last)
 		#expect(oldest.date == "1997-04-04")
 		#expect(oldest.close == Decimal(string: "1236.73"))
+	}
+
+	@Test func decodesNDX() throws {
+		let series = try decodeFixture("IndexDataNDXWeekly")
+		#expect(series.symbol == .ndx)
+		#expect(series.name == "NASDAQ-100 Index")
+		#expect(series.interval == .weekly)
+		#expect(series.data.count == 61)
+		let current = try #require(series.data.first)
+		#expect(current.date == "2026-11-23")
+		#expect(current.open == Decimal(string: "26889.29"))
+		#expect(current.high == Decimal(string: "27018.88"))
+		#expect(current.low == Decimal(string: "26386.42"))
+		#expect(current.close == Decimal(string: "26746.1"))
+		// Unlike DJI, SPX and COMP (1997), NDX history starts in 2017.
+		let oldest = try #require(series.data.last)
+		#expect(oldest.date == "2017-01-06")
+		#expect(oldest.close == Decimal(string: "5007.08"))
 	}
 
 	@Test func indicesCoverTheSameWeeks() throws {
