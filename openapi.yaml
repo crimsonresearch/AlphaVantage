@@ -371,13 +371,13 @@ paths:
       tags:
         - "Index Data"
       summary: "Index time series"
-      description: "Decades of daily, weekly or monthly open, high, low, close (OHLC) history for a market index, most recent first. Weekly and monthly points are dated by the period's last trading day; the current period by its latest trading day so far. Indices report no volume. History length varies by index: VIX goes back to 1990, DJI, SPX and COMP to 1997, NDX and RUT only to 2017. A few historical bars have inconsistent OHLC values (e.g. open below low).\n\n**Premium endpoint.**"
+      description: "Decades of daily, weekly or monthly open, high, low, close (OHLC) history for a market index, most recent first. Weekly and monthly points are dated by the period's last trading day; the current period by its latest trading day so far. Indices report no volume. History length varies by index: VIX goes back to 1990, DJI, SPX and COMP to 1997, NDX and RUT only to 2017. A few historical bars have inconsistent OHLC values (e.g. open below low). Less common catalog indices can have multi-year gaps and no bar for the current week (e.g. DJS).\n\n**Premium endpoint.**"
       operationId: getIndexData
       parameters:
         - name: symbol
           in: query
           required: true
-          description: "Index symbol, e.g. `DJI` (Dow Jones Industrial Average), `SPX` (S&P 500), `COMP` (Nasdaq Composite), `NDX` (Nasdaq-100), `VIX`, `RUT` (Russell 2000). See INDEX_CATALOG for others."
+          description: "Index symbol, e.g. `DJI` (Dow Jones Industrial Average), `SPX` (S&P 500), `COMP` (Nasdaq Composite), `NDX` (Nasdaq-100), `VIX`, `RUT` (Russell 2000), or any of the 200+ others in INDEX_CATALOG, e.g. `DJS`."
           schema:
             type: string
           example: DJI

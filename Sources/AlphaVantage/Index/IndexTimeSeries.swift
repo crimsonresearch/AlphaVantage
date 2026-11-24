@@ -36,7 +36,8 @@ public struct IndexTimeSeries: Codable, Hashable, Sendable {
 /// (for example a VIX open below the low in 2004), so don't assume `low <= open <= high` for old data.
 public struct IndexBar: Codable, Hashable, Sendable {
 	/// The period's date, `YYYY-MM-DD`. For weekly and monthly data, the period's last trading day; the
-	/// current, incomplete period is dated by its latest trading day so far.
+	/// current, incomplete period, when present, is dated by its latest trading day so far. Some catalog
+	/// indices (for example `DJS`) have no current-period bar and can have multi-year gaps.
 	///
 	/// Kept as a string because the response gives no time zone; parse it in the index's market zone if needed.
 	public let date: String

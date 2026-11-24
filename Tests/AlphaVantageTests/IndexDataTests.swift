@@ -176,6 +176,40 @@ struct IndexDataTests {
 		#expect(Set(decoded) == [.dji, .spx, .comp, .ndx, .vix, .rut])
 	}
 
+	// MARK: - Other catalog indices
+
+	// Fixture: https://www.alphavantage.co/query?function=INDEX_DATA&symbol=DJS&interval=weekly&apikey=demo (2026-11-23):
+	// the 60 most recent weeks, the two weeks either side of a 2019-2021 gap, and the oldest (2017-01-06).
+	// Kept out of `fixtures`: DJS doesn't follow the major indices' patterns.
+
+	@Test func decodesCatalogIndex() throws {
+		let data = try Bundle.module.mockData(forResource: "IndexDataDJSWeekly", withExtension: "json", subdirectory: "TestData")
+		let series = try IndexDataRequest(symbol: "DJS", interval: .weekly).responseDataTransformer(data)
+		#expect(series.symbol == "DJS")
+		#expect(series.name == "DJX SOQ")
+		#expect(series.interval == .weekly)
+		#expect(series.data.count == 63)
+		// Six decimal places decode to the same Decimal.
+		let latest = try #require(series.data.first)
+		#expect(latest.open == Decimal(string: "523.29"))
+		#expect(latest.close == Decimal(string: "491.13"))
+		#expect(series.data.last?.date == "2017-01-06")
+	}
+
+	@Test func catalogIndexDiffersFromMajorIndices() throws {
+		let data = try Bundle.module.mockData(forResource: "IndexDataDJSWeekly", withExtension: "json", subdirectory: "TestData")
+		let dates = try IndexDataRequest(symbol: "DJS", interval: .weekly).responseDataTransformer(data).data.map(\.date)
+		// No bar for the current, incomplete week: the latest is the previous Friday.
+		#expect(dates.first == "2026-11-20")
+		// A two-year gap with no data at all.
+		let afterGap = try #require(dates.firstIndex(of: "2021-01-08"))
+		#expect(dates[afterGap + 1] == "2019-01-30")
+		// Some recent weeks end on a Wednesday (holiday weeks), not Thursday or Friday.
+		#expect(dates.contains("2025-12-31"))
+		#expect(dates.contains("2025-12-24"))
+		#expect(dates == dates.sorted(by: >))
+	}
+
 	@Test func inconsistentSourceDataDecodesUnchanged() throws {
 		// The full VIX history has bars Alpha Vantage got wrong, e.g. an open below the low. Decoding
 		// checks format only, so these come through as-is rather than failing the whole series.
