@@ -21,6 +21,16 @@
         }
       }
     },
+    "function_congress_trades" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Congress Trades"
+          }
+        }
+      }
+    },
     "function_daily_adjusted_time_series" : {
       "localizations" : {
         "en" : {

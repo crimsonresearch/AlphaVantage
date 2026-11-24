@@ -762,16 +762,23 @@ paths:
       tags:
         - "Alpha Intelligence"
       summary: "Congress trades"
-      description: "Trades disclosed by members of the US Congress. Pass `symbol` or `bioguide_id`."
+      description: "Latest and historical stock trades disclosed by US congressional representatives, newest transaction first. Pass `symbol`, `bioguide_id`, or both (see POLITICIAN_METADATA). Amounts are disclosure ranges (`amount_min` to `amount_max`). Many fields can be `null`; `asset_type_code` is inconsistent (`ST`, `Stock`, `OP`, ...). `extraction_*` and `source_*` fields describe trades read from paper filings and are otherwise `null`."
       operationId: getCongressTrades
       parameters:
-        - "$ref": "#/components/parameters/symbolOptional"
+        - name: symbol
+          in: query
+          required: false
+          description: "Stock symbol, e.g. `AAPL`. Required unless `bioguide_id` is given."
+          schema:
+            type: string
+          example: AAPL
         - name: bioguide_id
           in: query
           required: false
-          description: "Congress member Bioguide ID."
+          description: "Congress member Bioguide ID, e.g. `S000510`. Required unless `symbol` is given."
           schema:
             type: string
+          example: S000510
         - "$ref": "#/components/parameters/datatype"
       responses:
         "200":
@@ -780,7 +787,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/CongressTrades"
                   - "$ref": "#/components/schemas/ErrorMessage"
             text/csv:
               schema:
@@ -4927,6 +4934,144 @@ components:
             additionalProperties: true
       required:
         - data
+      additionalProperties: true
+    CongressTrades:
+      type: object
+      properties:
+        symbol:
+          type: string
+          description: "Symbol queried; empty when querying by politician."
+        bioguide_id:
+          type: string
+          description: "Politician queried; empty when querying by symbol."
+        trades:
+          type: array
+          items:
+            type: object
+            properties:
+              chamber:
+                type: string
+                enum:
+                  - HOUSE
+                  - SENATE
+              politician:
+                type: string
+              bioguide_id:
+                type:
+                  - string
+                  - "null"
+              politician_canonical:
+                type:
+                  - string
+                  - "null"
+              party:
+                type:
+                  - string
+                  - "null"
+              state:
+                type:
+                  - string
+                  - "null"
+              ticker_reported:
+                type:
+                  - string
+                  - "null"
+              asset_type_code:
+                type:
+                  - string
+                  - "null"
+              filing_status:
+                type:
+                  - string
+                  - "null"
+              extraction_method:
+                type:
+                  - string
+                  - "null"
+              extraction_confidence:
+                type:
+                  - string
+                  - "null"
+              extraction_artifact_sha256:
+                type:
+                  - string
+                  - "null"
+              state_district:
+                type:
+                  - string
+                  - "null"
+                description: "House district, e.g. `HI01`; `null` for senators."
+              symbol:
+                type: string
+              ticker_source:
+                type: string
+                enum:
+                  - reported
+                  - inferred
+              asset_name:
+                type: string
+              transaction_type:
+                type: string
+                enum:
+                  - BUY
+                  - SELL
+                  - OTHER
+              transaction_date:
+                type: string
+                format: date
+              notification_date:
+                type:
+                  - string
+                  - "null"
+                format: date
+              amount_min:
+                type:
+                  - string
+                  - "null"
+                description: "Lower bound of the disclosed range, e.g. `1001.00`."
+              amount_max:
+                type:
+                  - string
+                  - "null"
+                description: "Upper bound, e.g. `15000.00`."
+              owner_code:
+                type: string
+                enum:
+                  - SELF
+                  - SPOUSE
+                  - JOINT
+                  - DEPENDENT_CHILD
+                  - OTHER
+              filed_date:
+                type: string
+                format: date
+              extraction_flags:
+                type:
+                  - array
+                  - "null"
+                items:
+                  type: string
+              source_page:
+                type:
+                  - integer
+                  - "null"
+              source_row:
+                type:
+                  - integer
+                  - "null"
+            required:
+              - chamber
+              - politician
+              - symbol
+              - ticker_source
+              - asset_name
+              - transaction_type
+              - transaction_date
+              - owner_code
+              - filed_date
+            additionalProperties: true
+      required:
+        - trades
       additionalProperties: true
     GenericObject:
       type: object

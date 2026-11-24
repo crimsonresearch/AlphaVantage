@@ -207,6 +207,18 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		try await object(for: InsiderTransactionsRequest(symbol: symbol, from: from))
 	}
 
+	/// Fetches stock trades disclosed by US congressional representatives, for a stock, a politician, or both.
+	///
+	/// - Parameters:
+	///   - symbol: Stock symbol, for example `AAPL`.
+	///   - bioguideID: Politician's Bioguide ID, for example `S000510`.
+	/// - Returns: The trades, newest transaction first.
+	/// - Throws: `AlphaVantageError.invalid` unless at least one of `symbol` and `bioguideID` is given, or network,
+	///   HTTP or decoding errors.
+	public func congressTrades(symbol: String? = nil, bioguideID: String? = nil) async throws -> CongressTrades {
+		try await object(for: CongressTradesRequest(symbol: symbol, bioguideID: bioguideID))
+	}
+
 	/// Fetches every index symbol ``indexData(symbol:interval:)`` supports, with its long-form name.
 	///
 	/// - Returns: Index symbol to name. Names are exactly as Alpha Vantage sends them; no order is implied.
