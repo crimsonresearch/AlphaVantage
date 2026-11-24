@@ -6,6 +6,8 @@
 //  trimmed to the 60 most recent weeks plus the oldest (1997-04-04).
 //  Fixture: https://www.alphavantage.co/query?function=INDEX_DATA&symbol=SPX&interval=weekly&apikey=demo (2026-11-23),
 //  trimmed the same way (oldest 1997-03-07).
+//  Fixture: https://www.alphavantage.co/query?function=INDEX_DATA&symbol=COMP&interval=weekly&apikey=demo (2026-11-23),
+//  trimmed the same way (oldest 1997-04-04).
 //
 
 @testable import AlphaVantage
@@ -26,7 +28,7 @@ struct IndexDataTests {
 		return try IndexDataRequest(symbol: .dji, interval: .weekly).responseDataTransformer(data)
 	}
 
-	private static let fixtures = ["IndexDataDJIWeekly", "IndexDataSPXWeekly"]
+	private static let fixtures = ["IndexDataDJIWeekly", "IndexDataSPXWeekly", "IndexDataCOMPWeekly"]
 
 	// MARK: - Request
 
@@ -93,11 +95,29 @@ struct IndexDataTests {
 		#expect(oldest.close == Decimal(string: "804.97"))
 	}
 
-	@Test func spxAndDJICoverTheSameWeeks() throws {
-		// Both trimmed fixtures keep the 60 most recent weeks from the same day.
+	@Test func decodesCOMP() throws {
+		let series = try decodeFixture("IndexDataCOMPWeekly")
+		#expect(series.symbol == .comp)
+		#expect(series.name == "NASDAQ Composite Index")
+		#expect(series.interval == .weekly)
+		#expect(series.data.count == 61)
+		let current = try #require(series.data.first)
+		#expect(current.date == "2026-11-23")
+		#expect(current.open == Decimal(string: "24269.75"))
+		#expect(current.high == Decimal(string: "24353.65"))
+		#expect(current.low == Decimal(string: "23794.96"))
+		#expect(current.close == Decimal(string: "24089.56"))
+		let oldest = try #require(series.data.last)
+		#expect(oldest.date == "1997-04-04")
+		#expect(oldest.close == Decimal(string: "1236.73"))
+	}
+
+	@Test func indicesCoverTheSameWeeks() throws {
+		// All trimmed fixtures keep the 60 most recent weeks, fetched the same day.
 		let dji = try decodeFixture().data.prefix(60).map(\.date)
-		let spx = try decodeFixture("IndexDataSPXWeekly").data.prefix(60).map(\.date)
-		#expect(dji == spx)
+		for fixture in Self.fixtures.dropFirst() {
+			#expect(try decodeFixture(fixture).data.prefix(60).map(\.date) == dji, "\(fixture)")
+		}
 	}
 
 	@Test(arguments: fixtures)
