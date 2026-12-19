@@ -311,6 +311,33 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		try await object(for: SplitsRequest(symbol: symbol))
 	}
 
+	/// Fetches annual and quarterly income statements of a company.
+	///
+	/// - Parameter symbol: Company symbol, for example `IBM`.
+	/// - Returns: The annual and quarterly reports, latest first. Values Alpha Vantage doesn't have are `nil`.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func incomeStatement(symbol: String) async throws -> FinancialStatements<IncomeStatement> {
+		try await object(for: IncomeStatementRequest(symbol: symbol))
+	}
+
+	/// Fetches annual and quarterly balance sheets of a company.
+	///
+	/// - Parameter symbol: Company symbol, for example `IBM`.
+	/// - Returns: The annual and quarterly reports, latest first. Values Alpha Vantage doesn't have are `nil`.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func balanceSheet(symbol: String) async throws -> FinancialStatements<BalanceSheet> {
+		try await object(for: BalanceSheetRequest(symbol: symbol))
+	}
+
+	/// Fetches annual and quarterly cash flow statements of a company.
+	///
+	/// - Parameter symbol: Company symbol, for example `IBM`.
+	/// - Returns: The annual and quarterly reports, latest first. Values Alpha Vantage doesn't have are `nil`.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func cashFlow(symbol: String) async throws -> FinancialStatements<CashFlow> {
+		try await object(for: CashFlowRequest(symbol: symbol))
+	}
+
 	/// Fetches every index symbol ``indexData(symbol:interval:)`` supports, with its long-form name.
 	///
 	/// - Returns: Index symbol to name. Names are exactly as Alpha Vantage sends them; no order is implied.

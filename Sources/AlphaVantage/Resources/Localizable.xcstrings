@@ -41,6 +41,26 @@
         }
       }
     },
+    "function_balance_sheet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balance Sheet"
+          }
+        }
+      }
+    },
+    "function_cash_flow" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cash Flow"
+          }
+        }
+      }
+    },
     "function_company_logo" : {
       "localizations" : {
         "en" : {
@@ -157,6 +177,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Historical Volume-to-Open-Interest Ratio"
+          }
+        }
+      }
+    },
+    "function_income_statement" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Income Statement"
           }
         }
       }
