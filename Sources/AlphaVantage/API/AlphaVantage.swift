@@ -302,6 +302,15 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		try await object(for: DividendsRequest(symbol: symbol))
 	}
 
+	/// Fetches historical share splits of an equity.
+	///
+	/// - Parameter symbol: Company symbol, for example `IBM`.
+	/// - Returns: Each split, latest first.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func splits(symbol: String) async throws -> Splits {
+		try await object(for: SplitsRequest(symbol: symbol))
+	}
+
 	/// Fetches every index symbol ``indexData(symbol:interval:)`` supports, with its long-form name.
 	///
 	/// - Returns: Index symbol to name. Names are exactly as Alpha Vantage sends them; no order is implied.

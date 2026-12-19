@@ -311,6 +311,16 @@
         }
       }
     },
+    "function_splits" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Splits"
+          }
+        }
+      }
+    },
     "function_top_gainers_losers" : {
       "localizations" : {
         "en" : {

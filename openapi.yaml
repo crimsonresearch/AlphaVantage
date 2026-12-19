@@ -1078,7 +1078,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/SymbolData"
+                  - "$ref": "#/components/schemas/Splits"
                   - "$ref": "#/components/schemas/ErrorMessage"
             text/csv:
               schema:
@@ -4649,18 +4649,29 @@ components:
             additionalProperties:
               type: string
       additionalProperties: true
-    SymbolData:
+    Splits:
       type: object
       properties:
         symbol:
           type: string
         data:
           type: array
+          description: "Latest split first."
           items:
             type: object
-            additionalProperties:
-              type: string
-      description: "Generic `{symbol, data: [...]}` envelope."
+            properties:
+              effective_date:
+                type: string
+                description: "`YYYY-MM-DD`."
+              split_factor:
+                type: string
+                description: "New shares per old share, e.g. `2.0000`."
+            required:
+              - effective_date
+              - split_factor
+      required:
+        - symbol
+        - data
       additionalProperties: true
     RealtimeBulkQuote:
       type: object
