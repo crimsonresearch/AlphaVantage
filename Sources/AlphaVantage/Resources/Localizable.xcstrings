@@ -111,6 +111,16 @@
         }
       }
     },
+    "function_etf_profile" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ETF Profile"
+          }
+        }
+      }
+    },
     "function_historical_options" : {
       "localizations" : {
         "en" : {

@@ -1037,7 +1037,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/ETFProfile"
                   - "$ref": "#/components/schemas/ErrorMessage"
   "/query?function=DIVIDENDS":
     get:
@@ -4529,6 +4529,55 @@ components:
         - symbol
         - logo_url_png
         - logo_url_svg
+      additionalProperties: true
+    ETFProfile:
+      type: object
+      description: "Values are strings; `n/a` when unavailable. Ratios and weights are fractions."
+      properties:
+        net_assets:
+          type: string
+        net_expense_ratio:
+          type: string
+        portfolio_turnover:
+          type: string
+        dividend_yield:
+          type: string
+        inception_date:
+          type: string
+          description: "`YYYY-MM-DD`."
+        last_updated:
+          type: string
+          description: "`YYYY-MM-DD HH:MM` and a time zone, e.g. `2026-12-18 00:01 UTC`."
+        leveraged:
+          type: string
+          enum:
+            - "YES"
+            - "NO"
+            - "n/a"
+        sectors:
+          type: array
+          items:
+            type: object
+            properties:
+              sector:
+                type: string
+              weight:
+                type: string
+        holdings:
+          type: array
+          items:
+            type: object
+            properties:
+              symbol:
+                type: string
+                description: "`n/a` for positions without a symbol, such as cash."
+              description:
+                type: string
+              weight:
+                type: string
+      required:
+        - sectors
+        - holdings
       additionalProperties: true
     FinancialStatements:
       type: object

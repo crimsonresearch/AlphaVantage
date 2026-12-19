@@ -121,6 +121,7 @@ struct AlphaVantageNoticeTests {
 		("analyticsSlidingWindow", { _ = try await $0.analyticsSlidingWindow(symbols: ["IBM"], range: .full, interval: .daily, windowSize: 20, calculations: [.mean]) }),
 		("companyOverview", { _ = try await $0.companyOverview(symbol: "IBM") }),
 		("companyLogo", { _ = try await $0.companyLogo(symbol: "IBM") }),
+		("etfProfile", { _ = try await $0.etfProfile(symbol: "QQQ") }),
 	]
 
 	private func respond(_ body: Data, identifier: String) async throws {

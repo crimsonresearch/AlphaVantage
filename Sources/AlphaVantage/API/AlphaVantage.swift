@@ -284,6 +284,15 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		try await object(for: CompanyLogoRequest(symbol: symbol))
 	}
 
+	/// Fetches key metrics, sector allocation and holdings of an ETF.
+	///
+	/// - Parameter symbol: ETF symbol, for example `QQQ`.
+	/// - Returns: The ETF's profile. Metrics Alpha Vantage has no value for are `nil`.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func etfProfile(symbol: String) async throws -> ETFProfile {
+		try await object(for: ETFProfileRequest(symbol: symbol))
+	}
+
 	/// Fetches every index symbol ``indexData(symbol:interval:)`` supports, with its long-form name.
 	///
 	/// - Returns: Index symbol to name. Names are exactly as Alpha Vantage sends them; no order is implied.
