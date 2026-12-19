@@ -264,6 +264,26 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		                                                    windowSize: windowSize, calculations: calculations))
 	}
 
+	/// Fetches company information, financial ratios and key metrics for an equity.
+	///
+	/// Alpha Vantage generally refreshes the data on the day a company reports earnings.
+	///
+	/// - Parameter symbol: Company symbol, for example `IBM`.
+	/// - Returns: The company overview. Metrics Alpha Vantage has no value for are `nil`.
+	/// - Throws: Network, HTTP or decoding errors. An unknown symbol throws `DecodingError`.
+	public func companyOverview(symbol: String) async throws -> CompanyOverview {
+		try await object(for: CompanyOverviewRequest(symbol: symbol))
+	}
+
+	/// Fetches the locations of a company's logo as PNG and SVG. The images themselves are not downloaded.
+	///
+	/// - Parameter symbol: Company symbol, for example `IBM`.
+	/// - Returns: The logo's PNG and SVG URLs.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func companyLogo(symbol: String) async throws -> CompanyLogo {
+		try await object(for: CompanyLogoRequest(symbol: symbol))
+	}
+
 	/// Fetches every index symbol ``indexData(symbol:interval:)`` supports, with its long-form name.
 	///
 	/// - Returns: Index symbol to name. Names are exactly as Alpha Vantage sends them; no order is implied.

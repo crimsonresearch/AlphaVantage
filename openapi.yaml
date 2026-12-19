@@ -997,6 +997,24 @@ paths:
                 oneOf:
                   - "$ref": "#/components/schemas/CompanyOverview"
                   - "$ref": "#/components/schemas/ErrorMessage"
+  "/query?function=COMPANY_LOGO":
+    get:
+      tags:
+        - "Fundamental Data"
+      summary: "Company logo"
+      description: "Locations of a company's logo in PNG and SVG formats."
+      operationId: getCompanyLogo
+      parameters:
+        - "$ref": "#/components/parameters/symbol"
+      responses:
+        "200":
+          description: "Success. Errors and rate-limit notices are also returned with HTTP 200 (see `ErrorMessage`)."
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - "$ref": "#/components/schemas/CompanyLogo"
+                  - "$ref": "#/components/schemas/ErrorMessage"
   "/query?function=ETF_PROFILE":
     get:
       tags:
@@ -4378,6 +4396,7 @@ components:
       additionalProperties: true
     CompanyOverview:
       type: object
+      description: "Values are strings; `None` or `-` when unavailable. An unknown symbol returns an empty object."
       properties:
         Symbol:
           type: string
@@ -4407,6 +4426,7 @@ components:
           type: string
         LatestQuarter:
           type: string
+          description: "`YYYY-MM-DD`."
         MarketCapitalization:
           type: string
         EBITDA:
@@ -4445,6 +4465,16 @@ components:
           type: string
         AnalystTargetPrice:
           type: string
+        AnalystRatingStrongBuy:
+          type: string
+        AnalystRatingBuy:
+          type: string
+        AnalystRatingHold:
+          type: string
+        AnalystRatingSell:
+          type: string
+        AnalystRatingStrongSell:
+          type: string
         TrailingPE:
           type: string
         ForwardPE:
@@ -4469,10 +4499,36 @@ components:
           type: string
         SharesOutstanding:
           type: string
+        SharesFloat:
+          type: string
+        PercentInsiders:
+          type: string
+          description: "Percentage points without a `%`."
+        PercentInstitutions:
+          type: string
+          description: "Percentage points without a `%`."
         DividendDate:
           type: string
+          description: "`YYYY-MM-DD`."
         ExDividendDate:
           type: string
+          description: "`YYYY-MM-DD`."
+      additionalProperties: true
+    CompanyLogo:
+      type: object
+      properties:
+        symbol:
+          type: string
+        logo_url_png:
+          type: string
+          format: uri
+        logo_url_svg:
+          type: string
+          format: uri
+      required:
+        - symbol
+        - logo_url_png
+        - logo_url_svg
       additionalProperties: true
     FinancialStatements:
       type: object

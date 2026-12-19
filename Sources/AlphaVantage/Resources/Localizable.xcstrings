@@ -41,6 +41,26 @@
         }
       }
     },
+    "function_company_logo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Company Logo"
+          }
+        }
+      }
+    },
+    "function_company_overview" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Company Overview"
+          }
+        }
+      }
+    },
     "function_congress_trades" : {
       "localizations" : {
         "en" : {
