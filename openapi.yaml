@@ -1056,7 +1056,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/SymbolData"
+                  - "$ref": "#/components/schemas/Dividends"
                   - "$ref": "#/components/schemas/ErrorMessage"
             text/csv:
               schema:
@@ -4578,6 +4578,39 @@ components:
       required:
         - sectors
         - holdings
+      additionalProperties: true
+    Dividends:
+      type: object
+      properties:
+        symbol:
+          type: string
+        data:
+          type: array
+          description: "Latest ex-dividend date first."
+          items:
+            type: object
+            properties:
+              ex_dividend_date:
+                type: string
+                description: "`YYYY-MM-DD`."
+              declaration_date:
+                type: string
+                description: "`YYYY-MM-DD`, or `None` when unavailable."
+              record_date:
+                type: string
+                description: "`YYYY-MM-DD`, or `None` when unavailable."
+              payment_date:
+                type: string
+                description: "`YYYY-MM-DD`, or `None` when unavailable."
+              amount:
+                type: string
+                description: "Amount per share."
+            required:
+              - ex_dividend_date
+              - amount
+      required:
+        - symbol
+        - data
       additionalProperties: true
     FinancialStatements:
       type: object

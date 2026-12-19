@@ -122,6 +122,7 @@ struct AlphaVantageNoticeTests {
 		("companyOverview", { _ = try await $0.companyOverview(symbol: "IBM") }),
 		("companyLogo", { _ = try await $0.companyLogo(symbol: "IBM") }),
 		("etfProfile", { _ = try await $0.etfProfile(symbol: "QQQ") }),
+		("dividends", { _ = try await $0.dividends(symbol: "IBM") }),
 	]
 
 	private func respond(_ body: Data, identifier: String) async throws {

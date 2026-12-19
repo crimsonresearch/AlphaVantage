@@ -111,6 +111,16 @@
         }
       }
     },
+    "function_dividends" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dividends"
+          }
+        }
+      }
+    },
     "function_etf_profile" : {
       "localizations" : {
         "en" : {

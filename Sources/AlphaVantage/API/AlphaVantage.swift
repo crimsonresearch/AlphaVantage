@@ -293,6 +293,15 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		try await object(for: ETFProfileRequest(symbol: symbol))
 	}
 
+	/// Fetches historical and declared future dividends of an equity.
+	///
+	/// - Parameter symbol: Company symbol, for example `IBM`.
+	/// - Returns: Each dividend, latest first. Dates Alpha Vantage has no value for are `nil`.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func dividends(symbol: String) async throws -> Dividends {
+		try await object(for: DividendsRequest(symbol: symbol))
+	}
+
 	/// Fetches every index symbol ``indexData(symbol:interval:)`` supports, with its long-form name.
 	///
 	/// - Returns: Index symbol to name. Names are exactly as Alpha Vantage sends them; no order is implied.

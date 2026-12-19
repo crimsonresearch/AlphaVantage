@@ -34,6 +34,7 @@ public enum Function: String, Hashable, CaseIterable, Sendable, Codable {
 	case companyOverview = "OVERVIEW"
 	case companyLogo = "COMPANY_LOGO"
 	case etfProfile = "ETF_PROFILE"
+	case dividends = "DIVIDENDS"
 	case search = "SYMBOL_SEARCH"
 	case marketStatus = "MARKET_STATUS"
 	case newsSentiment = "NEWS_SENTIMENT"
@@ -97,6 +98,8 @@ extension Function: CustomStringConvertible {
 			String(localized: "function_company_logo", bundle: .module)
 		case .etfProfile:
 			String(localized: "function_etf_profile", bundle: .module)
+		case .dividends:
+			String(localized: "function_dividends", bundle: .module)
 		case .search:
 			String(localized: "function_search", bundle: .module)
 		case .marketStatus:

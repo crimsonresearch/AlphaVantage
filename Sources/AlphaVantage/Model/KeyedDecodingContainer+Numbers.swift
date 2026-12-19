@@ -105,4 +105,17 @@ extension KeyedDecodingContainer {
 		}
 		return value
 	}
+
+	/// Decodes a string at `key` with `parse`, or returns `nil` if Alpha Vantage has no value for it.
+	///
+	/// - Throws: `DecodingError.dataCorrupted` if there is a value and `parse` rejects it.
+	func decodeAvailable<T>(forKey key: Key, _ parse: (String) -> T?) throws -> T? {
+		guard let string = try decodeIfPresent(String.self, forKey: key), !["", "n/a", "None", "-"].contains(string) else {
+			return nil
+		}
+		guard let value = parse(string) else {
+			throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not a valid \(T.self): \(string)")
+		}
+		return value
+	}
 }
