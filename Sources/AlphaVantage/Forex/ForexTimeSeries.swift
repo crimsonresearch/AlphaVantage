@@ -13,8 +13,8 @@ public struct ForexTimeSeries: Codable, Hashable, Sendable {
   public let fromSymbol: String
   /// Destination currency code, for example `USD`.
   public let toSymbol: String
-  /// The latest bar's timestamp.
-  public let lastRefreshed: String
+  /// The latest bar's timestamp, in ``timeZone``.
+  public let lastRefreshed: MarketTimestamp
   /// The intraday interval; `nil` for daily, weekly and monthly series.
   public let interval: IntradayInterval?
   /// The output size; sent for intraday and daily series only.
@@ -35,7 +35,7 @@ public struct ForexTimeSeries: Codable, Hashable, Sendable {
   ///   - outputSize: The output size.
   ///   - timeZone: The time zone of the timestamps.
   ///   - bars: The bars, latest first.
-  public init(information: String, fromSymbol: String, toSymbol: String, lastRefreshed: String, interval: IntradayInterval?,
+  public init(information: String, fromSymbol: String, toSymbol: String, lastRefreshed: MarketTimestamp, interval: IntradayInterval?,
               outputSize: OutputSize?, timeZone: TimeZone, bars: [ForexBar])
   {
     self.information = information
@@ -83,7 +83,7 @@ public struct ForexTimeSeries: Codable, Hashable, Sendable {
 public struct ForexBar: Codable, Hashable, Sendable {
   /// `YYYY-MM-DD`, or `YYYY-MM-DD HH:MM:SS` for intraday series. Weekly and monthly bars are dated by their last
   /// trading day.
-  public let timestamp: String
+  public let timestamp: MarketTimestamp
   /// Opening rate.
   public let open: Decimal
   /// Highest rate.
@@ -101,7 +101,7 @@ public struct ForexBar: Codable, Hashable, Sendable {
   ///   - high: Highest rate.
   ///   - low: Lowest rate.
   ///   - close: Closing rate.
-  public init(timestamp: String, open: Decimal, high: Decimal, low: Decimal, close: Decimal) {
+  public init(timestamp: MarketTimestamp, open: Decimal, high: Decimal, low: Decimal, close: Decimal) {
     self.timestamp = timestamp
     self.open = open
     self.high = high

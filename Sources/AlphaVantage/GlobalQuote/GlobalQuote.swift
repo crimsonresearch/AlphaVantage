@@ -26,13 +26,14 @@ public struct GlobalQuote: Codable, Hashable, Sendable {
   public let low: Decimal
   public let price: Decimal
   public let volume: Int64
-  public let latestTradingDay: Date
+  /// The trading day the quote is for.
+  public let latestTradingDay: MarketDay
   public let previousClose: Decimal
   public let change: Decimal
   /// Change as a fraction of the previous close: `"0.2501%"` decodes as `0.002501`.
   public let changePercent: Double
 
-  public init(symbol: String, open: Decimal, high: Decimal, low: Decimal, price: Decimal, volume: Int64, latestTradingDay: Date,
+  public init(symbol: String, open: Decimal, high: Decimal, low: Decimal, price: Decimal, volume: Int64, latestTradingDay: MarketDay,
               previousClose: Decimal, change: Decimal, changePercent: Double)
   {
     self.symbol = symbol
@@ -55,8 +56,7 @@ public struct GlobalQuote: Codable, Hashable, Sendable {
     self.low = try container.decodeDecimalString(forKey: .low)
     self.price = try container.decodeDecimalString(forKey: .price)
     self.volume = try container.decodeInt64String(forKey: .volume)
-    // The quote names no time zone; Alpha Vantage reports trading days in US/Eastern.
-    self.latestTradingDay = try container.decodeMarketDate(forKey: .latestTradingDay, in: MarketDate.defaultTimeZone)
+    self.latestTradingDay = try container.decode(MarketDay.self, forKey: .latestTradingDay)
     self.previousClose = try container.decodeDecimalString(forKey: .previousClose)
     self.change = try container.decodeDecimalString(forKey: .change)
     self.changePercent = try (container.decodePercentagePointsString(forKey: .changePercent) / 100).doubleValue

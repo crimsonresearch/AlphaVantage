@@ -70,13 +70,13 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
   ///   - month: A month in history to query, since 2000-01.
   ///   - outputSize: `.compact` (latest 100 points) or `.full`.
   ///   - entitlement: `.realtime` or `.delayed` data (premium).
-  /// - Returns: The decoded time series, for example ``TimeSeriesIntraday5Min``.
+  /// - Returns: The bars, latest first.
   /// - Throws: Network, HTTP or decoding errors.
-  public func timeSeriesIntraday<T: Decodable>(symbol: String, interval: IntradayInterval, adjusted: Bool? = nil,
+  public func timeSeriesIntraday(symbol: String, interval: IntradayInterval, adjusted: Bool? = nil,
                                                extendedHours: Bool? = nil, month: YearMonth? = nil,
-                                               outputSize: OutputSize? = nil, entitlement: Entitlement? = nil) async throws -> T
+                                               outputSize: OutputSize? = nil, entitlement: Entitlement? = nil) async throws -> StockTimeSeries
   {
-    try await object(for: TimeSeriesIntradayRequest<T>(symbol: symbol, interval: interval, adjusted: adjusted,
+    try await object(for: TimeSeriesIntradayRequest(symbol: symbol, interval: interval, adjusted: adjusted,
                                                        extendedHours: extendedHours, month: month,
                                                        outputSize: outputSize, entitlement: entitlement))
   }
@@ -89,7 +89,7 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
   ///     Left `nil`, it is not sent.
   /// - Returns: The decoded daily time series.
   /// - Throws: Network, HTTP or decoding errors.
-  public func timeSeriesDaily(symbol: String, outputSize: OutputSize? = nil) async throws -> TimeSeriesDaily {
+  public func timeSeriesDaily(symbol: String, outputSize: OutputSize? = nil) async throws -> StockTimeSeries {
     try await object(for: TimeSeriesDailyRequest(symbol: symbol, outputSize: outputSize))
   }
 
@@ -616,12 +616,12 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
   /// - Returns: The decoded daily adjusted time series.
   /// - Throws: Network, HTTP or decoding errors.
   public func timeSeriesDailyAdjusted(symbol: String, outputSize: OutputSize? = nil,
-                                      entitlement: Entitlement? = nil) async throws -> TimeSeriesDailyAdjusted
+                                      entitlement: Entitlement? = nil) async throws -> AdjustedStockTimeSeries
   {
     try await object(for: TimeSeriesDailyAdjustedRequest(symbol: symbol, outputSize: outputSize, entitlement: entitlement))
   }
 
-  public func timeSeriesWeekly(symbol: String) async throws -> TimeSeriesWeekly {
+  public func timeSeriesWeekly(symbol: String) async throws -> StockTimeSeries {
     try await object(for: TimeSeriesWeeklyRequest(symbol: symbol))
   }
 
@@ -630,11 +630,11 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
   /// - Parameter symbol: Equity symbol, for example `IBM` or `TSCO.LON`.
   /// - Returns: The decoded weekly adjusted time series.
   /// - Throws: Network, HTTP or decoding errors.
-  public func timeSeriesWeeklyAdjusted(symbol: String) async throws -> TimeSeriesWeeklyAdjusted {
+  public func timeSeriesWeeklyAdjusted(symbol: String) async throws -> AdjustedStockTimeSeries {
     try await object(for: TimeSeriesWeeklyAdjustedRequest(symbol: symbol))
   }
 
-  public func timeSeriesMonthly(symbol: String) async throws -> TimeSeriesMonthly {
+  public func timeSeriesMonthly(symbol: String) async throws -> StockTimeSeries {
     try await object(for: TimeSeriesMonthlyRequest(symbol: symbol))
   }
 
@@ -643,7 +643,7 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
   /// - Parameter symbol: Equity symbol, for example `IBM` or `TSCO.LON`.
   /// - Returns: The decoded monthly adjusted time series.
   /// - Throws: Network, HTTP or decoding errors.
-  public func timeSeriesMonthlyAdjusted(symbol: String) async throws -> TimeSeriesMonthlyAdjusted {
+  public func timeSeriesMonthlyAdjusted(symbol: String) async throws -> AdjustedStockTimeSeries {
     try await object(for: TimeSeriesMonthlyAdjustedRequest(symbol: symbol))
   }
 

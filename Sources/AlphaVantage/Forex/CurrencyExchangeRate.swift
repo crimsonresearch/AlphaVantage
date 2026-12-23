@@ -16,8 +16,8 @@ public struct CurrencyExchangeRate: Codable, Hashable, Sendable {
   public let toName: String
   /// Units of the destination currency per unit of the source currency.
   public let rate: Decimal
-  /// When the rate was taken, `YYYY-MM-DD HH:MM:SS` in ``timeZone``.
-  public let lastRefreshed: String
+  /// When the rate was taken, in ``timeZone``.
+  public let lastRefreshed: MarketTimestamp
   /// The time zone of ``lastRefreshed``, usually UTC.
   public let timeZone: TimeZone
   /// Bid price. `nil` when Alpha Vantage has none.
@@ -37,7 +37,7 @@ public struct CurrencyExchangeRate: Codable, Hashable, Sendable {
   ///   - timeZone: The time zone of `lastRefreshed`.
   ///   - bidPrice: Bid price.
   ///   - askPrice: Ask price.
-  public init(fromCode: String, fromName: String, toCode: String, toName: String, rate: Decimal, lastRefreshed: String,
+  public init(fromCode: String, fromName: String, toCode: String, toName: String, rate: Decimal, lastRefreshed: MarketTimestamp,
               timeZone: TimeZone, bidPrice: Decimal?, askPrice: Decimal?)
   {
     self.fromCode = fromCode
@@ -79,12 +79,12 @@ public struct CurrencyExchangeRate: Codable, Hashable, Sendable {
       }
       return try NumberedTimeSeries.decimal(value, field: label, timestamp: "exchange rate")
     }
-    let lastRefreshed = try required("Last Refreshed")
-    guard MarketDate.isTimestamp(lastRefreshed) else {
-      throw NumberedTimeSeries.corrupted("Last Refreshed is not a timestamp: \(lastRefreshed)")
+    let lastRefreshedText = try required("Last Refreshed")
+    guard let lastRefreshed = MarketTimestamp(lastRefreshedText) else {
+      throw NumberedTimeSeries.corrupted("Last Refreshed is not a timestamp: \(lastRefreshedText)")
     }
     let zoneName = try required("Time Zone")
-    guard let timeZone = TimeZone(identifier: zoneName) else {
+    guard let timeZone = MarketDate.timeZone(named: zoneName) else {
       throw NumberedTimeSeries.corrupted("Unknown time zone \(zoneName)")
     }
     return try CurrencyExchangeRate(

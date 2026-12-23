@@ -25,12 +25,12 @@ struct ResponseDataTransformerTests {
   }
 
   @Test func timeSeriesDecode() throws {
-    #expect(try TimeSeriesDailyRequest(symbol: "AAPL").responseDataTransformer(fixture("TimeSeriesDaily")).metadata.symbol == "AAPL")
-    #expect(try TimeSeriesWeeklyRequest(symbol: "AAPL").responseDataTransformer(fixture("TimeSeriesWeekly")).metadata.symbol == "AAPL")
-    #expect(try TimeSeriesMonthlyRequest(symbol: "AAPL").responseDataTransformer(fixture("TimeSeriesMonthly")).metadata.symbol == "AAPL")
-    let intraday = try TimeSeriesIntradayRequest<TimeSeriesIntraday5Min>(symbol: "AAPL", interval: .fiveMinutes)
+    #expect(try TimeSeriesDailyRequest(symbol: "AAPL").responseDataTransformer(fixture("TimeSeriesDaily")).symbol == "AAPL")
+    #expect(try TimeSeriesWeeklyRequest(symbol: "AAPL").responseDataTransformer(fixture("TimeSeriesWeekly")).symbol == "AAPL")
+    #expect(try TimeSeriesMonthlyRequest(symbol: "AAPL").responseDataTransformer(fixture("TimeSeriesMonthly")).symbol == "AAPL")
+    let intraday = try TimeSeriesIntradayRequest(symbol: "AAPL", interval: .fiveMinutes)
       .responseDataTransformer(fixture("TimeSeriesIntraday5min"))
-    #expect(intraday.timeSeries.count == 100)
+    #expect(intraday.bars.count == 100)
   }
 
   @Test func defaultDecodableTransformer() throws {

@@ -12,7 +12,7 @@ import Synchronization
 import Testing
 
 struct IntradayParametersTests {
-  private typealias Request = TimeSeriesIntradayRequest<TimeSeriesIntraday5Min>
+  private typealias Request = TimeSeriesIntradayRequest
 
   private func queryItems(_ url: URL?) -> [String: String] {
     guard let url, let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems else { return [:] }
@@ -48,7 +48,7 @@ struct IntradayParametersTests {
       captured.withLock { $0 = request.url }
     }
     let api = AlphaVantage.mocked(testIdentifier: testIdentifier)
-    let _: TimeSeriesIntraday5Min = try await api.timeSeriesIntraday(symbol: "IBM", interval: .fiveMinutes,
+    _ = try await api.timeSeriesIntraday(symbol: "IBM", interval: .fiveMinutes,
                                                                      month: YearMonth(year: 2009, month: 1),
                                                                      outputSize: .full)
     let items = queryItems(captured.withLock { $0 })

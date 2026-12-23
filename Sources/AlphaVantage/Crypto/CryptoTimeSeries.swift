@@ -17,8 +17,8 @@ public struct CryptoTimeSeries: Codable, Hashable, Sendable {
   public let market: String
   /// Market currency name, for example `Euro`.
   public let marketName: String
-  /// The latest bar's timestamp.
-  public let lastRefreshed: String
+  /// The latest bar's timestamp, in ``timeZone``.
+  public let lastRefreshed: MarketTimestamp
   /// The intraday interval; `nil` for daily, weekly and monthly series.
   public let interval: IntradayInterval?
   /// The output size; sent for intraday series only.
@@ -41,7 +41,7 @@ public struct CryptoTimeSeries: Codable, Hashable, Sendable {
   ///   - outputSize: The output size.
   ///   - timeZone: The time zone of the timestamps.
   ///   - bars: The bars, latest first.
-  public init(information: String, symbol: String, name: String, market: String, marketName: String, lastRefreshed: String,
+  public init(information: String, symbol: String, name: String, market: String, marketName: String, lastRefreshed: MarketTimestamp,
               interval: IntradayInterval?, outputSize: OutputSize?, timeZone: TimeZone, bars: [CryptoBar])
   {
     self.information = information
@@ -94,7 +94,7 @@ public struct CryptoTimeSeries: Codable, Hashable, Sendable {
 public struct CryptoBar: Codable, Hashable, Sendable {
   /// `YYYY-MM-DD`, or `YYYY-MM-DD HH:MM:SS` for intraday series. The current, incomplete week or month is dated by
   /// today.
-  public let timestamp: String
+  public let timestamp: MarketTimestamp
   /// Opening price.
   public let open: Decimal
   /// Highest price.
@@ -115,7 +115,7 @@ public struct CryptoBar: Codable, Hashable, Sendable {
   ///   - low: Lowest price.
   ///   - close: Closing price.
   ///   - volume: Volume traded.
-  public init(timestamp: String, open: Decimal, high: Decimal, low: Decimal, close: Decimal, volume: Decimal) {
+  public init(timestamp: MarketTimestamp, open: Decimal, high: Decimal, low: Decimal, close: Decimal, volume: Decimal) {
     self.timestamp = timestamp
     self.open = open
     self.high = high

@@ -124,7 +124,7 @@ struct TechnicalIndicatorValidationTests {
                              series: ["2026-12-22 20:00": ["SMA": "1"], "2026-12-22 04:00": ["SMA": "2"]])
     let series = try TechnicalIndicatorRequest(indicator: .sma(timePeriod: 10, seriesType: .close), symbol: "IBM",
                                                interval: .fifteenMinutes).responseDataTransformer(data)
-    #expect(series.values.map(\.timestamp) == ["2026-12-22 20:00", "2026-12-22 04:00"])
+    #expect(series.values.map(\.timestamp.description) == ["2026-12-22 20:00", "2026-12-22 04:00"])
     // 20:00 US/Eastern in December is 01:00 UTC the next day.
     #expect(try series.date(of: #require(series.values.first)) == Date(timeIntervalSince1970: 1797987600))
   }

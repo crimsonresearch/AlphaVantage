@@ -8,7 +8,7 @@ import HTTPRequestable
 /// `TIME_SERIES_DAILY_ADJUSTED`: daily OHLCV with adjusted close and split/dividend events. Premium.
 @Endpoint(queryItems: ["function": Function.timeSeriesDailyAdjusted.rawValue])
 public struct TimeSeriesDailyAdjustedRequest: HTTPRequestConfigurable {
-  public typealias ResultType = TimeSeriesDailyAdjusted
+  public typealias ResultType = AdjustedStockTimeSeries
 
   /// Creates a daily adjusted time series request. Optional parameters left `nil` are not sent.
   ///
@@ -24,5 +24,9 @@ public struct TimeSeriesDailyAdjustedRequest: HTTPRequestConfigurable {
     if let entitlement {
       queryItems.append(URLQueryItem(name: "entitlement", value: entitlement.rawValue))
     }
+  }
+
+  public var responseDataTransformer: Transformer<Data, ResultType> {
+    { data in try AdjustedStockTimeSeries.decode(from: data, seriesKey: "Time Series (Daily)", hasSplitCoefficient: true) }
   }
 }

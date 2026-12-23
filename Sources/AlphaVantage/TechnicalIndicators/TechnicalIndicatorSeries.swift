@@ -10,8 +10,8 @@ public struct TechnicalIndicatorSeries: Codable, Hashable, Sendable {
   public let symbol: String
   /// The indicator's name as Alpha Vantage gives it, for example `Simple Moving Average (SMA)`.
   public let indicatorName: String
-  /// The latest data point's timestamp, `YYYY-MM-DD` or, for intraday intervals, `YYYY-MM-DD HH:MM:SS`.
-  public let lastRefreshed: String
+  /// The latest data point's timestamp, in ``timeZone``.
+  public let lastRefreshed: MarketTimestamp
   /// Time between data points.
   public let interval: IndicatorInterval
   /// The time zone the timestamps are in, usually `US/Eastern`.
@@ -32,7 +32,7 @@ public struct TechnicalIndicatorSeries: Codable, Hashable, Sendable {
   ///   - timeZone: The time zone of the timestamps.
   ///   - parameters: The parameters Alpha Vantage used.
   ///   - values: The data points, latest first.
-  public init(symbol: String, indicatorName: String, lastRefreshed: String, interval: IndicatorInterval, timeZone: TimeZone,
+  public init(symbol: String, indicatorName: String, lastRefreshed: MarketTimestamp, interval: IndicatorInterval, timeZone: TimeZone,
               parameters: [String: String], values: [TechnicalIndicatorValue])
   {
     self.symbol = symbol
@@ -44,19 +44,19 @@ public struct TechnicalIndicatorSeries: Codable, Hashable, Sendable {
     self.values = values
   }
 
-  /// The instant a data point's timestamp names, in ``timeZone``. A date without a time is midnight at its start.
+  /// The instant a data point's timestamp names, in ``timeZone``. A day-only timestamp is the start of that day.
   ///
   /// - Parameter value: One of ``values``.
-  /// - Returns: The instant, or `nil` if the timestamp doesn't parse (it always does for decoded values).
+  /// - Returns: The instant.
   public func date(of value: TechnicalIndicatorValue) -> Date? {
-    MarketDate.date(from: value.timestamp, in: timeZone)
+    value.timestamp.date(in: timeZone)
   }
 }
 
 /// One data point of a ``TechnicalIndicatorSeries``.
 public struct TechnicalIndicatorValue: Codable, Hashable, Sendable {
-  /// `YYYY-MM-DD`, or `YYYY-MM-DD HH:MM` for intraday intervals, in the series' time zone.
-  public let timestamp: String
+  /// A day, or a day and time for intraday intervals, in the series' time zone.
+  public let timestamp: MarketTimestamp
   /// The values by field name, for example `["SMA": 254.032]` or `["MACD": …, "MACD_Signal": …, "MACD_Hist": …]`.
   /// ``TechnicalIndicator/fieldNames`` lists an indicator's fields.
   public let fields: [String: Decimal]
@@ -66,7 +66,7 @@ public struct TechnicalIndicatorValue: Codable, Hashable, Sendable {
   /// - Parameters:
   ///   - timestamp: The timestamp.
   ///   - fields: The values by field name.
-  public init(timestamp: String, fields: [String: Decimal]) {
+  public init(timestamp: MarketTimestamp, fields: [String: Decimal]) {
     self.timestamp = timestamp
     self.fields = fields
   }
@@ -111,27 +111,26 @@ extension TechnicalIndicatorSeries {
     }
     let symbol = try take("Symbol")
     let indicatorName = try take("Indicator")
-    let lastRefreshed = try take("Last Refreshed")
-    guard MarketDate.isTimestamp(lastRefreshed) else {
-      throw corrupted("Last Refreshed is not a timestamp: \(lastRefreshed)")
+    let lastRefreshedText = try take("Last Refreshed")
+    guard let lastRefreshed = MarketTimestamp(lastRefreshedText) else {
+      throw corrupted("Last Refreshed is not a timestamp: \(lastRefreshedText)")
     }
     let intervalName = try take("Interval")
     guard let interval = IndicatorInterval(rawValue: intervalName) else {
       throw corrupted("Unknown interval \(intervalName)")
     }
-    // Most indicators write the zone as "US/Eastern Time", which is not a zone identifier.
+    // Most indicators write the zone as "US/Eastern Time", which MarketDate.timeZone(named:) accepts.
     let zoneName = try take("Time Zone")
-    let identifier = zoneName.hasSuffix(" Time") ? String(zoneName.dropLast(5)) : zoneName
-    guard let timeZone = TimeZone(identifier: identifier) else {
+    guard let timeZone = MarketDate.timeZone(named: zoneName) else {
       throw corrupted("Unknown time zone \(zoneName)")
     }
 
     let expected = Set(fieldNames)
     var values: [TechnicalIndicatorValue] = []
     values.reserveCapacity(raw.series.count)
-    for (timestamp, strings) in raw.series {
-      guard MarketDate.isTimestamp(timestamp) else {
-        throw corrupted("Not a timestamp: \(timestamp)")
+    for (key, strings) in raw.series {
+      guard let timestamp = MarketTimestamp(key) else {
+        throw corrupted("Not a timestamp: \(key)")
       }
       guard Set(strings.keys) == expected else {
         throw corrupted("\(timestamp) has fields \(strings.keys.sorted()), expected \(fieldNames.sorted())")
@@ -145,7 +144,7 @@ extension TechnicalIndicatorSeries {
       }
       values.append(TechnicalIndicatorValue(timestamp: timestamp, fields: fields))
     }
-    // JSON objects have no order; the timestamps sort chronologically as strings.
+    // JSON objects have no order.
     values.sort { $0.timestamp > $1.timestamp }
     return TechnicalIndicatorSeries(symbol: symbol, indicatorName: indicatorName, lastRefreshed: lastRefreshed, interval: interval,
                                     timeZone: timeZone, parameters: metadata, values: values)

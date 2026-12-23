@@ -43,7 +43,7 @@ struct DailyParametersTests {
     }
     let api = AlphaVantage.mocked(testIdentifier: testIdentifier)
     let series = try await api.timeSeriesDaily(symbol: "AAPL", outputSize: .full)
-    #expect(series.metadata.symbol == "AAPL")
+    #expect(series.symbol == "AAPL")
     let items = queryItems(captured.withLock { $0 })
     #expect(items["outputsize"] == "full")
     #expect(items["apikey"] == "demo")

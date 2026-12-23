@@ -11,7 +11,7 @@ import HTTPTypes
 
 @Endpoint(queryItems: ["function": Function.timeSeriesDaily.rawValue])
 public struct TimeSeriesDailyRequest: HTTPRequestConfigurable {
-  public typealias ResultType = TimeSeriesDaily
+  public typealias ResultType = StockTimeSeries
 
   /// Creates a raw (as-traded) daily time series request.
   ///
@@ -24,5 +24,9 @@ public struct TimeSeriesDailyRequest: HTTPRequestConfigurable {
     if let outputSize {
       queryItems.append(URLQueryItem(name: "outputsize", value: outputSize.rawValue))
     }
+  }
+
+  public var responseDataTransformer: Transformer<Data, ResultType> {
+    { data in try StockTimeSeries.decode(from: data, seriesKey: "Time Series (Daily)") }
   }
 }

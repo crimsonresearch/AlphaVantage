@@ -12,7 +12,30 @@ struct NumberedTimeSeries {
   /// Metadata by label, numbers removed: `From Symbol` → `EUR`.
   var metadata: [String: String]
   /// Data points, latest first, each with its fields by label: `open` → `1.06990`.
-  let rows: [(timestamp: String, fields: [String: String])]
+  let rows: [Row]
+
+  /// One data point.
+  struct Row {
+    let timestamp: MarketTimestamp
+    let fields: [String: String]
+
+    /// The field labeled `field` as a number.
+    ///
+    /// - Throws: `DecodingError.dataCorrupted` if it is missing or not a number.
+    func decimal(_ field: String) throws -> Decimal {
+      try NumberedTimeSeries.decimal(fields[field], field: field, timestamp: timestamp)
+    }
+
+    /// The field labeled `field` as a whole, non-negative count, such as a volume. `"25.0000"` is accepted as 25.
+    ///
+    /// - Throws: `DecodingError.dataCorrupted` if it is missing, negative, fractional or not a number.
+    func volume(_ field: String) throws -> Int64 {
+      guard let string = fields[field], let count = NumberString.count(string) else {
+        throw NumberedTimeSeries.corrupted("\(timestamp) \(field) is not a whole number: \(fields[field] ?? "nil")")
+      }
+      return Int64(count)
+    }
+  }
 
   /// Parses a response.
   ///
@@ -32,11 +55,11 @@ struct NumberedTimeSeries {
     guard seriesKeys.count == 1, let seriesKey = seriesKeys.first, let series = raw.series[seriesKey] else {
       throw Self.corrupted("Expected one series starting with \(seriesPrefix), found \(seriesKeys.sorted())")
     }
-    var rows: [(timestamp: String, fields: [String: String])] = []
+    var rows: [Row] = []
     rows.reserveCapacity(series.count)
-    for (timestamp, values) in series {
-      guard MarketDate.isTimestamp(timestamp) else {
-        throw Self.corrupted("Not a timestamp: \(timestamp)")
+    for (key, values) in series {
+      guard let timestamp = MarketTimestamp(key) else {
+        throw Self.corrupted("Not a timestamp: \(key)")
       }
       var labeled: [String: String] = [:]
       for (key, value) in values {
@@ -45,7 +68,7 @@ struct NumberedTimeSeries {
       guard Set(labeled.keys) == fields else {
         throw Self.corrupted("\(timestamp) has fields \(labeled.keys.sorted()), expected \(fields.sorted())")
       }
-      rows.append((timestamp, labeled))
+      rows.append(Row(timestamp: timestamp, fields: labeled))
     }
     rows.sort { $0.timestamp > $1.timestamp }
     self.metadata = metadata
@@ -63,18 +86,18 @@ struct NumberedTimeSeries {
   }
 
   /// Takes `Last Refreshed`, requiring a timestamp.
-  mutating func takeLastRefreshed() throws -> String {
+  mutating func takeLastRefreshed() throws -> MarketTimestamp {
     let value = try take("Last Refreshed")
-    guard MarketDate.isTimestamp(value) else {
+    guard let timestamp = MarketTimestamp(value) else {
       throw Self.corrupted("Last Refreshed is not a timestamp: \(value)")
     }
-    return value
+    return timestamp
   }
 
-  /// Takes `Time Zone`, requiring a known zone identifier.
+  /// Takes `Time Zone`, requiring a known zone.
   mutating func takeTimeZone() throws -> TimeZone {
     let name = try take("Time Zone")
-    guard let zone = TimeZone(identifier: name) else {
+    guard let zone = MarketDate.timeZone(named: name) else {
       throw Self.corrupted("Unknown time zone \(name)")
     }
     return zone
@@ -94,7 +117,7 @@ struct NumberedTimeSeries {
   /// Parses `string` as a number.
   ///
   /// - Throws: `DecodingError.dataCorrupted` naming `field` and `timestamp` if it isn't one.
-  static func decimal(_ string: String?, field: String, timestamp: String) throws -> Decimal {
+  static func decimal(_ string: String?, field: String, timestamp: some CustomStringConvertible) throws -> Decimal {
     guard let string, let value = NumberString.decimal(string) else {
       throw corrupted("\(timestamp) \(field) is not a number: \(string ?? "nil")")
     }

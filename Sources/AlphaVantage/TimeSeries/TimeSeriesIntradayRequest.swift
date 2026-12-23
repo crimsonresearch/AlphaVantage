@@ -8,8 +8,11 @@ import Foundation
 import HTTPRequestable
 
 @Endpoint(queryItems: ["function": Function.timeSeriesIntraday.rawValue])
-public struct TimeSeriesIntradayRequest<T: Decodable>: HTTPRequestConfigurable {
-  public typealias ResultType = T
+public struct TimeSeriesIntradayRequest: HTTPRequestConfigurable {
+  public typealias ResultType = StockTimeSeries
+
+  /// The interval requested; the response must use it.
+  public let interval: IntradayInterval
 
   /// Creates an intraday time series request. Optional parameters left `nil` are not sent,
   /// so Alpha Vantage applies its defaults.
@@ -29,6 +32,7 @@ public struct TimeSeriesIntradayRequest<T: Decodable>: HTTPRequestConfigurable {
               month: YearMonth? = nil, outputSize: OutputSize? = nil, entitlement: Entitlement? = nil)
   {
     queryItems.append(URLQueryItem(name: "symbol", value: symbol))
+    self.interval = interval
     queryItems.append(URLQueryItem(name: "interval", value: interval.rawValue))
     if let adjusted {
       queryItems.append(URLQueryItem(name: "adjusted", value: String(adjusted)))
@@ -45,5 +49,9 @@ public struct TimeSeriesIntradayRequest<T: Decodable>: HTTPRequestConfigurable {
     if let entitlement {
       queryItems.append(URLQueryItem(name: "entitlement", value: entitlement.rawValue))
     }
+  }
+
+  public var responseDataTransformer: Transformer<Data, ResultType> {
+    { [interval] data in try StockTimeSeries.decode(from: data, seriesKey: "Time Series (\(interval.rawValue))") }
   }
 }

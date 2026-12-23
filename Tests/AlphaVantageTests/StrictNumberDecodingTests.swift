@@ -69,19 +69,6 @@ struct StrictNumberDecodingTests {
     #expect(quote.changePercent == 0.002501)
   }
 
-  @Test(arguments: ["1. open", "4. close", "5. volume"])
-  func intradayQuoteRejectsBadNumbers(field: String) throws {
-    var fields = ["1. open": "1", "2. high": "1", "3. low": "1", "4. close": "1", "5. volume": "1"]
-    fields[field] = "1.2.3"
-    let data = try json(fields)
-    #expect(throws: DecodingError.self) { try JSONDecoder().decode(IntradayQuote.self, from: data) }
-  }
-
-  @Test func intradayQuoteRejectsFractionalVolume() throws {
-    let data = try json(["1. open": "1", "2. high": "1", "3. low": "1", "4. close": "1", "5. volume": "10.5"])
-    #expect(throws: DecodingError.self) { try JSONDecoder().decode(IntradayQuote.self, from: data) }
-  }
-
   @Test(arguments: [("price", "n/a"), ("change_amount", "12abc"), ("change_percentage", "201.3333"), ("volume", "1e6")])
   func topMoverRejectsBadNumbers(field: String, value: String) throws {
     var fields = ["ticker": "X", "price": "1", "change_amount": "0", "change_percentage": "0%", "volume": "1"]
@@ -135,13 +122,13 @@ struct StrictNumberDecodingTests {
     let _: Double = mover.changePercentage
     #expect(mover.changePercentage == 201.3333)
 
-    let bar = IntradayQuote(open: 1, high: 1, low: 1, close: 1, volume: 1)
+    let day = try #require(MarketTimestamp("2026-12-22"))
+    let bar = StockBar(timestamp: day, open: 1, high: 1, low: 1, close: 1, volume: 1)
     let _: [Decimal] = [bar.open, bar.high, bar.low, bar.close]
-    let adjusted = PeriodAdjustedQuote(open: 1, high: 1, low: 1, close: 1, adjustedClose: 1, volume: 1, dividendAmount: 0)
+    let adjusted = AdjustedStockBar(timestamp: day, open: 1, high: 1, low: 1, close: 1, adjustedClose: 1, volume: 1,
+                                    dividendAmount: 0, splitCoefficient: 1)
     let _: [Decimal] = [adjusted.adjustedClose, adjusted.dividendAmount]
-    let daily = DailyAdjustedQuote(open: 1, high: 1, low: 1, close: 1, adjustedClose: 1, volume: 1, dividendAmount: 0,
-                                   splitCoefficient: 1)
-    let _: [Decimal] = [daily.adjustedClose, daily.dividendAmount]
+    let _: Decimal? = adjusted.splitCoefficient
 
     let match = try #require(SymbolSearchRequest(query: "x").responseDataTransformer(
       Bundle.module.mockData(forResource: "SymbolSearch", withExtension: "json", subdirectory: "TestData")

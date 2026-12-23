@@ -11,12 +11,19 @@ import Foundation
 /// Alpha Vantage reports times in the market's local time zone, which the response metadata names
 /// (for example `US/Eastern`). Parsing in the device's time zone would give the wrong instant.
 enum MarketDate {
-  /// Zone Alpha Vantage uses for US market data, and the fallback when a response names an unknown zone.
+  /// Zone Alpha Vantage uses for US market data whose responses don't name one, such as bulk quotes.
   static let defaultTimeZone = TimeZone(identifier: "US/Eastern") ?? TimeZone(identifier: "America/New_York") ?? .gmt
 
-  /// Resolves a time zone name from response metadata, falling back to ``defaultTimeZone``.
-  static func timeZone(named identifier: String) -> TimeZone {
-    TimeZone(identifier: identifier) ?? defaultTimeZone
+  /// Resolves a time zone name from response metadata.
+  ///
+  /// Alpha Vantage writes names such as `US/Eastern`, `UTC`, and sometimes `US/Eastern Time`; a trailing ` Time` is
+  /// ignored.
+  ///
+  /// - Returns: `nil` for a name that isn't a known zone. Callers throw rather than guess, because a wrong zone shifts
+  ///   every timestamp.
+  static func timeZone(named name: String) -> TimeZone? {
+    let trimmed = name.hasSuffix(" Time") ? String(name.dropLast(" Time".count)) : name
+    return TimeZone(identifier: trimmed)
   }
 
   /// Parses a time zone as Alpha Vantage writes it in search results: a fixed UTC offset such as
@@ -47,23 +54,6 @@ enum MarketDate {
     guard hours <= 14 else { return nil }
     let seconds = (hours * 3600 + minutes * 60) * (sign == "-" ? -1 : 1)
     return TimeZone(secondsFromGMT: seconds)
-  }
-
-  /// Whether `string` is `YYYY-MM-DD`, `YYYY-MM-DD HH:MM` or `YYYY-MM-DD HH:MM:SS` with a real date and time.
-  static func isTimestamp(_ string: String) -> Bool {
-    let parts = string.split(separator: " ", omittingEmptySubsequences: false)
-    guard (1 ... 2).contains(parts.count), MarketDay(String(parts[0])) != nil else {
-      return false
-    }
-    guard parts.count == 2 else {
-      return true
-    }
-    let time = parts[1].split(separator: ":", omittingEmptySubsequences: false)
-    guard (2 ... 3).contains(time.count), time.allSatisfy({ $0.utf8.count == 2 && $0.allSatisfy(\.isASCII) && $0.allSatisfy(\.isNumber) }) else {
-      return false
-    }
-    let numbers = time.compactMap { Int($0) }
-    return numbers.count == time.count && numbers[0] < 24 && numbers.dropFirst().allSatisfy { $0 < 60 }
   }
 
   /// Parses `string` as `yyyy-MM-dd HH:mm:ss.SSS`, `yyyy-MM-dd HH:mm:ss`, `yyyy-MM-dd HH:mm` or `yyyy-MM-dd` in `timeZone`.

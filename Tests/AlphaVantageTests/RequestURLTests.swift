@@ -24,7 +24,7 @@ struct RequestURLTests {
   }
 
   @Test func intradayURL() throws {
-    let url = try TimeSeriesIntradayRequest<TimeSeriesIntraday5Min>(symbol: "AAPL", interval: .fiveMinutes).url
+    let url = try TimeSeriesIntradayRequest(symbol: "AAPL", interval: .fiveMinutes).url
     #expect(url.path() == "/query")
     #expect(queryItems(url) == ["function": "TIME_SERIES_INTRADAY", "symbol": "AAPL", "interval": "5min"])
   }

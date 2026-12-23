@@ -46,7 +46,7 @@ struct GlobalQuoteParametersTests {
     #expect(quote.previousClose == Decimal(string: "223.88"))
     #expect(quote.change == Decimal(string: "0.56"))
     #expect(quote.changePercent == 0.002501)
-    #expect(quote.latestTradingDay == ISO8601DateFormatter().date(from: "2026-11-20T05:00:00Z"))
+    #expect(quote.latestTradingDay == MarketDay("2026-11-20"))
   }
 
   @Test func decodesShenzhenQuoteWithNegativeChange() throws {

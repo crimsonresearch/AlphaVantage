@@ -93,7 +93,7 @@ struct AlphaVantageNoticeTests {
   /// Every client method, so a notice from any endpoint is covered.
   private static let calls: [(String, @Sendable (AlphaVantage) async throws -> Void)] = [
     ("globalQuote", { _ = try await $0.globalQuote(symbol: "IBM") }),
-    ("timeSeriesIntraday", { let _: TimeSeriesIntraday5Min = try await $0.timeSeriesIntraday(symbol: "IBM", interval: .fiveMinutes) }),
+    ("timeSeriesIntraday", { _ = try await $0.timeSeriesIntraday(symbol: "IBM", interval: .fiveMinutes) }),
     ("timeSeriesDaily", { _ = try await $0.timeSeriesDaily(symbol: "IBM") }),
     ("timeSeriesDailyAdjusted", { _ = try await $0.timeSeriesDailyAdjusted(symbol: "IBM") }),
     ("timeSeriesWeekly", { _ = try await $0.timeSeriesWeekly(symbol: "IBM") }),
