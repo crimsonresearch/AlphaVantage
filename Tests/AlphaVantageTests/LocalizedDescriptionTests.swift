@@ -5,6 +5,7 @@
 //
 
 @testable import AlphaVantage
+import Foundation
 import Testing
 
 struct LocalizedDescriptionTests {
@@ -24,5 +25,24 @@ struct LocalizedDescriptionTests {
   func functionHasName(function: Function) {
     #expect(!function.description.isEmpty)
     #expect(!function.description.hasPrefix("function_"))
+  }
+
+  @Test func everyFunctionIsListedOnce() {
+    #expect(Function.allCases.count == 128)
+    #expect(Set(Function.allCases).count == 128)
+    #expect(Set(Function.allCases.map(\.rawValue)).count == 128)
+  }
+
+  @Test func unknownFunctionShowsItsQueryValue() {
+    let future = Function(rawValue: "SOME_NEW_FUNCTION")
+    #expect(future.description == "SOME_NEW_FUNCTION")
+    #expect(!Function.allCases.contains(future))
+    #expect(Function(rawValue: "TIME_SERIES_DAILY") == .timeSeriesDaily)
+  }
+
+  @Test func functionCodesAsItsQueryValue() throws {
+    let data = try JSONEncoder().encode([Function.sma, .timeSeriesDaily])
+    #expect(String(decoding: data, as: UTF8.self) == #"["SMA","TIME_SERIES_DAILY"]"#)
+    #expect(try JSONDecoder().decode([Function].self, from: data) == [.sma, .timeSeriesDaily])
   }
 }

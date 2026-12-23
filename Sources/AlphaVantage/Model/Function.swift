@@ -6,396 +6,430 @@
 
 import Foundation
 
-public enum Function: String, Hashable, CaseIterable, Sendable, Codable {
-  case timeSeriesIntraday = "TIME_SERIES_INTRADAY"
-  case timeSeriesDaily = "TIME_SERIES_DAILY"
-  case timeSeriesDailyAdjusted = "TIME_SERIES_DAILY_ADJUSTED"
-  case timeSeriesWeekly = "TIME_SERIES_WEEKLY"
-  case timeSeriesWeeklyAdjusted = "TIME_SERIES_WEEKLY_ADJUSTED"
-  case timeSeriesMonthly = "TIME_SERIES_MONTHLY"
-  case timeSeriesMonthlyAdjusted = "TIME_SERIES_MONTHLY_ADJUSTED"
-  case quote = "GLOBAL_QUOTE"
-  case realtimeBulkQuotes = "REALTIME_BULK_QUOTES"
-  case realtimeBulkBidAskPrices = "REALTIME_BULK_BID_ASK_PRICES"
-  case indexData = "INDEX_DATA"
-  case indexCatalog = "INDEX_CATALOG"
-  case realtimeOptions = "REALTIME_OPTIONS"
-  case realtimePutCallRatio = "REALTIME_PUT_CALL_RATIO"
-  case realtimeVolumeOpenInterestRatio = "REALTIME_VOLUME_OPEN_INTEREST_RATIO"
-  case historicalOptions = "HISTORICAL_OPTIONS"
-  case historicalPutCallRatio = "HISTORICAL_PUT_CALL_RATIO"
-  case historicalVolumeOpenInterestRatio = "HISTORICAL_VOLUME_OPEN_INTEREST_RATIO"
-  case earningsCallTranscript = "EARNINGS_CALL_TRANSCRIPT"
-  case insiderTransactions = "INSIDER_TRANSACTIONS"
-  case congressTrades = "CONGRESS_TRADES"
-  case institutionalHoldings = "INSTITUTIONAL_HOLDINGS"
-  case analyticsFixedWindow = "ANALYTICS_FIXED_WINDOW"
-  case analyticsSlidingWindow = "ANALYTICS_SLIDING_WINDOW"
-  case companyOverview = "OVERVIEW"
-  case companyLogo = "COMPANY_LOGO"
-  case etfProfile = "ETF_PROFILE"
-  case dividends = "DIVIDENDS"
-  case splits = "SPLITS"
-  case incomeStatement = "INCOME_STATEMENT"
-  case balanceSheet = "BALANCE_SHEET"
-  case cashFlow = "CASH_FLOW"
-  case sharesOutstanding = "SHARES_OUTSTANDING"
-  case earnings = "EARNINGS"
-  case earningsEstimates = "EARNINGS_ESTIMATES"
-  case listingStatus = "LISTING_STATUS"
-  case earningsCalendar = "EARNINGS_CALENDAR"
-  case ipoCalendar = "IPO_CALENDAR"
-  case wti = "WTI"
-  case brent = "BRENT"
-  case naturalGas = "NATURAL_GAS"
-  case copper = "COPPER"
-  case aluminum = "ALUMINUM"
-  case wheat = "WHEAT"
-  case corn = "CORN"
-  case cotton = "COTTON"
-  case sugar = "SUGAR"
-  case coffee = "COFFEE"
-  case allCommodities = "ALL_COMMODITIES"
-  case goldSilverSpot = "GOLD_SILVER_SPOT"
-  case goldSilverHistory = "GOLD_SILVER_HISTORY"
-  case realGDP = "REAL_GDP"
-  case realGDPPerCapita = "REAL_GDP_PER_CAPITA"
-  case treasuryYield = "TREASURY_YIELD"
-  case federalFundsRate = "FEDERAL_FUNDS_RATE"
-  case cpi = "CPI"
-  case inflation = "INFLATION"
-  case retailSales = "RETAIL_SALES"
-  case durables = "DURABLES"
-  case unemployment = "UNEMPLOYMENT"
-  case nonfarmPayroll = "NONFARM_PAYROLL"
-  case sma = "SMA"
-  case ema = "EMA"
-  case wma = "WMA"
-  case dema = "DEMA"
-  case tema = "TEMA"
-  case trima = "TRIMA"
-  case kama = "KAMA"
-  case mama = "MAMA"
-  case vwap = "VWAP"
-  case t3 = "T3"
-  case macd = "MACD"
-  case macdext = "MACDEXT"
-  case stoch = "STOCH"
-  case stochf = "STOCHF"
-  case rsi = "RSI"
-  case stochrsi = "STOCHRSI"
-  case willr = "WILLR"
-  case adx = "ADX"
-  case adxr = "ADXR"
-  case apo = "APO"
-  case ppo = "PPO"
-  case mom = "MOM"
-  case bop = "BOP"
-  case cci = "CCI"
-  case cmo = "CMO"
-  case roc = "ROC"
-  case rocr = "ROCR"
-  case aroon = "AROON"
-  case aroonosc = "AROONOSC"
-  case mfi = "MFI"
-  case trix = "TRIX"
-  case ultosc = "ULTOSC"
-  case dx = "DX"
-  case minusDI = "MINUS_DI"
-  case plusDI = "PLUS_DI"
-  case minusDM = "MINUS_DM"
-  case plusDM = "PLUS_DM"
-  case bbands = "BBANDS"
-  case midpoint = "MIDPOINT"
-  case midprice = "MIDPRICE"
-  case sar = "SAR"
-  case trange = "TRANGE"
-  case atr = "ATR"
-  case natr = "NATR"
-  case ad = "AD"
-  case adosc = "ADOSC"
-  case obv = "OBV"
-  case htTrendline = "HT_TRENDLINE"
-  case htSine = "HT_SINE"
-  case htTrendmode = "HT_TRENDMODE"
-  case htDCPeriod = "HT_DCPERIOD"
-  case htDCPhase = "HT_DCPHASE"
-  case htPhasor = "HT_PHASOR"
-  case politicianMetadata = "POLITICIAN_METADATA"
-  case currencyExchangeRate = "CURRENCY_EXCHANGE_RATE"
-  case fxIntraday = "FX_INTRADAY"
-  case fxDaily = "FX_DAILY"
-  case fxWeekly = "FX_WEEKLY"
-  case fxMonthly = "FX_MONTHLY"
-  case cryptoIntraday = "CRYPTO_INTRADAY"
-  case digitalCurrencyDaily = "DIGITAL_CURRENCY_DAILY"
-  case digitalCurrencyWeekly = "DIGITAL_CURRENCY_WEEKLY"
-  case digitalCurrencyMonthly = "DIGITAL_CURRENCY_MONTHLY"
-  case search = "SYMBOL_SEARCH"
-  case marketStatus = "MARKET_STATUS"
-  case newsSentiment = "NEWS_SENTIMENT"
-  case topGainersLosers = "TOP_GAINERS_LOSERS"
+/// An Alpha Vantage API function, the `function` query parameter: for example `TIME_SERIES_DAILY` or `SMA`.
+///
+/// A struct rather than an enum, so supporting a new endpoint adds a constant without breaking code that uses this
+/// type. ``allCases`` lists the functions this version of the library implements.
+public struct Function: RawRepresentable, Hashable, Sendable, Codable {
+  /// The value sent as `function`, for example `TIME_SERIES_DAILY`.
+  public let rawValue: String
+
+  /// Creates a function from its query value.
+  ///
+  /// - Parameter rawValue: The value sent as `function`, for example `TIME_SERIES_DAILY`.
+  public init(rawValue: String) {
+    self.rawValue = rawValue
+  }
+
+  /// Decodes the query value.
+  ///
+  /// - Throws: `DecodingError` if the value isn't a string.
+  public init(from decoder: any Decoder) throws {
+    try self.init(rawValue: decoder.singleValueContainer().decode(String.self))
+  }
+
+  /// Encodes the query value.
+  public func encode(to encoder: any Encoder) throws {
+    var container = encoder.singleValueContainer()
+    try container.encode(rawValue)
+  }
+
+  public static let timeSeriesIntraday = Function(rawValue: "TIME_SERIES_INTRADAY")
+  public static let timeSeriesDaily = Function(rawValue: "TIME_SERIES_DAILY")
+  public static let timeSeriesDailyAdjusted = Function(rawValue: "TIME_SERIES_DAILY_ADJUSTED")
+  public static let timeSeriesWeekly = Function(rawValue: "TIME_SERIES_WEEKLY")
+  public static let timeSeriesWeeklyAdjusted = Function(rawValue: "TIME_SERIES_WEEKLY_ADJUSTED")
+  public static let timeSeriesMonthly = Function(rawValue: "TIME_SERIES_MONTHLY")
+  public static let timeSeriesMonthlyAdjusted = Function(rawValue: "TIME_SERIES_MONTHLY_ADJUSTED")
+  public static let quote = Function(rawValue: "GLOBAL_QUOTE")
+  public static let realtimeBulkQuotes = Function(rawValue: "REALTIME_BULK_QUOTES")
+  public static let realtimeBulkBidAskPrices = Function(rawValue: "REALTIME_BULK_BID_ASK_PRICES")
+  public static let indexData = Function(rawValue: "INDEX_DATA")
+  public static let indexCatalog = Function(rawValue: "INDEX_CATALOG")
+  public static let realtimeOptions = Function(rawValue: "REALTIME_OPTIONS")
+  public static let realtimePutCallRatio = Function(rawValue: "REALTIME_PUT_CALL_RATIO")
+  public static let realtimeVolumeOpenInterestRatio = Function(rawValue: "REALTIME_VOLUME_OPEN_INTEREST_RATIO")
+  public static let historicalOptions = Function(rawValue: "HISTORICAL_OPTIONS")
+  public static let historicalPutCallRatio = Function(rawValue: "HISTORICAL_PUT_CALL_RATIO")
+  public static let historicalVolumeOpenInterestRatio = Function(rawValue: "HISTORICAL_VOLUME_OPEN_INTEREST_RATIO")
+  public static let earningsCallTranscript = Function(rawValue: "EARNINGS_CALL_TRANSCRIPT")
+  public static let insiderTransactions = Function(rawValue: "INSIDER_TRANSACTIONS")
+  public static let congressTrades = Function(rawValue: "CONGRESS_TRADES")
+  public static let institutionalHoldings = Function(rawValue: "INSTITUTIONAL_HOLDINGS")
+  public static let analyticsFixedWindow = Function(rawValue: "ANALYTICS_FIXED_WINDOW")
+  public static let analyticsSlidingWindow = Function(rawValue: "ANALYTICS_SLIDING_WINDOW")
+  public static let companyOverview = Function(rawValue: "OVERVIEW")
+  public static let companyLogo = Function(rawValue: "COMPANY_LOGO")
+  public static let etfProfile = Function(rawValue: "ETF_PROFILE")
+  public static let dividends = Function(rawValue: "DIVIDENDS")
+  public static let splits = Function(rawValue: "SPLITS")
+  public static let incomeStatement = Function(rawValue: "INCOME_STATEMENT")
+  public static let balanceSheet = Function(rawValue: "BALANCE_SHEET")
+  public static let cashFlow = Function(rawValue: "CASH_FLOW")
+  public static let sharesOutstanding = Function(rawValue: "SHARES_OUTSTANDING")
+  public static let earnings = Function(rawValue: "EARNINGS")
+  public static let earningsEstimates = Function(rawValue: "EARNINGS_ESTIMATES")
+  public static let listingStatus = Function(rawValue: "LISTING_STATUS")
+  public static let earningsCalendar = Function(rawValue: "EARNINGS_CALENDAR")
+  public static let ipoCalendar = Function(rawValue: "IPO_CALENDAR")
+  public static let wti = Function(rawValue: "WTI")
+  public static let brent = Function(rawValue: "BRENT")
+  public static let naturalGas = Function(rawValue: "NATURAL_GAS")
+  public static let copper = Function(rawValue: "COPPER")
+  public static let aluminum = Function(rawValue: "ALUMINUM")
+  public static let wheat = Function(rawValue: "WHEAT")
+  public static let corn = Function(rawValue: "CORN")
+  public static let cotton = Function(rawValue: "COTTON")
+  public static let sugar = Function(rawValue: "SUGAR")
+  public static let coffee = Function(rawValue: "COFFEE")
+  public static let allCommodities = Function(rawValue: "ALL_COMMODITIES")
+  public static let goldSilverSpot = Function(rawValue: "GOLD_SILVER_SPOT")
+  public static let goldSilverHistory = Function(rawValue: "GOLD_SILVER_HISTORY")
+  public static let realGDP = Function(rawValue: "REAL_GDP")
+  public static let realGDPPerCapita = Function(rawValue: "REAL_GDP_PER_CAPITA")
+  public static let treasuryYield = Function(rawValue: "TREASURY_YIELD")
+  public static let federalFundsRate = Function(rawValue: "FEDERAL_FUNDS_RATE")
+  public static let cpi = Function(rawValue: "CPI")
+  public static let inflation = Function(rawValue: "INFLATION")
+  public static let retailSales = Function(rawValue: "RETAIL_SALES")
+  public static let durables = Function(rawValue: "DURABLES")
+  public static let unemployment = Function(rawValue: "UNEMPLOYMENT")
+  public static let nonfarmPayroll = Function(rawValue: "NONFARM_PAYROLL")
+  public static let sma = Function(rawValue: "SMA")
+  public static let ema = Function(rawValue: "EMA")
+  public static let wma = Function(rawValue: "WMA")
+  public static let dema = Function(rawValue: "DEMA")
+  public static let tema = Function(rawValue: "TEMA")
+  public static let trima = Function(rawValue: "TRIMA")
+  public static let kama = Function(rawValue: "KAMA")
+  public static let mama = Function(rawValue: "MAMA")
+  public static let vwap = Function(rawValue: "VWAP")
+  public static let t3 = Function(rawValue: "T3")
+  public static let macd = Function(rawValue: "MACD")
+  public static let macdext = Function(rawValue: "MACDEXT")
+  public static let stoch = Function(rawValue: "STOCH")
+  public static let stochf = Function(rawValue: "STOCHF")
+  public static let rsi = Function(rawValue: "RSI")
+  public static let stochrsi = Function(rawValue: "STOCHRSI")
+  public static let willr = Function(rawValue: "WILLR")
+  public static let adx = Function(rawValue: "ADX")
+  public static let adxr = Function(rawValue: "ADXR")
+  public static let apo = Function(rawValue: "APO")
+  public static let ppo = Function(rawValue: "PPO")
+  public static let mom = Function(rawValue: "MOM")
+  public static let bop = Function(rawValue: "BOP")
+  public static let cci = Function(rawValue: "CCI")
+  public static let cmo = Function(rawValue: "CMO")
+  public static let roc = Function(rawValue: "ROC")
+  public static let rocr = Function(rawValue: "ROCR")
+  public static let aroon = Function(rawValue: "AROON")
+  public static let aroonosc = Function(rawValue: "AROONOSC")
+  public static let mfi = Function(rawValue: "MFI")
+  public static let trix = Function(rawValue: "TRIX")
+  public static let ultosc = Function(rawValue: "ULTOSC")
+  public static let dx = Function(rawValue: "DX")
+  public static let minusDI = Function(rawValue: "MINUS_DI")
+  public static let plusDI = Function(rawValue: "PLUS_DI")
+  public static let minusDM = Function(rawValue: "MINUS_DM")
+  public static let plusDM = Function(rawValue: "PLUS_DM")
+  public static let bbands = Function(rawValue: "BBANDS")
+  public static let midpoint = Function(rawValue: "MIDPOINT")
+  public static let midprice = Function(rawValue: "MIDPRICE")
+  public static let sar = Function(rawValue: "SAR")
+  public static let trange = Function(rawValue: "TRANGE")
+  public static let atr = Function(rawValue: "ATR")
+  public static let natr = Function(rawValue: "NATR")
+  public static let ad = Function(rawValue: "AD")
+  public static let adosc = Function(rawValue: "ADOSC")
+  public static let obv = Function(rawValue: "OBV")
+  public static let htTrendline = Function(rawValue: "HT_TRENDLINE")
+  public static let htSine = Function(rawValue: "HT_SINE")
+  public static let htTrendmode = Function(rawValue: "HT_TRENDMODE")
+  public static let htDCPeriod = Function(rawValue: "HT_DCPERIOD")
+  public static let htDCPhase = Function(rawValue: "HT_DCPHASE")
+  public static let htPhasor = Function(rawValue: "HT_PHASOR")
+  public static let politicianMetadata = Function(rawValue: "POLITICIAN_METADATA")
+  public static let currencyExchangeRate = Function(rawValue: "CURRENCY_EXCHANGE_RATE")
+  public static let fxIntraday = Function(rawValue: "FX_INTRADAY")
+  public static let fxDaily = Function(rawValue: "FX_DAILY")
+  public static let fxWeekly = Function(rawValue: "FX_WEEKLY")
+  public static let fxMonthly = Function(rawValue: "FX_MONTHLY")
+  public static let cryptoIntraday = Function(rawValue: "CRYPTO_INTRADAY")
+  public static let digitalCurrencyDaily = Function(rawValue: "DIGITAL_CURRENCY_DAILY")
+  public static let digitalCurrencyWeekly = Function(rawValue: "DIGITAL_CURRENCY_WEEKLY")
+  public static let digitalCurrencyMonthly = Function(rawValue: "DIGITAL_CURRENCY_MONTHLY")
+  public static let search = Function(rawValue: "SYMBOL_SEARCH")
+  public static let marketStatus = Function(rawValue: "MARKET_STATUS")
+  public static let newsSentiment = Function(rawValue: "NEWS_SENTIMENT")
+  public static let topGainersLosers = Function(rawValue: "TOP_GAINERS_LOSERS")
+
+  /// Every function this version of the library implements.
+  public static let allCases: [Function] = [
+    .timeSeriesIntraday,
+    .timeSeriesDaily,
+    .timeSeriesDailyAdjusted,
+    .timeSeriesWeekly,
+    .timeSeriesWeeklyAdjusted,
+    .timeSeriesMonthly,
+    .timeSeriesMonthlyAdjusted,
+    .quote,
+    .realtimeBulkQuotes,
+    .realtimeBulkBidAskPrices,
+    .indexData,
+    .indexCatalog,
+    .realtimeOptions,
+    .realtimePutCallRatio,
+    .realtimeVolumeOpenInterestRatio,
+    .historicalOptions,
+    .historicalPutCallRatio,
+    .historicalVolumeOpenInterestRatio,
+    .earningsCallTranscript,
+    .insiderTransactions,
+    .congressTrades,
+    .institutionalHoldings,
+    .analyticsFixedWindow,
+    .analyticsSlidingWindow,
+    .companyOverview,
+    .companyLogo,
+    .etfProfile,
+    .dividends,
+    .splits,
+    .incomeStatement,
+    .balanceSheet,
+    .cashFlow,
+    .sharesOutstanding,
+    .earnings,
+    .earningsEstimates,
+    .listingStatus,
+    .earningsCalendar,
+    .ipoCalendar,
+    .wti,
+    .brent,
+    .naturalGas,
+    .copper,
+    .aluminum,
+    .wheat,
+    .corn,
+    .cotton,
+    .sugar,
+    .coffee,
+    .allCommodities,
+    .goldSilverSpot,
+    .goldSilverHistory,
+    .realGDP,
+    .realGDPPerCapita,
+    .treasuryYield,
+    .federalFundsRate,
+    .cpi,
+    .inflation,
+    .retailSales,
+    .durables,
+    .unemployment,
+    .nonfarmPayroll,
+    .sma,
+    .ema,
+    .wma,
+    .dema,
+    .tema,
+    .trima,
+    .kama,
+    .mama,
+    .vwap,
+    .t3,
+    .macd,
+    .macdext,
+    .stoch,
+    .stochf,
+    .rsi,
+    .stochrsi,
+    .willr,
+    .adx,
+    .adxr,
+    .apo,
+    .ppo,
+    .mom,
+    .bop,
+    .cci,
+    .cmo,
+    .roc,
+    .rocr,
+    .aroon,
+    .aroonosc,
+    .mfi,
+    .trix,
+    .ultosc,
+    .dx,
+    .minusDI,
+    .plusDI,
+    .minusDM,
+    .plusDM,
+    .bbands,
+    .midpoint,
+    .midprice,
+    .sar,
+    .trange,
+    .atr,
+    .natr,
+    .ad,
+    .adosc,
+    .obv,
+    .htTrendline,
+    .htSine,
+    .htTrendmode,
+    .htDCPeriod,
+    .htDCPhase,
+    .htPhasor,
+    .politicianMetadata,
+    .currencyExchangeRate,
+    .fxIntraday,
+    .fxDaily,
+    .fxWeekly,
+    .fxMonthly,
+    .cryptoIntraday,
+    .digitalCurrencyDaily,
+    .digitalCurrencyWeekly,
+    .digitalCurrencyMonthly,
+    .search,
+    .marketStatus,
+    .newsSentiment,
+    .topGainersLosers,
+  ]
 }
 
 extension Function: CustomStringConvertible {
+  /// The function's display name, for example "Daily time series"; the query value for a function the library
+  /// doesn't know.
   public var description: String {
-    switch self {
-    case .timeSeriesIntraday:
-      String(localized: "function_intraday_time_series", bundle: .module)
-    case .timeSeriesDaily:
-      String(localized: "function_daily_time_series", bundle: .module)
-    case .timeSeriesDailyAdjusted:
-      String(localized: "function_daily_adjusted_time_series", bundle: .module)
-    case .timeSeriesWeekly:
-      String(localized: "function_weekly_time_series", bundle: .module)
-    case .timeSeriesWeeklyAdjusted:
-      String(localized: "function_weekly_adjusted_time_series", bundle: .module)
-    case .timeSeriesMonthly:
-      String(localized: "function_monthly_time_series", bundle: .module)
-    case .timeSeriesMonthlyAdjusted:
-      String(localized: "function_monthly_adjusted_time_series", bundle: .module)
-    case .quote:
-      String(localized: "function_quote", bundle: .module)
-    case .realtimeBulkQuotes:
-      String(localized: "function_realtime_bulk_quotes", bundle: .module)
-    case .realtimeBulkBidAskPrices:
-      String(localized: "function_realtime_bulk_bid_ask_prices", bundle: .module)
-    case .indexData:
-      String(localized: "function_index_data", bundle: .module)
-    case .indexCatalog:
-      String(localized: "function_index_catalog", bundle: .module)
-    case .realtimeOptions:
-      String(localized: "function_realtime_options", bundle: .module)
-    case .realtimePutCallRatio:
-      String(localized: "function_realtime_put_call_ratio", bundle: .module)
-    case .realtimeVolumeOpenInterestRatio:
-      String(localized: "function_realtime_volume_open_interest_ratio", bundle: .module)
-    case .historicalOptions:
-      String(localized: "function_historical_options", bundle: .module)
-    case .historicalPutCallRatio:
-      String(localized: "function_historical_put_call_ratio", bundle: .module)
-    case .historicalVolumeOpenInterestRatio:
-      String(localized: "function_historical_volume_open_interest_ratio", bundle: .module)
-    case .earningsCallTranscript:
-      String(localized: "function_earnings_call_transcript", bundle: .module)
-    case .insiderTransactions:
-      String(localized: "function_insider_transactions", bundle: .module)
-    case .congressTrades:
-      String(localized: "function_congress_trades", bundle: .module)
-    case .institutionalHoldings:
-      String(localized: "function_institutional_holdings", bundle: .module)
-    case .analyticsFixedWindow:
-      String(localized: "function_analytics_fixed_window", bundle: .module)
-    case .analyticsSlidingWindow:
-      String(localized: "function_analytics_sliding_window", bundle: .module)
-    case .companyOverview:
-      String(localized: "function_company_overview", bundle: .module)
-    case .companyLogo:
-      String(localized: "function_company_logo", bundle: .module)
-    case .etfProfile:
-      String(localized: "function_etf_profile", bundle: .module)
-    case .dividends:
-      String(localized: "function_dividends", bundle: .module)
-    case .splits:
-      String(localized: "function_splits", bundle: .module)
-    case .incomeStatement:
-      String(localized: "function_income_statement", bundle: .module)
-    case .balanceSheet:
-      String(localized: "function_balance_sheet", bundle: .module)
-    case .cashFlow:
-      String(localized: "function_cash_flow", bundle: .module)
-    case .sharesOutstanding:
-      String(localized: "function_shares_outstanding", bundle: .module)
-    case .earnings:
-      String(localized: "function_earnings", bundle: .module)
-    case .earningsEstimates:
-      String(localized: "function_earnings_estimates", bundle: .module)
-    case .listingStatus:
-      String(localized: "function_listing_status", bundle: .module)
-    case .earningsCalendar:
-      String(localized: "function_earnings_calendar", bundle: .module)
-    case .ipoCalendar:
-      String(localized: "function_ipo_calendar", bundle: .module)
-    case .wti:
-      String(localized: "function_wti", bundle: .module)
-    case .brent:
-      String(localized: "function_brent", bundle: .module)
-    case .naturalGas:
-      String(localized: "function_natural_gas", bundle: .module)
-    case .copper:
-      String(localized: "function_copper", bundle: .module)
-    case .aluminum:
-      String(localized: "function_aluminum", bundle: .module)
-    case .wheat:
-      String(localized: "function_wheat", bundle: .module)
-    case .corn:
-      String(localized: "function_corn", bundle: .module)
-    case .cotton:
-      String(localized: "function_cotton", bundle: .module)
-    case .sugar:
-      String(localized: "function_sugar", bundle: .module)
-    case .coffee:
-      String(localized: "function_coffee", bundle: .module)
-    case .allCommodities:
-      String(localized: "function_all_commodities", bundle: .module)
-    case .goldSilverSpot:
-      String(localized: "function_gold_silver_spot", bundle: .module)
-    case .goldSilverHistory:
-      String(localized: "function_gold_silver_history", bundle: .module)
-    case .realGDP:
-      String(localized: "function_real_gdp", bundle: .module)
-    case .realGDPPerCapita:
-      String(localized: "function_real_gdp_per_capita", bundle: .module)
-    case .treasuryYield:
-      String(localized: "function_treasury_yield", bundle: .module)
-    case .federalFundsRate:
-      String(localized: "function_federal_funds_rate", bundle: .module)
-    case .cpi:
-      String(localized: "function_cpi", bundle: .module)
-    case .inflation:
-      String(localized: "function_inflation", bundle: .module)
-    case .retailSales:
-      String(localized: "function_retail_sales", bundle: .module)
-    case .durables:
-      String(localized: "function_durables", bundle: .module)
-    case .unemployment:
-      String(localized: "function_unemployment", bundle: .module)
-    case .nonfarmPayroll:
-      String(localized: "function_nonfarm_payroll", bundle: .module)
-    case .sma:
-      String(localized: "function_sma", bundle: .module)
-    case .ema:
-      String(localized: "function_ema", bundle: .module)
-    case .wma:
-      String(localized: "function_wma", bundle: .module)
-    case .dema:
-      String(localized: "function_dema", bundle: .module)
-    case .tema:
-      String(localized: "function_tema", bundle: .module)
-    case .trima:
-      String(localized: "function_trima", bundle: .module)
-    case .kama:
-      String(localized: "function_kama", bundle: .module)
-    case .mama:
-      String(localized: "function_mama", bundle: .module)
-    case .vwap:
-      String(localized: "function_vwap", bundle: .module)
-    case .t3:
-      String(localized: "function_t3", bundle: .module)
-    case .macd:
-      String(localized: "function_macd", bundle: .module)
-    case .macdext:
-      String(localized: "function_macdext", bundle: .module)
-    case .stoch:
-      String(localized: "function_stoch", bundle: .module)
-    case .stochf:
-      String(localized: "function_stochf", bundle: .module)
-    case .rsi:
-      String(localized: "function_rsi", bundle: .module)
-    case .stochrsi:
-      String(localized: "function_stochrsi", bundle: .module)
-    case .willr:
-      String(localized: "function_willr", bundle: .module)
-    case .adx:
-      String(localized: "function_adx", bundle: .module)
-    case .adxr:
-      String(localized: "function_adxr", bundle: .module)
-    case .apo:
-      String(localized: "function_apo", bundle: .module)
-    case .ppo:
-      String(localized: "function_ppo", bundle: .module)
-    case .mom:
-      String(localized: "function_mom", bundle: .module)
-    case .bop:
-      String(localized: "function_bop", bundle: .module)
-    case .cci:
-      String(localized: "function_cci", bundle: .module)
-    case .cmo:
-      String(localized: "function_cmo", bundle: .module)
-    case .roc:
-      String(localized: "function_roc", bundle: .module)
-    case .rocr:
-      String(localized: "function_rocr", bundle: .module)
-    case .aroon:
-      String(localized: "function_aroon", bundle: .module)
-    case .aroonosc:
-      String(localized: "function_aroonosc", bundle: .module)
-    case .mfi:
-      String(localized: "function_mfi", bundle: .module)
-    case .trix:
-      String(localized: "function_trix", bundle: .module)
-    case .ultosc:
-      String(localized: "function_ultosc", bundle: .module)
-    case .dx:
-      String(localized: "function_dx", bundle: .module)
-    case .minusDI:
-      String(localized: "function_minus_di", bundle: .module)
-    case .plusDI:
-      String(localized: "function_plus_di", bundle: .module)
-    case .minusDM:
-      String(localized: "function_minus_dm", bundle: .module)
-    case .plusDM:
-      String(localized: "function_plus_dm", bundle: .module)
-    case .bbands:
-      String(localized: "function_bbands", bundle: .module)
-    case .midpoint:
-      String(localized: "function_midpoint", bundle: .module)
-    case .midprice:
-      String(localized: "function_midprice", bundle: .module)
-    case .sar:
-      String(localized: "function_sar", bundle: .module)
-    case .trange:
-      String(localized: "function_trange", bundle: .module)
-    case .atr:
-      String(localized: "function_atr", bundle: .module)
-    case .natr:
-      String(localized: "function_natr", bundle: .module)
-    case .ad:
-      String(localized: "function_ad", bundle: .module)
-    case .adosc:
-      String(localized: "function_adosc", bundle: .module)
-    case .obv:
-      String(localized: "function_obv", bundle: .module)
-    case .htTrendline:
-      String(localized: "function_ht_trendline", bundle: .module)
-    case .htSine:
-      String(localized: "function_ht_sine", bundle: .module)
-    case .htTrendmode:
-      String(localized: "function_ht_trendmode", bundle: .module)
-    case .htDCPeriod:
-      String(localized: "function_ht_dcperiod", bundle: .module)
-    case .htDCPhase:
-      String(localized: "function_ht_dcphase", bundle: .module)
-    case .htPhasor:
-      String(localized: "function_ht_phasor", bundle: .module)
-    case .politicianMetadata:
-      String(localized: "function_politician_metadata", bundle: .module)
-    case .currencyExchangeRate:
-      String(localized: "function_currency_exchange_rate", bundle: .module)
-    case .fxIntraday:
-      String(localized: "function_fx_intraday", bundle: .module)
-    case .fxDaily:
-      String(localized: "function_fx_daily", bundle: .module)
-    case .fxWeekly:
-      String(localized: "function_fx_weekly", bundle: .module)
-    case .fxMonthly:
-      String(localized: "function_fx_monthly", bundle: .module)
-    case .cryptoIntraday:
-      String(localized: "function_crypto_intraday", bundle: .module)
-    case .digitalCurrencyDaily:
-      String(localized: "function_digital_currency_daily", bundle: .module)
-    case .digitalCurrencyWeekly:
-      String(localized: "function_digital_currency_weekly", bundle: .module)
-    case .digitalCurrencyMonthly:
-      String(localized: "function_digital_currency_monthly", bundle: .module)
-    case .search:
-      String(localized: "function_search", bundle: .module)
-    case .marketStatus:
-      String(localized: "function_market_status", bundle: .module)
-    case .newsSentiment:
-      String(localized: "function_news_sentiment", bundle: .module)
-    case .topGainersLosers:
-      String(localized: "function_top_gainers_losers", bundle: .module)
+    switch rawValue {
+    case "TIME_SERIES_INTRADAY": String(localized: "function_intraday_time_series", bundle: .module)
+    case "TIME_SERIES_DAILY": String(localized: "function_daily_time_series", bundle: .module)
+    case "TIME_SERIES_DAILY_ADJUSTED": String(localized: "function_daily_adjusted_time_series", bundle: .module)
+    case "TIME_SERIES_WEEKLY": String(localized: "function_weekly_time_series", bundle: .module)
+    case "TIME_SERIES_WEEKLY_ADJUSTED": String(localized: "function_weekly_adjusted_time_series", bundle: .module)
+    case "TIME_SERIES_MONTHLY": String(localized: "function_monthly_time_series", bundle: .module)
+    case "TIME_SERIES_MONTHLY_ADJUSTED": String(localized: "function_monthly_adjusted_time_series", bundle: .module)
+    case "GLOBAL_QUOTE": String(localized: "function_quote", bundle: .module)
+    case "REALTIME_BULK_QUOTES": String(localized: "function_realtime_bulk_quotes", bundle: .module)
+    case "REALTIME_BULK_BID_ASK_PRICES": String(localized: "function_realtime_bulk_bid_ask_prices", bundle: .module)
+    case "INDEX_DATA": String(localized: "function_index_data", bundle: .module)
+    case "INDEX_CATALOG": String(localized: "function_index_catalog", bundle: .module)
+    case "REALTIME_OPTIONS": String(localized: "function_realtime_options", bundle: .module)
+    case "REALTIME_PUT_CALL_RATIO": String(localized: "function_realtime_put_call_ratio", bundle: .module)
+    case "REALTIME_VOLUME_OPEN_INTEREST_RATIO": String(localized: "function_realtime_volume_open_interest_ratio", bundle: .module)
+    case "HISTORICAL_OPTIONS": String(localized: "function_historical_options", bundle: .module)
+    case "HISTORICAL_PUT_CALL_RATIO": String(localized: "function_historical_put_call_ratio", bundle: .module)
+    case "HISTORICAL_VOLUME_OPEN_INTEREST_RATIO": String(localized: "function_historical_volume_open_interest_ratio", bundle: .module)
+    case "EARNINGS_CALL_TRANSCRIPT": String(localized: "function_earnings_call_transcript", bundle: .module)
+    case "INSIDER_TRANSACTIONS": String(localized: "function_insider_transactions", bundle: .module)
+    case "CONGRESS_TRADES": String(localized: "function_congress_trades", bundle: .module)
+    case "INSTITUTIONAL_HOLDINGS": String(localized: "function_institutional_holdings", bundle: .module)
+    case "ANALYTICS_FIXED_WINDOW": String(localized: "function_analytics_fixed_window", bundle: .module)
+    case "ANALYTICS_SLIDING_WINDOW": String(localized: "function_analytics_sliding_window", bundle: .module)
+    case "OVERVIEW": String(localized: "function_company_overview", bundle: .module)
+    case "COMPANY_LOGO": String(localized: "function_company_logo", bundle: .module)
+    case "ETF_PROFILE": String(localized: "function_etf_profile", bundle: .module)
+    case "DIVIDENDS": String(localized: "function_dividends", bundle: .module)
+    case "SPLITS": String(localized: "function_splits", bundle: .module)
+    case "INCOME_STATEMENT": String(localized: "function_income_statement", bundle: .module)
+    case "BALANCE_SHEET": String(localized: "function_balance_sheet", bundle: .module)
+    case "CASH_FLOW": String(localized: "function_cash_flow", bundle: .module)
+    case "SHARES_OUTSTANDING": String(localized: "function_shares_outstanding", bundle: .module)
+    case "EARNINGS": String(localized: "function_earnings", bundle: .module)
+    case "EARNINGS_ESTIMATES": String(localized: "function_earnings_estimates", bundle: .module)
+    case "LISTING_STATUS": String(localized: "function_listing_status", bundle: .module)
+    case "EARNINGS_CALENDAR": String(localized: "function_earnings_calendar", bundle: .module)
+    case "IPO_CALENDAR": String(localized: "function_ipo_calendar", bundle: .module)
+    case "WTI": String(localized: "function_wti", bundle: .module)
+    case "BRENT": String(localized: "function_brent", bundle: .module)
+    case "NATURAL_GAS": String(localized: "function_natural_gas", bundle: .module)
+    case "COPPER": String(localized: "function_copper", bundle: .module)
+    case "ALUMINUM": String(localized: "function_aluminum", bundle: .module)
+    case "WHEAT": String(localized: "function_wheat", bundle: .module)
+    case "CORN": String(localized: "function_corn", bundle: .module)
+    case "COTTON": String(localized: "function_cotton", bundle: .module)
+    case "SUGAR": String(localized: "function_sugar", bundle: .module)
+    case "COFFEE": String(localized: "function_coffee", bundle: .module)
+    case "ALL_COMMODITIES": String(localized: "function_all_commodities", bundle: .module)
+    case "GOLD_SILVER_SPOT": String(localized: "function_gold_silver_spot", bundle: .module)
+    case "GOLD_SILVER_HISTORY": String(localized: "function_gold_silver_history", bundle: .module)
+    case "REAL_GDP": String(localized: "function_real_gdp", bundle: .module)
+    case "REAL_GDP_PER_CAPITA": String(localized: "function_real_gdp_per_capita", bundle: .module)
+    case "TREASURY_YIELD": String(localized: "function_treasury_yield", bundle: .module)
+    case "FEDERAL_FUNDS_RATE": String(localized: "function_federal_funds_rate", bundle: .module)
+    case "CPI": String(localized: "function_cpi", bundle: .module)
+    case "INFLATION": String(localized: "function_inflation", bundle: .module)
+    case "RETAIL_SALES": String(localized: "function_retail_sales", bundle: .module)
+    case "DURABLES": String(localized: "function_durables", bundle: .module)
+    case "UNEMPLOYMENT": String(localized: "function_unemployment", bundle: .module)
+    case "NONFARM_PAYROLL": String(localized: "function_nonfarm_payroll", bundle: .module)
+    case "SMA": String(localized: "function_sma", bundle: .module)
+    case "EMA": String(localized: "function_ema", bundle: .module)
+    case "WMA": String(localized: "function_wma", bundle: .module)
+    case "DEMA": String(localized: "function_dema", bundle: .module)
+    case "TEMA": String(localized: "function_tema", bundle: .module)
+    case "TRIMA": String(localized: "function_trima", bundle: .module)
+    case "KAMA": String(localized: "function_kama", bundle: .module)
+    case "MAMA": String(localized: "function_mama", bundle: .module)
+    case "VWAP": String(localized: "function_vwap", bundle: .module)
+    case "T3": String(localized: "function_t3", bundle: .module)
+    case "MACD": String(localized: "function_macd", bundle: .module)
+    case "MACDEXT": String(localized: "function_macdext", bundle: .module)
+    case "STOCH": String(localized: "function_stoch", bundle: .module)
+    case "STOCHF": String(localized: "function_stochf", bundle: .module)
+    case "RSI": String(localized: "function_rsi", bundle: .module)
+    case "STOCHRSI": String(localized: "function_stochrsi", bundle: .module)
+    case "WILLR": String(localized: "function_willr", bundle: .module)
+    case "ADX": String(localized: "function_adx", bundle: .module)
+    case "ADXR": String(localized: "function_adxr", bundle: .module)
+    case "APO": String(localized: "function_apo", bundle: .module)
+    case "PPO": String(localized: "function_ppo", bundle: .module)
+    case "MOM": String(localized: "function_mom", bundle: .module)
+    case "BOP": String(localized: "function_bop", bundle: .module)
+    case "CCI": String(localized: "function_cci", bundle: .module)
+    case "CMO": String(localized: "function_cmo", bundle: .module)
+    case "ROC": String(localized: "function_roc", bundle: .module)
+    case "ROCR": String(localized: "function_rocr", bundle: .module)
+    case "AROON": String(localized: "function_aroon", bundle: .module)
+    case "AROONOSC": String(localized: "function_aroonosc", bundle: .module)
+    case "MFI": String(localized: "function_mfi", bundle: .module)
+    case "TRIX": String(localized: "function_trix", bundle: .module)
+    case "ULTOSC": String(localized: "function_ultosc", bundle: .module)
+    case "DX": String(localized: "function_dx", bundle: .module)
+    case "MINUS_DI": String(localized: "function_minus_di", bundle: .module)
+    case "PLUS_DI": String(localized: "function_plus_di", bundle: .module)
+    case "MINUS_DM": String(localized: "function_minus_dm", bundle: .module)
+    case "PLUS_DM": String(localized: "function_plus_dm", bundle: .module)
+    case "BBANDS": String(localized: "function_bbands", bundle: .module)
+    case "MIDPOINT": String(localized: "function_midpoint", bundle: .module)
+    case "MIDPRICE": String(localized: "function_midprice", bundle: .module)
+    case "SAR": String(localized: "function_sar", bundle: .module)
+    case "TRANGE": String(localized: "function_trange", bundle: .module)
+    case "ATR": String(localized: "function_atr", bundle: .module)
+    case "NATR": String(localized: "function_natr", bundle: .module)
+    case "AD": String(localized: "function_ad", bundle: .module)
+    case "ADOSC": String(localized: "function_adosc", bundle: .module)
+    case "OBV": String(localized: "function_obv", bundle: .module)
+    case "HT_TRENDLINE": String(localized: "function_ht_trendline", bundle: .module)
+    case "HT_SINE": String(localized: "function_ht_sine", bundle: .module)
+    case "HT_TRENDMODE": String(localized: "function_ht_trendmode", bundle: .module)
+    case "HT_DCPERIOD": String(localized: "function_ht_dcperiod", bundle: .module)
+    case "HT_DCPHASE": String(localized: "function_ht_dcphase", bundle: .module)
+    case "HT_PHASOR": String(localized: "function_ht_phasor", bundle: .module)
+    case "POLITICIAN_METADATA": String(localized: "function_politician_metadata", bundle: .module)
+    case "CURRENCY_EXCHANGE_RATE": String(localized: "function_currency_exchange_rate", bundle: .module)
+    case "FX_INTRADAY": String(localized: "function_fx_intraday", bundle: .module)
+    case "FX_DAILY": String(localized: "function_fx_daily", bundle: .module)
+    case "FX_WEEKLY": String(localized: "function_fx_weekly", bundle: .module)
+    case "FX_MONTHLY": String(localized: "function_fx_monthly", bundle: .module)
+    case "CRYPTO_INTRADAY": String(localized: "function_crypto_intraday", bundle: .module)
+    case "DIGITAL_CURRENCY_DAILY": String(localized: "function_digital_currency_daily", bundle: .module)
+    case "DIGITAL_CURRENCY_WEEKLY": String(localized: "function_digital_currency_weekly", bundle: .module)
+    case "DIGITAL_CURRENCY_MONTHLY": String(localized: "function_digital_currency_monthly", bundle: .module)
+    case "SYMBOL_SEARCH": String(localized: "function_search", bundle: .module)
+    case "MARKET_STATUS": String(localized: "function_market_status", bundle: .module)
+    case "NEWS_SENTIMENT": String(localized: "function_news_sentiment", bundle: .module)
+    case "TOP_GAINERS_LOSERS": String(localized: "function_top_gainers_losers", bundle: .module)
+    default: rawValue
     }
   }
 }
