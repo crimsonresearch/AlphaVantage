@@ -10,10 +10,10 @@ import HTTPTypes
 
 @Endpoint(queryItems: ["function": Function.timeSeriesMonthly.rawValue])
 public struct TimeSeriesMonthlyRequest: HTTPRequestConfigurable {
-	public typealias ResultType = TimeSeriesMonthly
+  public typealias ResultType = TimeSeriesMonthly
 
-	public init(symbol: String) {
-		let item = URLQueryItem(name: "symbol", value: symbol)
-		queryItems.append(item)
-	}
+  public init(symbol: String) {
+    let item = URLQueryItem(name: "symbol", value: symbol)
+    queryItems.append(item)
+  }
 }

@@ -10,7 +10,7 @@ import HTTPTypes
 
 @Endpoint(queryItems: ["function": Function.marketStatus.rawValue])
 public struct GlobalMarketStatusRequest: HTTPRequestConfigurable {
-	public typealias ResultType = GlobalMarketStatus
+  public typealias ResultType = GlobalMarketStatus
 
-	public init() {}
+  public init() {}
 }

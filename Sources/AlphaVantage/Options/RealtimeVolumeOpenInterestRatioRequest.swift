@@ -9,12 +9,12 @@ import HTTPRequestable
 /// symbol's option chain.
 @Endpoint(queryItems: ["function": Function.realtimeVolumeOpenInterestRatio.rawValue])
 public struct RealtimeVolumeOpenInterestRatioRequest: HTTPRequestConfigurable {
-	public typealias ResultType = VolumeOpenInterestRatio
+  public typealias ResultType = VolumeOpenInterestRatio
 
-	/// Creates a realtime volume-to-open-interest ratio request.
-	///
-	/// - Parameter symbol: Underlying equity, for example `NVDA`.
-	public init(symbol: String) {
-		queryItems.append(URLQueryItem(name: "symbol", value: symbol))
-	}
+  /// Creates a realtime volume-to-open-interest ratio request.
+  ///
+  /// - Parameter symbol: Underlying equity, for example `NVDA`.
+  public init(symbol: String) {
+    queryItems.append(URLQueryItem(name: "symbol", value: symbol))
+  }
 }

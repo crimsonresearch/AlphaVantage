@@ -7,18 +7,18 @@
 import Foundation
 
 public enum OutputSize: String, Hashable, CaseIterable, Sendable, Codable {
-	case compact
-	case full
+  case compact
+  case full
 }
 
 extension OutputSize: CustomStringConvertible {
-	public var description: String {
-		rawValue
-	}
+  public var description: String {
+    rawValue
+  }
 }
 
 extension OutputSize: CustomDebugStringConvertible {
-	public var debugDescription: String {
-		rawValue
-	}
+  public var debugDescription: String {
+    rawValue
+  }
 }

@@ -8,14 +8,14 @@ import Foundation
 ///
 /// Both values require a premium plan.
 public enum Entitlement: String, Hashable, CaseIterable, Sendable, Codable {
-	/// Realtime data.
-	case realtime
-	/// Data delayed by 15 minutes.
-	case delayed
+  /// Realtime data.
+  case realtime
+  /// Data delayed by 15 minutes.
+  case delayed
 }
 
 extension Entitlement: CustomStringConvertible {
-	public var description: String {
-		rawValue
-	}
+  public var description: String {
+    rawValue
+  }
 }

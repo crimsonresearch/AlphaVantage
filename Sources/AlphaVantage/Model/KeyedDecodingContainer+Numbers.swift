@@ -8,130 +8,130 @@
 import Foundation
 
 enum NumberString {
-	private static let posix = Locale(identifier: "en_US_POSIX")
+  private static let posix = Locale(identifier: "en_US_POSIX")
 
-	/// Parses a plain decimal string, or returns `nil` if any part of it is not a number.
-	///
-	/// Accepts an optional sign and digits with an optional fraction; no exponent, spaces or symbols.
-	static func decimal(_ string: String) -> Decimal? {
-		// A byte scan rather than a regex: this runs for every number in a response.
-		var bytes = string.utf8[...]
-		if let first = bytes.first, first == UInt8(ascii: "+") || first == UInt8(ascii: "-") {
-			bytes = bytes.dropFirst()
-		}
-		var digits = 0
-		var dots = 0
-		for byte in bytes {
-			switch byte {
-			case UInt8(ascii: "0") ... UInt8(ascii: "9"): digits += 1
-			case UInt8(ascii: "."): dots += 1
-			default: return nil
-			}
-		}
-		guard digits > 0, dots <= 1 else { return nil }
-		return Decimal(string: string, locale: posix)
-	}
+  /// Parses a plain decimal string, or returns `nil` if any part of it is not a number.
+  ///
+  /// Accepts an optional sign and digits with an optional fraction; no exponent, spaces or symbols.
+  static func decimal(_ string: String) -> Decimal? {
+    // A byte scan rather than a regex: this runs for every number in a response.
+    var bytes = string.utf8[...]
+    if let first = bytes.first, first == UInt8(ascii: "+") || first == UInt8(ascii: "-") {
+      bytes = bytes.dropFirst()
+    }
+    var digits = 0
+    var dots = 0
+    for byte in bytes {
+      switch byte {
+      case UInt8(ascii: "0") ... UInt8(ascii: "9"): digits += 1
+      case UInt8(ascii: "."): dots += 1
+      default: return nil
+      }
+    }
+    guard digits > 0, dots <= 1 else { return nil }
+    return Decimal(string: string, locale: posix)
+  }
 
-	/// Parses a whole, non-negative count that may carry a zero fraction, such as `"25.0000"`.
-	///
-	/// - Returns: `nil` unless the string is a number with no non-zero fraction, from `0` to `Int.max`.
-	static func count(_ string: String) -> Int? {
-		guard let value = decimal(string), value >= 0, value <= Decimal(Int.max) else {
-			return nil
-		}
-		var rounded = Decimal()
-		var input = value
-		NSDecimalRound(&rounded, &input, 0, .plain)
-		guard rounded == value else {
-			return nil
-		}
-		return Int(exactly: NSDecimalNumber(decimal: rounded).int64Value)
-	}
+  /// Parses a whole, non-negative count that may carry a zero fraction, such as `"25.0000"`.
+  ///
+  /// - Returns: `nil` unless the string is a number with no non-zero fraction, from `0` to `Int.max`.
+  static func count(_ string: String) -> Int? {
+    guard let value = decimal(string), value >= 0, value <= Decimal(Int.max) else {
+      return nil
+    }
+    var rounded = Decimal()
+    var input = value
+    NSDecimalRound(&rounded, &input, 0, .plain)
+    guard rounded == value else {
+      return nil
+    }
+    return Int(exactly: NSDecimalNumber(decimal: rounded).int64Value)
+  }
 
-	/// Parses a percentage such as `"0.2501%"` into percentage points (`0.2501`).
-	/// The trailing `%` is required.
-	static func percentagePoints(_ string: String) -> Decimal? {
-		guard string.hasSuffix("%") else { return nil }
-		return decimal(String(string.dropLast()))
-	}
+  /// Parses a percentage such as `"0.2501%"` into percentage points (`0.2501`).
+  /// The trailing `%` is required.
+  static func percentagePoints(_ string: String) -> Decimal? {
+    guard string.hasSuffix("%") else { return nil }
+    return decimal(String(string.dropLast()))
+  }
 }
 
 extension Decimal {
-	/// The nearest `Double`. For non-currency values such as percentages and scores.
-	///
-	/// Converts through the decimal string, because `NSDecimalNumber.doubleValue` is not correctly
-	/// rounded (`0.002501` would not equal the literal `0.002501`).
-	var doubleValue: Double {
-		Double(description) ?? NSDecimalNumber(decimal: self).doubleValue
-	}
+  /// The nearest `Double`. For non-currency values such as percentages and scores.
+  ///
+  /// Converts through the decimal string, because `NSDecimalNumber.doubleValue` is not correctly
+  /// rounded (`0.002501` would not equal the literal `0.002501`).
+  var doubleValue: Double {
+    Double(description) ?? NSDecimalNumber(decimal: self).doubleValue
+  }
 }
 
 extension KeyedDecodingContainer {
-	/// Decodes a number sent as a string at `key`.
-	///
-	/// - Throws: `DecodingError.dataCorrupted` if the value is not entirely a number.
-	func decodeDecimalString(forKey key: Key) throws -> Decimal {
-		let string = try decode(String.self, forKey: key)
-		guard let value = NumberString.decimal(string) else {
-			throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not a number: \(string)")
-		}
-		return value
-	}
+  /// Decodes a number sent as a string at `key`.
+  ///
+  /// - Throws: `DecodingError.dataCorrupted` if the value is not entirely a number.
+  func decodeDecimalString(forKey key: Key) throws -> Decimal {
+    let string = try decode(String.self, forKey: key)
+    guard let value = NumberString.decimal(string) else {
+      throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not a number: \(string)")
+    }
+    return value
+  }
 
-	/// Decodes an integer sent as a string at `key`.
-	///
-	/// - Throws: `DecodingError.dataCorrupted` if the value is not entirely an integer.
-	func decodeInt64String(forKey key: Key) throws -> Int64 {
-		let string = try decode(String.self, forKey: key)
-		guard let value = Int64(string) else {
-			throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not an integer: \(string)")
-		}
-		return value
-	}
+  /// Decodes an integer sent as a string at `key`.
+  ///
+  /// - Throws: `DecodingError.dataCorrupted` if the value is not entirely an integer.
+  func decodeInt64String(forKey key: Key) throws -> Int64 {
+    let string = try decode(String.self, forKey: key)
+    guard let value = Int64(string) else {
+      throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not an integer: \(string)")
+    }
+    return value
+  }
 
-	/// Decodes an optional number sent as a string at `key`.
-	///
-	/// - Returns: `nil` if the key is missing, `null` or an empty string.
-	/// - Throws: `DecodingError.dataCorrupted` if a non-empty value is not entirely a number.
-	func decodeOptionalDecimalString(forKey key: Key) throws -> Decimal? {
-		guard let string = try decodeIfPresent(String.self, forKey: key), !string.isEmpty else {
-			return nil
-		}
-		guard let value = NumberString.decimal(string) else {
-			throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not a number: \(string)")
-		}
-		return value
-	}
+  /// Decodes an optional number sent as a string at `key`.
+  ///
+  /// - Returns: `nil` if the key is missing, `null` or an empty string.
+  /// - Throws: `DecodingError.dataCorrupted` if a non-empty value is not entirely a number.
+  func decodeOptionalDecimalString(forKey key: Key) throws -> Decimal? {
+    guard let string = try decodeIfPresent(String.self, forKey: key), !string.isEmpty else {
+      return nil
+    }
+    guard let value = NumberString.decimal(string) else {
+      throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not a number: \(string)")
+    }
+    return value
+  }
 
-	/// Decodes a non-currency number sent as a string at `key`, such as a score, as a `Double`.
-	/// Currency values must use ``decodeDecimalString(forKey:)``.
-	///
-	/// - Throws: `DecodingError.dataCorrupted` if the value is not entirely a number.
-	func decodeDoubleString(forKey key: Key) throws -> Double {
-		try decodeDecimalString(forKey: key).doubleValue
-	}
+  /// Decodes a non-currency number sent as a string at `key`, such as a score, as a `Double`.
+  /// Currency values must use ``decodeDecimalString(forKey:)``.
+  ///
+  /// - Throws: `DecodingError.dataCorrupted` if the value is not entirely a number.
+  func decodeDoubleString(forKey key: Key) throws -> Double {
+    try decodeDecimalString(forKey: key).doubleValue
+  }
 
-	/// Decodes a percentage such as `"0.2501%"` at `key` into percentage points (`0.2501`).
-	///
-	/// - Throws: `DecodingError.dataCorrupted` if the value is not a number followed by `%`.
-	func decodePercentagePointsString(forKey key: Key) throws -> Decimal {
-		let string = try decode(String.self, forKey: key)
-		guard let value = NumberString.percentagePoints(string) else {
-			throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not a percentage: \(string)")
-		}
-		return value
-	}
+  /// Decodes a percentage such as `"0.2501%"` at `key` into percentage points (`0.2501`).
+  ///
+  /// - Throws: `DecodingError.dataCorrupted` if the value is not a number followed by `%`.
+  func decodePercentagePointsString(forKey key: Key) throws -> Decimal {
+    let string = try decode(String.self, forKey: key)
+    guard let value = NumberString.percentagePoints(string) else {
+      throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not a percentage: \(string)")
+    }
+    return value
+  }
 
-	/// Decodes a string at `key` with `parse`, or returns `nil` if Alpha Vantage has no value for it.
-	///
-	/// - Throws: `DecodingError.dataCorrupted` if there is a value and `parse` rejects it.
-	func decodeAvailable<T>(forKey key: Key, _ parse: (String) -> T?) throws -> T? {
-		guard let string = try decodeIfPresent(String.self, forKey: key), !["", "n/a", "None", "-"].contains(string) else {
-			return nil
-		}
-		guard let value = parse(string) else {
-			throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not a valid \(T.self): \(string)")
-		}
-		return value
-	}
+  /// Decodes a string at `key` with `parse`, or returns `nil` if Alpha Vantage has no value for it.
+  ///
+  /// - Throws: `DecodingError.dataCorrupted` if there is a value and `parse` rejects it.
+  func decodeAvailable<T>(forKey key: Key, _ parse: (String) -> T?) throws -> T? {
+    guard let string = try decodeIfPresent(String.self, forKey: key), !["", "n/a", "None", "-"].contains(string) else {
+      return nil
+    }
+    guard let value = parse(string) else {
+      throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not a valid \(T.self): \(string)")
+    }
+    return value
+  }
 }

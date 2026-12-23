@@ -10,24 +10,24 @@ import HTTPRequestable
 
 @Endpoint(queryItems: ["function": Function.quote.rawValue])
 public struct GlobalQuoteRequest: HTTPRequestConfigurable {
-	public typealias ResultType = GlobalQuote
+  public typealias ResultType = GlobalQuote
 
-	/// Creates a quote request for one ticker.
-	///
-	/// - Parameters:
-	///   - symbol: Global ticker, for example `IBM` or `300135.SHZ`.
-	///   - entitlement: `.realtime` or `.delayed` (15-minute) US market data; premium. Left `nil`, it is
-	///     not sent and Alpha Vantage returns end-of-day data.
-	public init(symbol: String, entitlement: Entitlement? = nil) {
-		queryItems.append(URLQueryItem(name: "symbol", value: symbol))
-		if let entitlement {
-			queryItems.append(URLQueryItem(name: "entitlement", value: entitlement.rawValue))
-		}
-	}
+  /// Creates a quote request for one ticker.
+  ///
+  /// - Parameters:
+  ///   - symbol: Global ticker, for example `IBM` or `300135.SHZ`.
+  ///   - entitlement: `.realtime` or `.delayed` (15-minute) US market data; premium. Left `nil`, it is
+  ///     not sent and Alpha Vantage returns end-of-day data.
+  public init(symbol: String, entitlement: Entitlement? = nil) {
+    queryItems.append(URLQueryItem(name: "symbol", value: symbol))
+    if let entitlement {
+      queryItems.append(URLQueryItem(name: "entitlement", value: entitlement.rawValue))
+    }
+  }
 
-	public var responseDataTransformer: Transformer<Data, ResultType> {
-		{ data in
-			try JSONDecoder().decode(GlobalQuoteResponse.self, from: data).globalQuote
-		}
-	}
+  public var responseDataTransformer: Transformer<Data, ResultType> {
+    { data in
+      try JSONDecoder().decode(GlobalQuoteResponse.self, from: data).globalQuote
+    }
+  }
 }

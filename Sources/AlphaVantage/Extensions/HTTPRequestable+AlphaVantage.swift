@@ -9,8 +9,8 @@ import Foundation
 import HTTPRequestable
 
 public extension HTTPRequestConfigurable {
-	/// The Alpha Vantage query endpoint, `https://www.alphavantage.co/query`.
-	var environment: HTTPEnvironment { .init(authority: "www.alphavantage.co", scheme: "https", path: "/query") }
+  /// The Alpha Vantage query endpoint, `https://www.alphavantage.co/query`.
+  var environment: HTTPEnvironment { .init(authority: "www.alphavantage.co", scheme: "https", path: "/query") }
 }
 
 // HTTPRequestable 0.80 provides the default `responseDataTransformer` for `Decodable`
