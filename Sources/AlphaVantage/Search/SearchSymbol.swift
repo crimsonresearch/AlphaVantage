@@ -40,12 +40,9 @@ public struct SearchSymbol: Codable, Hashable, Sendable {
     self.region = try container.decode(String.self, forKey: .region)
     self.marketOpen = try container.decode(String.self, forKey: .marketOpen)
     self.marketClose = try container.decode(String.self, forKey: .marketClose)
-    let timeZoneString = try container.decode(String.self, forKey: .timeZone)
-    guard let timeZone = MarketDate.timeZone(fromOffset: timeZoneString) else {
-      throw DecodingError.dataCorruptedError(forKey: .timeZone, in: container,
-                                             debugDescription: "Not a time zone: \(timeZoneString)")
+    self.timeZone = try container.decodeString(TimeZone.self, forKey: .timeZone, expected: "a time zone") {
+      MarketDate.timeZone(fromOffset: $0)
     }
-    self.timeZone = timeZone
     self.currency = try container.decode(String.self, forKey: .currency)
     self.matchScore = try container.decodeDoubleString(forKey: .matchScore)
   }

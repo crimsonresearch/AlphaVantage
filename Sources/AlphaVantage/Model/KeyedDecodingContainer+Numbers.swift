@@ -67,26 +67,35 @@ extension Decimal {
 }
 
 extension KeyedDecodingContainer {
+  /// Decodes the value at `key` from Alpha Vantage's string form with `parse`, or, when it isn't a string, as `T`
+  /// itself: the form the model's synthesized `encode(to:)` writes. That lets every model decode what it encodes.
+  ///
+  /// - Throws: `DecodingError.dataCorrupted` if the string is rejected by `parse`, or any error decoding `T`.
+  func decodeString<T: Decodable>(_: T.Type, forKey key: Key, expected: String, _ parse: (String) -> T?) throws -> T {
+    let string: String
+    do {
+      string = try decode(String.self, forKey: key)
+    } catch DecodingError.typeMismatch {
+      return try decode(T.self, forKey: key)
+    }
+    guard let value = parse(string) else {
+      throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not \(expected): \(string)")
+    }
+    return value
+  }
+
   /// Decodes a number sent as a string at `key`.
   ///
   /// - Throws: `DecodingError.dataCorrupted` if the value is not entirely a number.
   func decodeDecimalString(forKey key: Key) throws -> Decimal {
-    let string = try decode(String.self, forKey: key)
-    guard let value = NumberString.decimal(string) else {
-      throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not a number: \(string)")
-    }
-    return value
+    try decodeString(Decimal.self, forKey: key, expected: "a number", NumberString.decimal)
   }
 
   /// Decodes an integer sent as a string at `key`.
   ///
   /// - Throws: `DecodingError.dataCorrupted` if the value is not entirely an integer.
   func decodeInt64String(forKey key: Key) throws -> Int64 {
-    let string = try decode(String.self, forKey: key)
-    guard let value = Int64(string) else {
-      throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not an integer: \(string)")
-    }
-    return value
+    try decodeString(Int64.self, forKey: key, expected: "an integer") { Int64($0) }
   }
 
   /// Decodes an optional number sent as a string at `key`.
@@ -94,13 +103,13 @@ extension KeyedDecodingContainer {
   /// - Returns: `nil` if the key is missing, `null` or an empty string.
   /// - Throws: `DecodingError.dataCorrupted` if a non-empty value is not entirely a number.
   func decodeOptionalDecimalString(forKey key: Key) throws -> Decimal? {
-    guard let string = try decodeIfPresent(String.self, forKey: key), !string.isEmpty else {
+    guard contains(key), try !decodeNil(forKey: key) else {
       return nil
     }
-    guard let value = NumberString.decimal(string) else {
-      throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not a number: \(string)")
+    if (try? decode(String.self, forKey: key)) == "" {
+      return nil
     }
-    return value
+    return try decodeDecimalString(forKey: key)
   }
 
   /// Decodes a non-currency number sent as a string at `key`, such as a score, as a `Double`.
@@ -115,11 +124,7 @@ extension KeyedDecodingContainer {
   ///
   /// - Throws: `DecodingError.dataCorrupted` if the value is not a number followed by `%`.
   func decodePercentagePointsString(forKey key: Key) throws -> Decimal {
-    let string = try decode(String.self, forKey: key)
-    guard let value = NumberString.percentagePoints(string) else {
-      throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not a percentage: \(string)")
-    }
-    return value
+    try decodeString(Decimal.self, forKey: key, expected: "a percentage", NumberString.percentagePoints)
   }
 
   /// Decodes a string at `key` with `parse`, or returns `nil` if Alpha Vantage has no value for it.

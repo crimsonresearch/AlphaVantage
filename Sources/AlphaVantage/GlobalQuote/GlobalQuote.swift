@@ -59,7 +59,10 @@ public struct GlobalQuote: Codable, Hashable, Sendable {
     self.latestTradingDay = try container.decode(MarketDay.self, forKey: .latestTradingDay)
     self.previousClose = try container.decodeDecimalString(forKey: .previousClose)
     self.change = try container.decodeDecimalString(forKey: .change)
-    self.changePercent = try (container.decodePercentagePointsString(forKey: .changePercent) / 100).doubleValue
+    // Alpha Vantage sends "0.2501%"; the encoded model holds the fraction, 0.002501.
+    self.changePercent = try container.decodeString(Double.self, forKey: .changePercent, expected: "a percentage") {
+      NumberString.percentagePoints($0).map { ($0 / 100).doubleValue }
+    }
   }
 
   private enum CodingKeys: String, CodingKey {

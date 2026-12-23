@@ -64,6 +64,7 @@ All notable changes to this project will be documented in this file.
 - `APIKeyProvider`, for a key fetched when each request is sent (Keychain, rotation, a key per user): `APIKeyModifier(provider:)`, or `APIKeyModifier { try await ... }` with a closure. A provider error fails the request before it is sent.
 
 ### Fixed
+- Encoding a `GlobalQuote`, `TopGainersLosers`, `SearchSymbol`, `RealtimeBidAsk`, `RealtimeBulkQuote`, `IndexTimeSeries` or `OptionContract` with `JSONEncoder` and decoding the result failed, because the decoders only accepted Alpha Vantage's string form (`"224.44"`, `"0.25%"`) and the encoders wrote numbers and dates. Every model now decodes what it encodes, so results can be cached as JSON; a test round-trips every endpoint's model.
 - Display names: `IntradayInterval.fiveMinutes` read "5 5in", `Function.timeSeriesMonthly` "Monthy timer series" and `Function.timeSeriesMonthlyAdjusted` "Monthy adjusted time series". They now read "5 min", "Monthly time series" and "Monthly adjusted time series".
 - Removed the unused `openapi.json` and `original-openapi.yaml` from the source folder, so the build no longer warns about unhandled files. `openapi.yaml` at the repository root is the spec.
 - Dates from `GLOBAL_QUOTE`, `TIME_SERIES_DAILY`, `TIME_SERIES_WEEKLY` and `TIME_SERIES_MONTHLY` were parsed with the format `yyyy-mm-dd`, where `mm` is minutes, so every month decoded as January. They now use `yyyy-MM-dd`.

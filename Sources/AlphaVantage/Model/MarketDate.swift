@@ -79,10 +79,6 @@ extension KeyedDecodingContainer {
   ///
   /// - Throws: `DecodingError.dataCorrupted` if the value is not a recognised date.
   func decodeMarketDate(forKey key: Key, in timeZone: TimeZone) throws -> Date {
-    let string = try decode(String.self, forKey: key)
-    guard let date = MarketDate.date(from: string, in: timeZone) else {
-      throw DecodingError.dataCorruptedError(forKey: key, in: self, debugDescription: "Not a date: \(string)")
-    }
-    return date
+    try decodeString(Date.self, forKey: key, expected: "a date") { MarketDate.date(from: $0, in: timeZone) }
   }
 }
