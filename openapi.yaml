@@ -1508,7 +1508,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/GoldSilverSpot"
                   - "$ref": "#/components/schemas/ErrorMessage"
   "/query?function=GOLD_SILVER_HISTORY":
     get:
@@ -1546,7 +1546,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/GoldSilverHistory"
                   - "$ref": "#/components/schemas/ErrorMessage"
   "/query?function=WTI":
     get:
@@ -4362,24 +4362,85 @@ components:
       properties:
         date:
           type: string
+          description: "First day of the period, `YYYY-MM-DD`."
         value:
           type: string
           description: "Numeric value as a string; `.` when missing."
+      required:
+        - date
+        - value
       additionalProperties: true
     EconomicSeries:
       type: object
       properties:
         name:
           type: string
+          example: "Crude Oil Prices WTI"
         interval:
           type: string
+          enum:
+            - daily
+            - weekly
+            - monthly
+            - quarterly
+            - semiannual
+            - annual
         unit:
           type: string
+          example: "dollars per barrel"
         data:
           type: array
+          description: "Latest first."
           items:
             "$ref": "#/components/schemas/DataPoint"
+      required:
+        - name
+        - interval
+        - unit
+        - data
       description: "Shape shared by commodity and economic indicator endpoints."
+      additionalProperties: true
+    GoldSilverSpot:
+      type: object
+      properties:
+        nominal:
+          type: string
+          example: XAGUSD
+        timestamp:
+          type: string
+          description: "`YYYY-MM-DD HH:MM:SS`, no time zone given; observed to be UTC."
+        price:
+          type: string
+          description: "Price per troy ounce."
+      required:
+        - nominal
+        - timestamp
+        - price
+      additionalProperties: true
+    GoldSilverHistory:
+      type: object
+      properties:
+        nominal:
+          type: string
+          example: XAGUSD
+        data:
+          type: array
+          description: "Latest first."
+          items:
+            type: object
+            properties:
+              date:
+                type: string
+                description: "`YYYY-MM-DD`."
+              price:
+                type: string
+                description: "Price per troy ounce."
+            required:
+              - date
+              - price
+      required:
+        - nominal
+        - data
       additionalProperties: true
     TechnicalIndicator:
       type: object

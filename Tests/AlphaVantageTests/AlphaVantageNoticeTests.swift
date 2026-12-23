@@ -133,6 +133,15 @@ struct AlphaVantageNoticeTests {
 		("listingStatus", { _ = try await $0.listingStatus() }),
 		("earningsCalendar", { _ = try await $0.earningsCalendar() }),
 		("ipoCalendar", { _ = try await $0.ipoCalendar() }),
+		("energyPrices", { _ = try await $0.energyPrices(.wti) }),
+		("commodityPrices", { _ = try await $0.commodityPrices(.copper) }),
+		("goldSilverSpot", { _ = try await $0.goldSilverSpot(.gold) }),
+		("goldSilverHistory", { _ = try await $0.goldSilverHistory(.silver, interval: .daily) }),
+		("realGDP", { _ = try await $0.realGDP() }),
+		("treasuryYield", { _ = try await $0.treasuryYield() }),
+		("federalFundsRate", { _ = try await $0.federalFundsRate() }),
+		("cpi", { _ = try await $0.cpi() }),
+		("economicIndicator", { _ = try await $0.economicIndicator(.inflation) }),
 	]
 
 	private func respond(_ body: Data, identifier: String) async throws {

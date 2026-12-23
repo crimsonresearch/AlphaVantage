@@ -45,6 +45,29 @@ public enum Function: String, Hashable, CaseIterable, Sendable, Codable {
 	case listingStatus = "LISTING_STATUS"
 	case earningsCalendar = "EARNINGS_CALENDAR"
 	case ipoCalendar = "IPO_CALENDAR"
+	case wti = "WTI"
+	case brent = "BRENT"
+	case naturalGas = "NATURAL_GAS"
+	case copper = "COPPER"
+	case aluminum = "ALUMINUM"
+	case wheat = "WHEAT"
+	case corn = "CORN"
+	case cotton = "COTTON"
+	case sugar = "SUGAR"
+	case coffee = "COFFEE"
+	case allCommodities = "ALL_COMMODITIES"
+	case goldSilverSpot = "GOLD_SILVER_SPOT"
+	case goldSilverHistory = "GOLD_SILVER_HISTORY"
+	case realGDP = "REAL_GDP"
+	case realGDPPerCapita = "REAL_GDP_PER_CAPITA"
+	case treasuryYield = "TREASURY_YIELD"
+	case federalFundsRate = "FEDERAL_FUNDS_RATE"
+	case cpi = "CPI"
+	case inflation = "INFLATION"
+	case retailSales = "RETAIL_SALES"
+	case durables = "DURABLES"
+	case unemployment = "UNEMPLOYMENT"
+	case nonfarmPayroll = "NONFARM_PAYROLL"
 	case search = "SYMBOL_SEARCH"
 	case marketStatus = "MARKET_STATUS"
 	case newsSentiment = "NEWS_SENTIMENT"
@@ -130,6 +153,52 @@ extension Function: CustomStringConvertible {
 			String(localized: "function_earnings_calendar", bundle: .module)
 		case .ipoCalendar:
 			String(localized: "function_ipo_calendar", bundle: .module)
+		case .wti:
+			String(localized: "function_wti", bundle: .module)
+		case .brent:
+			String(localized: "function_brent", bundle: .module)
+		case .naturalGas:
+			String(localized: "function_natural_gas", bundle: .module)
+		case .copper:
+			String(localized: "function_copper", bundle: .module)
+		case .aluminum:
+			String(localized: "function_aluminum", bundle: .module)
+		case .wheat:
+			String(localized: "function_wheat", bundle: .module)
+		case .corn:
+			String(localized: "function_corn", bundle: .module)
+		case .cotton:
+			String(localized: "function_cotton", bundle: .module)
+		case .sugar:
+			String(localized: "function_sugar", bundle: .module)
+		case .coffee:
+			String(localized: "function_coffee", bundle: .module)
+		case .allCommodities:
+			String(localized: "function_all_commodities", bundle: .module)
+		case .goldSilverSpot:
+			String(localized: "function_gold_silver_spot", bundle: .module)
+		case .goldSilverHistory:
+			String(localized: "function_gold_silver_history", bundle: .module)
+		case .realGDP:
+			String(localized: "function_real_gdp", bundle: .module)
+		case .realGDPPerCapita:
+			String(localized: "function_real_gdp_per_capita", bundle: .module)
+		case .treasuryYield:
+			String(localized: "function_treasury_yield", bundle: .module)
+		case .federalFundsRate:
+			String(localized: "function_federal_funds_rate", bundle: .module)
+		case .cpi:
+			String(localized: "function_cpi", bundle: .module)
+		case .inflation:
+			String(localized: "function_inflation", bundle: .module)
+		case .retailSales:
+			String(localized: "function_retail_sales", bundle: .module)
+		case .durables:
+			String(localized: "function_durables", bundle: .module)
+		case .unemployment:
+			String(localized: "function_unemployment", bundle: .module)
+		case .nonfarmPayroll:
+			String(localized: "function_nonfarm_payroll", bundle: .module)
 		case .search:
 			String(localized: "function_search", bundle: .module)
 		case .marketStatus:

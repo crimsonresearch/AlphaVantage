@@ -21,6 +21,26 @@
         }
       }
     },
+    "function_all_commodities" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All Commodities"
+          }
+        }
+      }
+    },
+    "function_aluminum" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aluminum"
+          }
+        }
+      }
+    },
     "function_analytics_fixed_window" : {
       "localizations" : {
         "en" : {
@@ -51,12 +71,32 @@
         }
       }
     },
+    "function_brent" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crude Oil (Brent)"
+          }
+        }
+      }
+    },
     "function_cash_flow" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cash Flow"
+          }
+        }
+      }
+    },
+    "function_coffee" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coffee"
           }
         }
       }
@@ -91,6 +131,46 @@
         }
       }
     },
+    "function_copper" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copper"
+          }
+        }
+      }
+    },
+    "function_corn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corn"
+          }
+        }
+      }
+    },
+    "function_cotton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cotton"
+          }
+        }
+      }
+    },
+    "function_cpi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consumer Price Index"
+          }
+        }
+      }
+    },
     "function_daily_adjusted_time_series" : {
       "localizations" : {
         "en" : {
@@ -107,6 +187,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Daily time series"
+          }
+        }
+      }
+    },
+    "function_durables" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durable Goods Orders"
           }
         }
       }
@@ -137,6 +227,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Earnings Estimates"
+          }
+        }
+      }
+    },
+    "function_federal_funds_rate" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Federal Funds Rate"
+          }
+        }
+      }
+    },
+    "function_gold_silver_history" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gold & Silver History"
+          }
+        }
+      }
+    },
+    "function_gold_silver_spot" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gold & Silver Spot Price"
+          }
+        }
+      }
+    },
+    "function_inflation" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inflation"
           }
         }
       }
@@ -311,6 +441,16 @@
         }
       }
     },
+    "function_natural_gas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natural Gas"
+          }
+        }
+      }
+    },
     "function_news_sentiment" : {
       "localizations" : {
         "en" : {
@@ -321,12 +461,42 @@
         }
       }
     },
+    "function_nonfarm_payroll" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nonfarm Payroll"
+          }
+        }
+      }
+    },
     "function_quote" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quote"
+          }
+        }
+      }
+    },
+    "function_real_gdp" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Real GDP"
+          }
+        }
+      }
+    },
+    "function_real_gdp_per_capita" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Real GDP per Capita"
           }
         }
       }
@@ -381,6 +551,16 @@
         }
       }
     },
+    "function_retail_sales" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retail Sales"
+          }
+        }
+      }
+    },
     "function_search" : {
       "localizations" : {
         "en" : {
@@ -411,12 +591,42 @@
         }
       }
     },
+    "function_sugar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sugar"
+          }
+        }
+      }
+    },
     "function_top_gainers_losers" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Top Gainers/Losers"
+          }
+        }
+      }
+    },
+    "function_treasury_yield" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treasury Yield"
+          }
+        }
+      }
+    },
+    "function_unemployment" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unemployment Rate"
           }
         }
       }
@@ -437,6 +647,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Weekly time series"
+          }
+        }
+      }
+    },
+    "function_wheat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wheat"
+          }
+        }
+      }
+    },
+    "function_wti" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crude Oil (WTI)"
           }
         }
       }

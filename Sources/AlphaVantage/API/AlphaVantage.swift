@@ -396,6 +396,96 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 		try await object(for: IPOCalendarRequest())
 	}
 
+	/// Fetches crude oil (WTI or Brent) or natural gas prices.
+	///
+	/// - Parameters:
+	///   - energy: The commodity.
+	///   - interval: Time between data points. `nil` uses Alpha Vantage's default, `.monthly`.
+	/// - Returns: The price series, latest first. Values Alpha Vantage doesn't have are `nil`.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func energyPrices(_ energy: Energy, interval: DailySeriesInterval? = nil) async throws -> EconomicSeries {
+		try await object(for: EnergyPriceRequest(energy: energy, interval: interval))
+	}
+
+	/// Fetches global prices of a metal or agricultural commodity, or the global index of all commodities.
+	///
+	/// - Parameters:
+	///   - commodity: The commodity.
+	///   - interval: Time between data points. `nil` uses Alpha Vantage's default, `.monthly`.
+	/// - Returns: The price series, latest first. Values Alpha Vantage doesn't have, common before 1992, are `nil`.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func commodityPrices(_ commodity: Commodity, interval: MonthlySeriesInterval? = nil) async throws -> EconomicSeries {
+		try await object(for: CommodityPriceRequest(commodity: commodity, interval: interval))
+	}
+
+	/// Fetches the live spot price of gold or silver.
+	///
+	/// - Parameter metal: Gold or silver.
+	/// - Returns: The spot price and when it was taken.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func goldSilverSpot(_ metal: PreciousMetal) async throws -> PreciousMetalSpotPrice {
+		try await object(for: GoldSilverSpotRequest(metal: metal))
+	}
+
+	/// Fetches daily, weekly or monthly gold or silver prices.
+	///
+	/// - Parameters:
+	///   - metal: Gold or silver.
+	///   - interval: Time between prices.
+	/// - Returns: The prices, latest first.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func goldSilverHistory(_ metal: PreciousMetal, interval: DailySeriesInterval) async throws -> PreciousMetalHistory {
+		try await object(for: GoldSilverHistoryRequest(metal: metal, interval: interval))
+	}
+
+	/// Fetches US real gross domestic product, in billions of dollars.
+	///
+	/// - Parameter interval: Time between data points. `nil` uses Alpha Vantage's default, `.annual`.
+	/// - Returns: The series, latest first.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func realGDP(interval: RealGDPInterval? = nil) async throws -> EconomicSeries {
+		try await object(for: RealGDPRequest(interval: interval))
+	}
+
+	/// Fetches the US Treasury yield for one maturity, in percent.
+	///
+	/// - Parameters:
+	///   - interval: Time between data points. `nil` uses Alpha Vantage's default, `.monthly`.
+	///   - maturity: The maturity. `nil` uses Alpha Vantage's default, `.tenYears`.
+	/// - Returns: The series, latest first.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func treasuryYield(interval: DailySeriesInterval? = nil, maturity: TreasuryMaturity? = nil) async throws -> EconomicSeries {
+		try await object(for: TreasuryYieldRequest(interval: interval, maturity: maturity))
+	}
+
+	/// Fetches the effective federal funds rate, in percent.
+	///
+	/// - Parameter interval: Time between data points. `nil` uses Alpha Vantage's default, `.monthly`.
+	/// - Returns: The series, latest first.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func federalFundsRate(interval: DailySeriesInterval? = nil) async throws -> EconomicSeries {
+		try await object(for: FederalFundsRateRequest(interval: interval))
+	}
+
+	/// Fetches the US consumer price index for all urban consumers (1982–1984 = 100).
+	///
+	/// - Parameter interval: Time between data points. `nil` uses Alpha Vantage's default, `.monthly`.
+	/// - Returns: The series, latest first. Values Alpha Vantage doesn't have are `nil`.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func cpi(interval: CPIInterval? = nil) async throws -> EconomicSeries {
+		try await object(for: CPIRequest(interval: interval))
+	}
+
+	/// Fetches a US economic indicator that takes no parameters: real GDP per capita, inflation, retail sales, durable
+	/// goods orders, unemployment or nonfarm payroll.
+	///
+	/// - Parameter indicator: The indicator.
+	/// - Returns: The series, latest first. Values Alpha Vantage doesn't have are `nil`.
+	/// - Throws: Network, HTTP or decoding errors.
+	public func economicIndicator(_ indicator: EconomicIndicator) async throws -> EconomicSeries {
+		try await object(for: EconomicIndicatorRequest(indicator: indicator))
+	}
+
 	/// Fetches every index symbol ``indexData(symbol:interval:)`` supports, with its long-form name.
 	///
 	/// - Returns: Index symbol to name. Names are exactly as Alpha Vantage sends them; no order is implied.
