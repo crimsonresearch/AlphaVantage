@@ -42,7 +42,7 @@ struct LocalizedDescriptionTests {
 
   @Test func functionCodesAsItsQueryValue() throws {
     let data = try JSONEncoder().encode([Function.sma, .timeSeriesDaily])
-    #expect(String(decoding: data, as: UTF8.self) == #"["SMA","TIME_SERIES_DAILY"]"#)
+    #expect(String(bytes: data, encoding: .utf8) == #"["SMA","TIME_SERIES_DAILY"]"#)
     #expect(try JSONDecoder().decode([Function].self, from: data) == [.sma, .timeSeriesDaily])
   }
 }

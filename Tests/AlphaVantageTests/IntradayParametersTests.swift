@@ -26,7 +26,7 @@ struct IntradayParametersTests {
 
   @Test func allOptionalParameters() throws {
     let request = try Request(symbol: "IBM", interval: .fiveMinutes, adjusted: false, extendedHours: false,
-                          month: YearMonth(year: 2009, month: 1), outputSize: .full, entitlement: .delayed)
+                              month: YearMonth(year: 2009, month: 1), outputSize: .full, entitlement: .delayed)
     #expect(try queryItems(request.url) == [
       "function": "TIME_SERIES_INTRADAY", "symbol": "IBM", "interval": "5min",
       "adjusted": "false", "extended_hours": "false", "month": "2009-01",
@@ -49,8 +49,8 @@ struct IntradayParametersTests {
     }
     let api = AlphaVantage.mocked(testIdentifier: testIdentifier)
     _ = try await api.timeSeriesIntraday(symbol: "IBM", interval: .fiveMinutes,
-                                                                     month: YearMonth(year: 2009, month: 1),
-                                                                     outputSize: .full)
+                                         month: YearMonth(year: 2009, month: 1),
+                                         outputSize: .full)
     let items = queryItems(captured.withLock { $0 })
     #expect(items["month"] == "2009-01")
     #expect(items["outputsize"] == "full")

@@ -90,9 +90,9 @@ struct StockTimeSeriesTests {
     let series = try TimeSeriesMonthlyRequest(symbol: "IBM").responseDataTransformer(Self.fixture("TimeSeriesMonthlyIBM"))
     let october2008 = try #require(series.bars.first { $0.timestamp.day == MarketDay("2008-10-31") })
     #expect(october2008.close == Decimal(string: "92.97"))
-    #expect(october2008.volume == 314_972_000)
+    #expect(october2008.volume == 314972000)
     #expect(series.bars.last?.open == Decimal(string: "102.56"))
-    #expect(series.bars.last?.volume == 158_626_300)
+    #expect(series.bars.last?.volume == 158626300)
   }
 
   @Test func intradayTimesAreInTheSeriesTimeZone() throws {
@@ -103,7 +103,7 @@ struct StockTimeSeriesTests {
     #expect(series.lastRefreshed.hasTime)
   }
 
-  @Test func intradayRejectsAnotherIntervalsSeries() throws {
+  @Test func intradayRejectsAnotherIntervalsSeries() {
     // A 5min response read as 1min has no "Time Series (1min)" object.
     #expect(throws: DecodingError.self) {
       try TimeSeriesIntradayRequest(symbol: "AAPL", interval: .oneMinute).responseDataTransformer(Self.fixture("TimeSeriesIntraday5min"))
@@ -121,7 +121,7 @@ struct StockTimeSeriesTests {
     #expect(try bar.timestamp == Self.timestamp("2026-11-20"))
     #expect(bar.open == Decimal(string: "224.595"))
     #expect(bar.adjustedClose == Decimal(string: "224.44"))
-    #expect(bar.volume == 7_835_748)
+    #expect(bar.volume == 7835748)
     #expect(bar.dividendAmount == 0)
     #expect(bar.splitCoefficient == 1)
     #expect(series.bars.allSatisfy { $0.splitCoefficient != nil })
