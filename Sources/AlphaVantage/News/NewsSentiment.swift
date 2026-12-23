@@ -216,7 +216,8 @@ public struct NewsArticle: Codable, Hashable, Sendable {
 	///   - tickerSentiment: Sentiment toward each ticker.
 	public init(title: String, url: URL, timePublished: Date, authors: [String], summary: String, bannerImage: URL?,
 	            source: String, categoryWithinSource: String, sourceDomain: String, topics: [Topic],
-	            overallSentimentScore: Double, overallSentimentLabel: NewsSentimentLabel, tickerSentiment: [TickerSentiment]) {
+	            overallSentimentScore: Double, overallSentimentLabel: NewsSentimentLabel, tickerSentiment: [TickerSentiment])
+	{
 		self.title = title
 		self.url = url
 		self.timePublished = timePublished
@@ -322,7 +323,8 @@ enum NewsTime {
 		func number(_ range: Range<Int>) -> Int { bytes[range].reduce(0) { $0 * 10 + Int($1 - UInt8(ascii: "0")) } }
 		let hour = number(9 ..< 11), minute = number(11 ..< 13), second = bytes.count == 15 ? number(13 ..< 15) : 0
 		guard let day = MarketDay(year: number(0 ..< 4), month: number(4 ..< 6), day: number(6 ..< 8)),
-		      hour < 24, minute < 60, second < 60 else {
+		      hour < 24, minute < 60, second < 60
+		else {
 			return nil
 		}
 		var calendar = Calendar(identifier: .gregorian)

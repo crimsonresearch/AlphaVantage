@@ -29,7 +29,7 @@ public struct IntradayMetadata: Codable, Hashable, Sendable {
 		self.symbol = try container.decode(String.self, forKey: .symbol)
 		self.interval = try container.decode(IntradayInterval.self, forKey: .interval)
 		self.outputSize = try container.decode(String.self, forKey: .outputSize)
-		let timeZone = MarketDate.timeZone(named: try container.decode(String.self, forKey: .timeZone))
+		let timeZone = try MarketDate.timeZone(named: container.decode(String.self, forKey: .timeZone))
 		self.timeZone = timeZone
 		self.lastRefreshed = try container.decodeMarketDate(forKey: .lastRefreshed, in: timeZone)
 	}

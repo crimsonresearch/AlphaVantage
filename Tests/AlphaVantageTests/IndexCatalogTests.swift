@@ -19,7 +19,7 @@ struct IndexCatalogTests {
 	}
 
 	@Test func requestSendsOnlyFunction() throws {
-		let items = URLComponents(url: try IndexCatalogRequest().url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+		let items = try URLComponents(url: IndexCatalogRequest().url, resolvingAgainstBaseURL: false)?.queryItems ?? []
 		#expect(items == [URLQueryItem(name: "function", value: "INDEX_CATALOG")])
 	}
 
@@ -105,7 +105,7 @@ struct IndexCatalogTests {
 		let api = AlphaVantage.mocked(testIdentifier: testIdentifier)
 		let catalog = try await api.indexCatalog()
 		#expect(catalog.count == 327)
-		let items = URLComponents(url: try #require(captured.withLock { $0 }), resolvingAgainstBaseURL: false)?.queryItems ?? []
+		let items = try URLComponents(url: #require(captured.withLock { $0 }), resolvingAgainstBaseURL: false)?.queryItems ?? []
 		#expect(Set(items.map(\.name)) == ["function", "apikey"])
 	}
 }

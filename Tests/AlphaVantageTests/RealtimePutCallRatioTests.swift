@@ -19,7 +19,7 @@ struct RealtimePutCallRatioTests {
 	}
 
 	@Test func requestURL() throws {
-		let items = URLComponents(url: try RealtimePutCallRatioRequest(symbol: "IBM").url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+		let items = try URLComponents(url: RealtimePutCallRatioRequest(symbol: "IBM").url, resolvingAgainstBaseURL: false)?.queryItems ?? []
 		#expect(items == [URLQueryItem(name: "function", value: "REALTIME_PUT_CALL_RATIO"), URLQueryItem(name: "symbol", value: "IBM")])
 	}
 
@@ -32,8 +32,8 @@ struct RealtimePutCallRatioTests {
 	@Test func decodesEveryExpiration() throws {
 		let expirations = try decodeFixture().byExpiration
 		#expect(expirations.count == 19)
-		#expect(expirations.first == PutCallRatio.Expiration(date: try #require(MarketDay("2026-11-27")), ratio: 0.37))
-		#expect(expirations.last == PutCallRatio.Expiration(date: try #require(MarketDay("2029-01-19")), ratio: 1.27))
+		#expect(try expirations.first == PutCallRatio.Expiration(date: #require(MarketDay("2026-11-27")), ratio: 0.37))
+		#expect(try expirations.last == PutCallRatio.Expiration(date: #require(MarketDay("2029-01-19")), ratio: 1.27))
 	}
 
 	@Test func expirationsAreChronological() throws {
@@ -44,9 +44,9 @@ struct RealtimePutCallRatioTests {
 
 	@Test func lookUpByExpiration() throws {
 		let ratios = try decodeFixture()
-		#expect(ratios.ratio(for: try #require(MarketDay("2028-01-21"))) == 5.54)
-		#expect(ratios.ratio(for: try #require(MarketDay("2027-01-15"))) == 1.19)
-		#expect(ratios.ratio(for: try #require(MarketDay("2027-01-16"))) == nil)
+		#expect(try ratios.ratio(for: #require(MarketDay("2028-01-21"))) == 5.54)
+		#expect(try ratios.ratio(for: #require(MarketDay("2027-01-15"))) == 1.19)
+		#expect(try ratios.ratio(for: #require(MarketDay("2027-01-16"))) == nil)
 	}
 
 	@Test func ratiosAreNonNegativeDoubles() throws {
@@ -84,7 +84,7 @@ struct RealtimePutCallRatioTests {
 		let api = AlphaVantage.mocked(testIdentifier: testIdentifier)
 		let ratios = try await api.realtimePutCallRatio(symbol: "IBM")
 		#expect(ratios.byExpiration.count == 19)
-		let items = URLComponents(url: try #require(captured.withLock { $0 }), resolvingAgainstBaseURL: false)?.queryItems ?? []
+		let items = try URLComponents(url: #require(captured.withLock { $0 }), resolvingAgainstBaseURL: false)?.queryItems ?? []
 		#expect(items.contains(URLQueryItem(name: "function", value: "REALTIME_PUT_CALL_RATIO")))
 		#expect(items.contains(URLQueryItem(name: "apikey", value: "demo")))
 	}

@@ -50,9 +50,9 @@ struct AlphaVantageNoticeTests {
 	}
 
 	@Test(arguments: [
-		#"{"Information": "x", "data": []}"#,           // notice key alongside data
+		#"{"Information": "x", "data": []}"#, // notice key alongside data
 		#"{"Meta Data": {}, "Note": "x"}"#,
-		#"{"Information": 1}"#,                         // not a string
+		#"{"Information": 1}"#, // not a string
 		#"{}"#,
 		#"[]"#,
 		#""Information""#,

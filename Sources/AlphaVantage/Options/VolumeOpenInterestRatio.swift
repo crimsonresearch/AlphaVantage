@@ -39,7 +39,8 @@ public struct VolumeOpenInterestRatio: Codable, Hashable, Sendable {
 		///   - date: Trading day the ratio is for.
 		///   - ratio: Volume divided by open interest, if reported.
 		public init(contractID: String, symbol: String, expiration: MarketDay, strike: Decimal, type: OptionType,
-		            date: MarketDay, ratio: Double?) {
+		            date: MarketDay, ratio: Double?)
+		{
 			self.contractID = contractID
 			self.symbol = symbol
 			self.expiration = expiration

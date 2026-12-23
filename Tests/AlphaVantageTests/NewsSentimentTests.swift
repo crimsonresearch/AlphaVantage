@@ -104,7 +104,7 @@ struct NewsSentimentTests {
 		let article = try #require(decode("NewsSentimentAAPL").feed.first)
 		#expect(article.title == "Best Buy's First Report Card Under Bonfig Lands as Holiday Season Kicks Off")
 		#expect(article.url.host() == "finance.biggo.com")
-		#expect(article.timePublished == (try utc("2026-11-23T22:35:18Z")))
+		#expect(try article.timePublished == utc("2026-11-23T22:35:18Z"))
 		#expect(article.authors.isEmpty)
 		#expect(article.bannerImage?.host() == "img.biggo.com")
 		#expect(article.source == "BigGo Finance")
@@ -126,7 +126,7 @@ struct NewsSentimentTests {
 		#expect(first.authors == ["Tyler Warner"])
 		#expect(first.categoryWithinSource == "n/a")
 		#expect(first.topics.map(\.topic) == [.technology, .finance, .blockchain, .economyMonetary, .ipo, .financialMarkets,
-		                                       .manufacturing, .earnings, .realEstate])
+		                                      .manufacturing, .earnings, .realEstate])
 		#expect(news.feed.allSatisfy { article in ["COIN", "CRYPTO:BTC", "FOREX:USD"].allSatisfy { ticker in article.tickerSentiment.contains { $0.ticker == ticker } } })
 		let topics = Set(news.feed.flatMap { $0.topics.map(\.topic) })
 		#expect(topics.isSuperset(of: [.economyMonetary, .realEstate, .mergersAndAcquisitions, .economyFiscal, .economyMacro]))
@@ -185,8 +185,8 @@ struct NewsSentimentTests {
 	// MARK: - Times
 
 	@Test func newsTimeParsesBothFormats() throws {
-		#expect(NewsTime.date(from: "20261123T223518") == (try utc("2026-11-23T22:35:18Z")))
-		#expect(NewsTime.date(from: "20220410T0130") == (try utc("2022-04-10T01:30:00Z")))
+		#expect(try NewsTime.date(from: "20261123T223518") == utc("2026-11-23T22:35:18Z"))
+		#expect(try NewsTime.date(from: "20220410T0130") == utc("2022-04-10T01:30:00Z"))
 	}
 
 	@Test(arguments: ["2026-11-23T22:35:18", "20261123 223518", "20261323T2235", "20261123T2460", "20261123T22351", ""])

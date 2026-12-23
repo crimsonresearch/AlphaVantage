@@ -7,8 +7,8 @@
 
 @testable import AlphaVantage
 import HTTPRequestable
-import MockURLProtocol
 import HTTPTypes
+import MockURLProtocol
 import os.log
 import XCTest
 

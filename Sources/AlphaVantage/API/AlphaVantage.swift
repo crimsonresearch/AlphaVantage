@@ -38,7 +38,8 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 	///     Alpha Vantage rejects them.
 	///   - interceptors: Additional response interceptors, applied after the notice interceptor.
 	public init(session: URLSession = .shared, requestModifiers: [any HTTPRequestModifier],
-	            interceptors: [any HTTPInterceptor] = []) {
+	            interceptors: [any HTTPInterceptor] = [])
+	{
 		self.session = session
 		self.requestModifiers = requestModifiers
 		self.interceptors = [AlphaVantageNoticeInterceptor()] + interceptors
@@ -70,7 +71,8 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 	/// - Throws: Network, HTTP or decoding errors.
 	public func timeSeriesIntraday<T: Decodable>(symbol: String, interval: IntradayInterval, adjusted: Bool? = nil,
 	                                             extendedHours: Bool? = nil, month: YearMonth? = nil,
-	                                             outputSize: OutputSize? = nil, entitlement: Entitlement? = nil) async throws -> T {
+	                                             outputSize: OutputSize? = nil, entitlement: Entitlement? = nil) async throws -> T
+	{
 		try await object(for: TimeSeriesIntradayRequest<T>(symbol: symbol, interval: interval, adjusted: adjusted,
 		                                                   extendedHours: extendedHours, month: month,
 		                                                   outputSize: outputSize, entitlement: entitlement))
@@ -108,7 +110,8 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 	/// - Returns: The matching contracts.
 	/// - Throws: `AlphaVantageError.invalid` for an empty `contract`, or network, HTTP or decoding errors.
 	public func realtimeOptions(symbol: String, requireGreeks: Bool? = nil, contract: String? = nil,
-	                            expiration: MarketDay? = nil) async throws -> [OptionContract] {
+	                            expiration: MarketDay? = nil) async throws -> [OptionContract]
+	{
 		try await object(for: RealtimeOptionsRequest(symbol: symbol, requireGreeks: requireGreeks, contract: contract,
 		                                             expiration: expiration))
 	}
@@ -124,7 +127,8 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 	/// - Throws: `AlphaVantageError.invalid` for a date before 2008-01-01 or an empty `contract`, or network,
 	///   HTTP or decoding errors.
 	public func historicalOptions(symbol: String, date: MarketDay? = nil, contract: String? = nil,
-	                              expiration: MarketDay? = nil) async throws -> [OptionContract] {
+	                              expiration: MarketDay? = nil) async throws -> [OptionContract]
+	{
 		try await object(for: HistoricalOptionsRequest(symbol: symbol, date: date, contract: contract, expiration: expiration))
 	}
 
@@ -180,7 +184,8 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 	/// - Returns: The matching articles.
 	/// - Throws: `AlphaVantageError.invalid` for invalid parameters, or network, HTTP or decoding errors.
 	public func newsSentiment(tickers: [String]? = nil, topics: [NewsTopics]? = nil, timeFrom: Date? = nil,
-	                          timeTo: Date? = nil, sort: NewsSort? = nil, limit: Int? = nil) async throws -> NewsSentiment {
+	                          timeTo: Date? = nil, sort: NewsSort? = nil, limit: Int? = nil) async throws -> NewsSentiment
+	{
 		try await object(for: NewsSentimentRequest(tickers: tickers, topics: topics, timeFrom: timeFrom, timeTo: timeTo,
 		                                           sort: sort, limit: limit))
 	}
@@ -240,7 +245,8 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 	/// - Throws: `AlphaVantageError.invalid` for invalid parameters, `AlphaVantageError.errorMessage` if Alpha
 	///   Vantage rejects the request, or network, HTTP or decoding errors.
 	public func analyticsFixedWindow(symbols: [String], range: AnalyticsRange, interval: AnalyticsInterval,
-	                                 ohlc: AnalyticsOHLC? = nil, calculations: [AnalyticsCalculation]) async throws -> AnalyticsFixedWindow {
+	                                 ohlc: AnalyticsOHLC? = nil, calculations: [AnalyticsCalculation]) async throws -> AnalyticsFixedWindow
+	{
 		try await object(for: AnalyticsFixedWindowRequest(symbols: symbols, range: range, interval: interval, ohlc: ohlc,
 		                                                  calculations: calculations))
 	}
@@ -259,7 +265,8 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 	///   Vantage rejects the request, or network, HTTP or decoding errors.
 	public func analyticsSlidingWindow(symbols: [String], range: AnalyticsRange, interval: AnalyticsInterval,
 	                                   ohlc: AnalyticsOHLC? = nil, windowSize: Int,
-	                                   calculations: [AnalyticsCalculation]) async throws -> AnalyticsSlidingWindow {
+	                                   calculations: [AnalyticsCalculation]) async throws -> AnalyticsSlidingWindow
+	{
 		try await object(for: AnalyticsSlidingWindowRequest(symbols: symbols, range: range, interval: interval, ohlc: ohlc,
 		                                                    windowSize: windowSize, calculations: calculations))
 	}
@@ -503,7 +510,8 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 	/// - Throws: `AlphaVantageError.invalid` for invalid parameters (see ``TechnicalIndicatorRequest``), or network,
 	///   HTTP or decoding errors. Decoding throws if a data point lacks one of the indicator's fields or has another.
 	public func technicalIndicator(_ indicator: TechnicalIndicator, symbol: String, interval: IndicatorInterval,
-	                               month: YearMonth? = nil, entitlement: Entitlement? = nil) async throws -> TechnicalIndicatorSeries {
+	                               month: YearMonth? = nil, entitlement: Entitlement? = nil) async throws -> TechnicalIndicatorSeries
+	{
 		try await object(for: TechnicalIndicatorRequest(indicator: indicator, symbol: symbol, interval: interval, month: month,
 		                                                entitlement: entitlement))
 	}
@@ -605,7 +613,8 @@ public final class AlphaVantage: HTTPTransferable, Sendable {
 	/// - Returns: The decoded daily adjusted time series.
 	/// - Throws: Network, HTTP or decoding errors.
 	public func timeSeriesDailyAdjusted(symbol: String, outputSize: OutputSize? = nil,
-	                                    entitlement: Entitlement? = nil) async throws -> TimeSeriesDailyAdjusted {
+	                                    entitlement: Entitlement? = nil) async throws -> TimeSeriesDailyAdjusted
+	{
 		try await object(for: TimeSeriesDailyAdjustedRequest(symbol: symbol, outputSize: outputSize, entitlement: entitlement))
 	}
 

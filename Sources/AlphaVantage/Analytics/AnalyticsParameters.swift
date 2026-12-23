@@ -68,20 +68,20 @@ public enum AnalyticsRange: Hashable, Sendable {
 		switch self {
 		case .full:
 			return ["full"]
-		case let .trailing(count, unit):
+		case .trailing(let count, let unit):
 			guard count > 0 else { throw AlphaVantageError.invalid("RANGE count must be positive, got \(count)") }
 			return ["\(count)\(unit.rawValue)"]
-		case let .dates(start, end):
+		case .dates(let start, let end):
 			if let end {
 				guard start <= end else { throw AlphaVantageError.invalid("RANGE end \(end) is before start \(start)") }
 				return [start.rawValue, end.rawValue]
 			}
 			return [start.rawValue]
-		case let .month(month):
+		case .month(let month):
 			return [month.rawValue]
-		case let .day(day):
+		case .day(let day):
 			return [day.rawValue]
-		case let .raw(start, end):
+		case .raw(let start, let end):
 			let values = [start] + (end.map { [$0] } ?? [])
 			guard values.allSatisfy({ !$0.trimmingCharacters(in: .whitespaces).isEmpty }) else {
 				throw AlphaVantageError.invalid("RANGE values must not be blank")
@@ -146,13 +146,13 @@ public enum AnalyticsCalculation: Hashable, Sendable {
 	/// The value sent in `CALCULATIONS`, for example `STDDEV(annualized=True)` or `HISTOGRAM(bins=20)`.
 	public var rawValue: String {
 		switch self {
-		case let .variance(annualized), let .standardDeviation(annualized), let .covariance(annualized):
+		case .variance(let annualized), .standardDeviation(let annualized), .covariance(let annualized):
 			annualized ? "\(name)(annualized=True)" : name
-		case let .histogram(bins):
+		case .histogram(let bins):
 			bins.map { "\(name)(bins=\($0))" } ?? name
-		case let .autocorrelation(lag):
+		case .autocorrelation(let lag):
 			lag.map { "\(name)(lag=\($0))" } ?? name
-		case let .correlation(method):
+		case .correlation(let method):
 			method.map { "\(name)(method=\($0.rawValue))" } ?? name
 		case .min, .max, .mean, .median, .cumulativeReturn, .maxDrawdown:
 			name
@@ -173,9 +173,9 @@ public enum AnalyticsCalculation: Hashable, Sendable {
 	/// - Throws: `AlphaVantageError.invalid` for a non-positive `bins` or `lag`.
 	func validate() throws {
 		switch self {
-		case let .histogram(bins?) where bins <= 0:
+		case .histogram(let bins?) where bins <= 0:
 			throw AlphaVantageError.invalid("HISTOGRAM bins must be positive, got \(bins)")
-		case let .autocorrelation(lag?) where lag <= 0:
+		case .autocorrelation(let lag?) where lag <= 0:
 			throw AlphaVantageError.invalid("AUTOCORRELATION lag must be positive, got \(lag)")
 		default:
 			break
@@ -192,7 +192,8 @@ enum AnalyticsParameters {
 	/// - Throws: `AlphaVantageError.invalid` for an empty or over-long symbol list, a blank or comma-containing
 	///   symbol, no calculations, or an invalid range or calculation option.
 	static func queryItems(symbols: [String], range: AnalyticsRange, interval: AnalyticsInterval, ohlc: AnalyticsOHLC?,
-	                       calculations: [AnalyticsCalculation], function: Function) throws -> [URLQueryItem] {
+	                       calculations: [AnalyticsCalculation], function: Function) throws -> [URLQueryItem]
+	{
 		let trimmed = symbols.map { $0.trimmingCharacters(in: .whitespaces) }
 		guard (1 ... maximumSymbols).contains(trimmed.count) else {
 			throw AlphaVantageError.invalid("\(function.rawValue) takes 1 to \(maximumSymbols) symbols, got \(trimmed.count)")

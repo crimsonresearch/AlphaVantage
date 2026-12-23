@@ -123,10 +123,10 @@ struct HistoricalOptionsTests {
 		for contract in try decode("HistoricalOptionsLatest") + decode("HistoricalOptions20171115") {
 			let id = contract.contractID
 			let expiry = String(id.dropFirst(contract.symbol.count).prefix(6))
-			let year = Int(expiry.prefix(2))! + 2000, month = Int(expiry.dropFirst(2).prefix(2))!, day = Int(expiry.suffix(2))!
+			let year = try #require(Int(expiry.prefix(2))) + 2000, month = try #require(Int(expiry.dropFirst(2).prefix(2))), day = try #require(Int(expiry.suffix(2)))
 			#expect(MarketDay(year: year, month: month, day: day) == contract.expiration, "\(id)")
 			#expect(id.dropFirst(contract.symbol.count + 6).first == (contract.type == .call ? "C" : "P"), "\(id)")
-			#expect(Decimal(string: String(id.suffix(8)))! / 1000 == contract.strike, "\(id)")
+			#expect(try #require(Decimal(string: String(id.suffix(8)))) / 1000 == contract.strike, "\(id)")
 		}
 	}
 

@@ -33,7 +33,8 @@ extension MockURLProtocol {
 	///   - onRequest: Called with the intercepted request before responding.
 	/// - Throws: `URLError(.badURL)` if `identifier` is not a valid test identifier.
 	static func respond(withFixture name: String, extension fileExtension: String = "json", forIdentifier identifier: String,
-	                    onRequest: (@Sendable (URLRequest) -> Void)? = nil) async throws {
+	                    onRequest: (@Sendable (URLRequest) -> Void)? = nil) async throws
+	{
 		try await setRequestHandler({ request in
 			onRequest?(request)
 			let url = try request.url ?? { throw URLError(.badURL) }()

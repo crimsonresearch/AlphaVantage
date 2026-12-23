@@ -82,7 +82,8 @@ public struct OptionContract: Codable, Hashable, Sendable {
 	public init(contractID: String, symbol: String, expiration: MarketDay, strike: Decimal, type: OptionType, last: Decimal,
 	            mark: Decimal, bid: Decimal, bidSize: Int64, ask: Decimal, askSize: Int64, volume: Int64, openInterest: Int64,
 	            date: MarketDay, impliedVolatility: Double? = nil, delta: Double? = nil, gamma: Double? = nil,
-	            theta: Double? = nil, vega: Double? = nil, rho: Double? = nil) {
+	            theta: Double? = nil, vega: Double? = nil, rho: Double? = nil)
+	{
 		self.contractID = contractID
 		self.symbol = symbol
 		self.expiration = expiration

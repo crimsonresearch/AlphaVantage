@@ -15,7 +15,7 @@ import Testing
 
 struct AnalyticsSlidingWindowTests {
 	private func items(_ request: AnalyticsSlidingWindowRequest) throws -> [URLQueryItem] {
-		URLComponents(url: try request.url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+		try URLComponents(url: request.url, resolvingAgainstBaseURL: false)?.queryItems ?? []
 	}
 
 	private func decodeFixture() throws -> AnalyticsSlidingWindow {
@@ -109,7 +109,7 @@ struct AnalyticsSlidingWindowTests {
 		let starts = try #require(result.windowStarts(for: .mean))
 		#expect(starts["2026-10-21"] == "2026-09-23")
 		#expect(starts["2026-11-23"] == "2026-10-26")
-		#expect(Set(starts.keys) == Set(try #require(result.runningValues(for: .mean)?["IBM"]).keys))
+		#expect(try Set(starts.keys) == Set(#require(result.runningValues(for: .mean)?["IBM"]).keys))
 		#expect(result.windowStarts(for: .standardDeviation(annualized: true)) == starts)
 	}
 
@@ -127,7 +127,8 @@ struct AnalyticsSlidingWindowTests {
 	@Test func fixedWindowLookupIgnoresCaseToo() {
 		let result = AnalyticsFixedWindow(
 			metadata: .init(symbols: ["IBM"], minDate: "", maxDate: "", ohlc: "Close", interval: "DAILY"),
-			calculations: ["VARIANCE(ANNUALIZED=TRUE)": .object(["IBM": .number(0.04)])])
+			calculations: ["VARIANCE(ANNUALIZED=TRUE)": .object(["IBM": .number(0.04)])]
+		)
 		#expect(result.values(for: .variance(annualized: true)) == ["IBM": 0.04])
 		#expect(result.metadata.windowSize == nil)
 	}
@@ -145,7 +146,7 @@ struct AnalyticsSlidingWindowTests {
 		                                                  ohlc: .close, windowSize: 20,
 		                                                  calculations: [.mean, .standardDeviation(annualized: true)])
 		#expect(result.runningValues(for: .mean)?.count == 2)
-		let items = URLComponents(url: try #require(captured.withLock { $0 }), resolvingAgainstBaseURL: false)?.queryItems ?? []
+		let items = try URLComponents(url: #require(captured.withLock { $0 }), resolvingAgainstBaseURL: false)?.queryItems ?? []
 		#expect(items.contains(URLQueryItem(name: "WINDOW_SIZE", value: "20")))
 		#expect(items.contains(URLQueryItem(name: "apikey", value: "demo")))
 	}

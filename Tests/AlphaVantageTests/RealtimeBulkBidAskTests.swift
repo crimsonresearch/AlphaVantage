@@ -101,7 +101,7 @@ struct RealtimeBulkBidAskTests {
 		let _: [Int64] = [quote.bidSize, quote.askSize]
 	}
 
-	@Test func premiumNoticeFailsDecoding() throws {
+	@Test func premiumNoticeFailsDecoding() {
 		let data = Data(#"{"Information": "Thank you for using Alpha Vantage! This is a premium endpoint."}"#.utf8)
 		#expect(throws: DecodingError.self) {
 			try RealtimeBulkBidAskRequest(symbols: ["MSFT"]).responseDataTransformer(data)

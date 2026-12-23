@@ -35,7 +35,8 @@ public struct DailyAdjustedQuote: Codable, Hashable, Sendable {
 	///   - dividendAmount: Dividend paid on this day.
 	///   - splitCoefficient: Split ratio applied on this day.
 	public init(open: Decimal, high: Decimal, low: Decimal, close: Decimal, adjustedClose: Decimal, volume: Int64,
-	            dividendAmount: Decimal, splitCoefficient: Decimal) {
+	            dividendAmount: Decimal, splitCoefficient: Decimal)
+	{
 		self.open = open
 		self.high = high
 		self.low = low

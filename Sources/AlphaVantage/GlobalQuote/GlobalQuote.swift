@@ -59,7 +59,7 @@ public struct GlobalQuote: Codable, Hashable, Sendable {
 		self.latestTradingDay = try container.decodeMarketDate(forKey: .latestTradingDay, in: MarketDate.defaultTimeZone)
 		self.previousClose = try container.decodeDecimalString(forKey: .previousClose)
 		self.change = try container.decodeDecimalString(forKey: .change)
-		self.changePercent = (try container.decodePercentagePointsString(forKey: .changePercent) / 100).doubleValue
+		self.changePercent = try (container.decodePercentagePointsString(forKey: .changePercent) / 100).doubleValue
 	}
 
 	private enum CodingKeys: String, CodingKey {

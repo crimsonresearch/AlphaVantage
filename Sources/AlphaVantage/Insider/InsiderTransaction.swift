@@ -94,7 +94,8 @@ public struct InsiderTransaction: Codable, Hashable, Sendable {
 	///   - shares: Number of shares.
 	///   - sharePrice: Price per share.
 	public init(transactionDate: MarketDay, ticker: String, executive: String, executiveTitle: String, securityType: String,
-	            transactionCode: InsiderTransactionCode, shares: Decimal, sharePrice: Decimal) {
+	            transactionCode: InsiderTransactionCode, shares: Decimal, sharePrice: Decimal)
+	{
 		self.transactionDate = transactionDate
 		self.ticker = ticker
 		self.executive = executive

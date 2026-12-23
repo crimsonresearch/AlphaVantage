@@ -39,7 +39,8 @@ public struct AnalyticsSlidingWindow: Codable, Hashable, Sendable {
 	///   are kept as sent (`YYYY-MM-DD` for daily intervals).
 	public func runningValues(for calculation: AnalyticsCalculation) -> [String: [String: Double]]? {
 		guard let object = result(for: calculation)?.object,
-		      let running = object.first(where: { $0.key.uppercased().hasPrefix("RUNNING_") })?.value.object else {
+		      let running = object.first(where: { $0.key.uppercased().hasPrefix("RUNNING_") })?.value.object
+		else {
 			return nil
 		}
 		var series: [String: [String: Double]] = [:]

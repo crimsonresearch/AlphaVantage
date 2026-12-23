@@ -8,7 +8,7 @@
 import Foundation
 import HTTPTypes
 
-extension Array where Element == HTTPField {
+extension [HTTPField] {
 	var headerFields: [String: String] {
 		var headerFields = [String: String](minimumCapacity: count)
 		for field in self {

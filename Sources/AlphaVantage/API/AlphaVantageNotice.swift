@@ -21,7 +21,8 @@ enum AlphaVantageNotice {
 	static func error(in data: Data) -> AlphaVantageError? {
 		guard data.count <= maximumNoticeSize,
 		      let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-		      !object.isEmpty else {
+		      !object.isEmpty
+		else {
 			return nil
 		}
 		// The analytics endpoints report errors as {"error": "...", "trace": "<server traceback>"}. The trace is
@@ -63,9 +64,10 @@ public struct AlphaVantageNoticeInterceptor: HTTPInterceptor {
 	/// - Returns: The response, unchanged, when it is not a notice.
 	/// - Throws: `AlphaVantageError.errorMessage` or `.information` for a notice, or any error from `next`.
 	public func intercept(_ request: HTTPRequest, next: @escaping NextHandler,
-	                      delegate: (any URLSessionTaskDelegate)?) async throws -> HTTPClientResponse {
+	                      delegate: (any URLSessionTaskDelegate)?) async throws -> HTTPClientResponse
+	{
 		let response = try await next(request, delegate)
-		if case let .data(data) = response.responseBody, let error = AlphaVantageNotice.error(in: data) {
+		if case .data(let data) = response.responseBody, let error = AlphaVantageNotice.error(in: data) {
 			throw error
 		}
 		return response

@@ -26,7 +26,8 @@ public struct TimeSeriesIntradayRequest<T: Decodable>: HTTPRequestConfigurable {
 	///     the trailing 30 days, or the whole month when `month` is set.
 	///   - entitlement: `.realtime` or `.delayed` data (premium). By default, historical data.
 	public init(symbol: String, interval: IntradayInterval, adjusted: Bool? = nil, extendedHours: Bool? = nil,
-	            month: YearMonth? = nil, outputSize: OutputSize? = nil, entitlement: Entitlement? = nil) {
+	            month: YearMonth? = nil, outputSize: OutputSize? = nil, entitlement: Entitlement? = nil)
+	{
 		queryItems.append(URLQueryItem(name: "symbol", value: symbol))
 		queryItems.append(URLQueryItem(name: "interval", value: interval.rawValue))
 		if let adjusted {

@@ -113,7 +113,7 @@ struct RealtimeBulkQuotesTests {
 		#expect(throws: DecodingError.self) { try JSONDecoder().decode(RealtimeBulkQuote.self, from: data) }
 	}
 
-	@Test func premiumNoticeFailsDecoding() throws {
+	@Test func premiumNoticeFailsDecoding() {
 		// What a free key gets back: no `data` array.
 		let data = Data(#"{"Information": "Thank you for using Alpha Vantage! This is a premium endpoint."}"#.utf8)
 		#expect(throws: DecodingError.self) {

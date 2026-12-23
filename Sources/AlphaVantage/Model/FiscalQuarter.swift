@@ -33,7 +33,8 @@ public struct FiscalQuarter: Hashable, Sendable, Comparable, Codable, CustomStri
 		let bytes = Array(string.utf8)
 		guard bytes.count == 6, bytes[4] == UInt8(ascii: "Q"),
 		      bytes[0 ..< 4].allSatisfy({ (UInt8(ascii: "0") ... UInt8(ascii: "9")).contains($0) }),
-		      let year = Int(string.prefix(4)), let quarter = Int(string.suffix(1)) else {
+		      let year = Int(string.prefix(4)), let quarter = Int(string.suffix(1))
+		else {
 			return nil
 		}
 		self.init(year: year, quarter: quarter)

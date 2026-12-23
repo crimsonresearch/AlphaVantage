@@ -23,36 +23,36 @@ struct DateDecodingTests {
 
 	@Test func globalQuoteLatestTradingDayIsEasternMidnight() throws {
 		let quote = try GlobalQuoteRequest(symbol: "IBM").responseDataTransformer(fixture("GlobalQuote"))
-		#expect(quote.latestTradingDay == (try utc("2023-11-17T05:00:00Z")))
+		#expect(try quote.latestTradingDay == utc("2023-11-17T05:00:00Z"))
 	}
 
 	@Test func dailyLastRefreshed() throws {
 		let series = try TimeSeriesDailyRequest(symbol: "AAPL").responseDataTransformer(fixture("TimeSeriesDaily"))
 		#expect(series.metadata.timeZone == TimeZone(identifier: "US/Eastern"))
-		#expect(series.metadata.lastRefreshed == (try utc("2023-11-17T05:00:00Z")))
+		#expect(try series.metadata.lastRefreshed == utc("2023-11-17T05:00:00Z"))
 	}
 
 	@Test func weeklyLastRefreshed() throws {
 		let series = try TimeSeriesWeeklyRequest(symbol: "AAPL").responseDataTransformer(fixture("TimeSeriesWeekly"))
-		#expect(series.metadata.lastRefreshed == (try utc("2023-11-17T05:00:00Z")))
+		#expect(try series.metadata.lastRefreshed == utc("2023-11-17T05:00:00Z"))
 	}
 
 	@Test func monthlyLastRefreshed() throws {
 		let series = try TimeSeriesMonthlyRequest(symbol: "AAPL").responseDataTransformer(fixture("TimeSeriesMonthly"))
-		#expect(series.metadata.lastRefreshed == (try utc("2023-11-17T05:00:00Z")))
+		#expect(try series.metadata.lastRefreshed == utc("2023-11-17T05:00:00Z"))
 	}
 
 	@Test func dailyAdjustedLastRefreshed() throws {
 		// 2026-11-20 is after the 2026-11-01 DST change.
 		let series = try TimeSeriesDailyAdjustedRequest(symbol: "IBM").responseDataTransformer(fixture("TimeSeriesDailyAdjusted"))
-		#expect(series.metadata.lastRefreshed == (try utc("2026-11-20T05:00:00Z")))
+		#expect(try series.metadata.lastRefreshed == utc("2026-11-20T05:00:00Z"))
 	}
 
 	@Test func intradayTimestampIsEastern() throws {
 		// "2023-11-17 19:59:00" US/Eastern.
 		let series = try TimeSeriesIntradayRequest<TimeSeriesIntraday1Min>(symbol: "AAPL", interval: .oneMinute)
 			.responseDataTransformer(fixture("TimeSeriesIntraday1min"))
-		#expect(series.metadata.lastRefreshed == (try utc("2023-11-18T00:59:00Z")))
+		#expect(try series.metadata.lastRefreshed == utc("2023-11-18T00:59:00Z"))
 	}
 
 	private func metadataJSON(lastRefreshed: String, timeZone: String) -> Data {
@@ -67,14 +67,14 @@ struct DateDecodingTests {
 		let metadata = try JSONDecoder().decode(TimeSeriesDaily.Metadata.self,
 		                                        from: metadataJSON(lastRefreshed: "2023-07-01", timeZone: "Europe/London"))
 		#expect(metadata.timeZone == TimeZone(identifier: "Europe/London"))
-		#expect(metadata.lastRefreshed == (try utc("2023-06-30T23:00:00Z")))
+		#expect(try metadata.lastRefreshed == utc("2023-06-30T23:00:00Z"))
 	}
 
 	@Test func unknownTimeZoneFallsBackToEastern() throws {
 		let metadata = try JSONDecoder().decode(TimeSeriesDaily.Metadata.self,
 		                                        from: metadataJSON(lastRefreshed: "2023-11-17", timeZone: "Not/AZone"))
 		#expect(metadata.timeZone == MarketDate.defaultTimeZone)
-		#expect(metadata.lastRefreshed == (try utc("2023-11-17T05:00:00Z")))
+		#expect(try metadata.lastRefreshed == utc("2023-11-17T05:00:00Z"))
 	}
 
 	@Test(arguments: ["17/11/2023", "2023-13-01", "", "2023-11-17T19:59:00Z"])

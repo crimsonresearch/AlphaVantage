@@ -53,7 +53,8 @@ public struct RealtimeBulkQuote: Codable, Hashable, Sendable {
 	///   - extendedHoursChangePercent: Extended-hours change in percentage points.
 	public init(symbol: String, timestamp: Date, open: Decimal, high: Decimal, low: Decimal, close: Decimal, volume: Int64,
 	            previousClose: Decimal, change: Decimal, changePercent: Double, extendedHoursQuote: Decimal? = nil,
-	            extendedHoursChange: Decimal? = nil, extendedHoursChangePercent: Double? = nil) {
+	            extendedHoursChange: Decimal? = nil, extendedHoursChangePercent: Double? = nil)
+	{
 		self.symbol = symbol
 		self.timestamp = timestamp
 		self.open = open

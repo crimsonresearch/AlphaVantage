@@ -31,7 +31,7 @@ public struct TimeSeriesWeekly: Codable, Hashable, Sendable {
 			let container = try decoder.container(keyedBy: CodingKeys.self)
 			self.information = try container.decode(String.self, forKey: .information)
 			self.symbol = try container.decode(String.self, forKey: .symbol)
-			let timeZone = MarketDate.timeZone(named: try container.decode(String.self, forKey: .timeZone))
+			let timeZone = try MarketDate.timeZone(named: container.decode(String.self, forKey: .timeZone))
 			self.timeZone = timeZone
 			self.lastRefreshed = try container.decodeMarketDate(forKey: .lastRefreshed, in: timeZone)
 		}

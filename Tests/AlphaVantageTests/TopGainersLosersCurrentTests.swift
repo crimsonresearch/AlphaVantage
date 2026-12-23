@@ -70,11 +70,12 @@ struct TopGainersLosersCurrentTests {
 		#expect(try decodeFixture().lastUpdatedDate == ISO8601DateFormatter().date(from: "2026-11-23T21:15:59Z"))
 		// The 2023 fixture: 2023-11-17 16:15:59 US/Eastern, also EST.
 		let old = try TopGainersLosersRequest().responseDataTransformer(
-			Bundle.module.mockData(forResource: "TopGainersLosers", withExtension: "json", subdirectory: "TestData"))
+			Bundle.module.mockData(forResource: "TopGainersLosers", withExtension: "json", subdirectory: "TestData")
+		)
 		#expect(old.lastUpdatedDate == ISO8601DateFormatter().date(from: "2023-11-17T21:15:59Z"))
 	}
 
-	@Test func lastUpdatedDateFollowsDaylightSaving() throws {
+	@Test func lastUpdatedDateFollowsDaylightSaving() {
 		// July is EDT (UTC-4).
 		let movers = TopGainersLosers(metadata: "", lastUpdated: "2026-07-01 16:15:59 US/Eastern", gainers: [], losers: [],
 		                              mostActivelyTraded: [])

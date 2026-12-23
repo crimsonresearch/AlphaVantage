@@ -33,7 +33,8 @@ public struct PeriodAdjustedQuote: Codable, Hashable, Sendable {
 	///   - volume: Shares traded in the period.
 	///   - dividendAmount: Dividends paid in the period.
 	public init(open: Decimal, high: Decimal, low: Decimal, close: Decimal, adjustedClose: Decimal, volume: Int64,
-	            dividendAmount: Decimal) {
+	            dividendAmount: Decimal)
+	{
 		self.open = open
 		self.high = high
 		self.low = low

@@ -57,8 +57,8 @@ struct SymbolSearchFixtureTests {
 		let matches = try decode("SymbolSearchSAIC")
 		let offsets = Dictionary(uniqueKeysWithValues: matches.map { ($0.symbol, $0.timeZone.secondsFromGMT()) })
 		#expect(offsets["SAIC"] == -4 * 3600)
-		#expect(offsets["SAICAPI.BSE"] == 5 * 3600 + 30 * 60)  // "UTC+5.5"
-		#expect(offsets["600104.SHH"] == 8 * 3600)               // "UTC+08"
+		#expect(offsets["SAICAPI.BSE"] == 5 * 3600 + 30 * 60) // "UTC+5.5"
+		#expect(offsets["600104.SHH"] == 8 * 3600) // "UTC+08"
 	}
 
 	@Test func decodesEuropeanOffsets() throws {
@@ -69,7 +69,7 @@ struct SymbolSearchFixtureTests {
 		#expect(frankfurt.timeZone.secondsFromGMT() == 2 * 3600)
 	}
 
-	@Test func rateLimitNoticeFailsDecoding() throws {
+	@Test func rateLimitNoticeFailsDecoding() {
 		// What the demo key returns past 2 requests per second.
 		let data = Data(#"{"Information": "Please query the demo URLs at no more than 2 requests per second."}"#.utf8)
 		#expect(throws: DecodingError.self) {
@@ -86,7 +86,7 @@ struct SymbolSearchFixtureTests {
 		let api = AlphaVantage.mocked(testIdentifier: testIdentifier)
 		let matches = try await api.symbolSearch(query: "SAIC")
 		#expect(matches.map(\.symbol) == ["SAIC", "SAICAPI.BSE", "600104.SHH"])
-		let items = URLComponents(url: try #require(captured.withLock { $0 }), resolvingAgainstBaseURL: false)?.queryItems ?? []
+		let items = try URLComponents(url: #require(captured.withLock { $0 }), resolvingAgainstBaseURL: false)?.queryItems ?? []
 		#expect(items.contains(URLQueryItem(name: "keywords", value: "SAIC")))
 		#expect(items.contains(URLQueryItem(name: "apikey", value: "demo")))
 	}

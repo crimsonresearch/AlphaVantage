@@ -98,7 +98,7 @@ struct GlobalMarketStatusMixedTests {
 		let api = AlphaVantage.mocked(testIdentifier: testIdentifier)
 		let markets = try await api.globalMarketStatus()
 		#expect(markets.count == 16)
-		let items = URLComponents(url: try #require(captured.withLock { $0 }), resolvingAgainstBaseURL: false)?.queryItems ?? []
+		let items = try URLComponents(url: #require(captured.withLock { $0 }), resolvingAgainstBaseURL: false)?.queryItems ?? []
 		#expect(Set(items.map(\.name)) == ["function", "apikey"])
 	}
 }

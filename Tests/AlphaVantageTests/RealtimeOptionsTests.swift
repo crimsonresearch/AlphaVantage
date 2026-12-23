@@ -88,7 +88,7 @@ struct RealtimeOptionsTests {
 		#expect(zip(keys, keys.dropFirst()).allSatisfy { $0 <= $1 })
 	}
 
-	@Test func artificialDemoDatesAreRejected() throws {
+	@Test func artificialDemoDatesAreRejected() {
 		// The demo chain's "2099-99-99" isn't a date; strict decoding refuses it rather than inventing one.
 		#expect(throws: DecodingError.self) { try decode("RealtimeOptionsSampleChain") }
 	}

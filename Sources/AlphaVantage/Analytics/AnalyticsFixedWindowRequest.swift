@@ -21,7 +21,8 @@ public struct AnalyticsFixedWindowRequest: HTTPRequestConfigurable {
 	/// - Throws: `AlphaVantageError.invalid` for an empty or over-long symbol list, a blank symbol, no
 	///   calculations, an invalid range, or a non-positive histogram `bins` or autocorrelation `lag`.
 	public init(symbols: [String], range: AnalyticsRange, interval: AnalyticsInterval, ohlc: AnalyticsOHLC? = nil,
-	            calculations: [AnalyticsCalculation]) throws {
+	            calculations: [AnalyticsCalculation]) throws
+	{
 		queryItems += try AnalyticsParameters.queryItems(symbols: symbols, range: range, interval: interval, ohlc: ohlc,
 		                                                 calculations: calculations, function: .analyticsFixedWindow)
 	}

@@ -27,7 +27,8 @@ public struct AnalyticsSlidingWindowRequest: HTTPRequestConfigurable {
 	/// - Throws: `AlphaVantageError.invalid` for invalid symbols or range, no calculations, a window smaller than 10,
 	///   or a metric sliding windows don't support (min, max, max drawdown, histogram, autocorrelation).
 	public init(symbols: [String], range: AnalyticsRange, interval: AnalyticsInterval, ohlc: AnalyticsOHLC? = nil,
-	            windowSize: Int, calculations: [AnalyticsCalculation]) throws {
+	            windowSize: Int, calculations: [AnalyticsCalculation]) throws
+	{
 		guard windowSize >= Self.minimumWindowSize else {
 			throw AlphaVantageError.invalid("ANALYTICS_SLIDING_WINDOW needs a window of at least \(Self.minimumWindowSize), got \(windowSize)")
 		}

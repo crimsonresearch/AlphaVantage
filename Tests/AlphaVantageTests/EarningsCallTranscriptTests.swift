@@ -88,7 +88,7 @@ struct EarningsCallTranscriptTests {
 		let api = AlphaVantage.mocked(testIdentifier: testIdentifier)
 		let transcript = try await api.earningsCallTranscript(symbol: "IBM", quarter: #require(FiscalQuarter("2024Q1")))
 		#expect(transcript.turns.count == 37)
-		let items = URLComponents(url: try #require(captured.withLock { $0 }), resolvingAgainstBaseURL: false)?.queryItems ?? []
+		let items = try URLComponents(url: #require(captured.withLock { $0 }), resolvingAgainstBaseURL: false)?.queryItems ?? []
 		#expect(items.contains(URLQueryItem(name: "quarter", value: "2024Q1")))
 		#expect(items.contains(URLQueryItem(name: "apikey", value: "demo")))
 	}

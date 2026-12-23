@@ -53,8 +53,8 @@ struct HistoricalPutCallRatioTests {
 	@Test func decodesExpirations() throws {
 		let expirations = try decodeFixture().byExpiration
 		#expect(expirations.count == 21)
-		#expect(expirations.first == PutCallRatio.Expiration(date: try #require(MarketDay("2026-03-13")), ratio: 0.36))
-		#expect(expirations.last == PutCallRatio.Expiration(date: try #require(MarketDay("2028-12-15")), ratio: 0.19))
+		#expect(try expirations.first == PutCallRatio.Expiration(date: #require(MarketDay("2026-03-13")), ratio: 0.36))
+		#expect(try expirations.last == PutCallRatio.Expiration(date: #require(MarketDay("2028-12-15")), ratio: 0.19))
 		let dates = expirations.map(\.date)
 		#expect(dates == dates.sorted())
 		// Expirations start after the trading day.
@@ -67,8 +67,8 @@ struct HistoricalPutCallRatioTests {
 		let november = try #require(ratios.byExpiration.first { $0.date == MarketDay("2026-11-20") })
 		#expect(november.ratio == nil)
 		#expect(ratios.byExpiration.filter { $0.ratio == nil }.count == 1)
-		#expect(ratios.ratio(for: try #require(MarketDay("2026-11-20"))) == nil)
-		#expect(ratios.ratio(for: try #require(MarketDay("2026-03-20"))) == 17.24)
+		#expect(try ratios.ratio(for: #require(MarketDay("2026-11-20"))) == nil)
+		#expect(try ratios.ratio(for: #require(MarketDay("2026-03-20"))) == 17.24)
 	}
 
 	@Test func realtimeResponseHasNoDate() throws {

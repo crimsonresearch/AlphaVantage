@@ -53,7 +53,8 @@ public struct InstitutionalHoldings: Codable, Hashable, Sendable {
 	///   - ownershipPercentage: Institutional ownership in percentage points.
 	///   - holdings: Each holder.
 	public init(symbol: String, totalHolders: Int, totalShares: Int64, increased: Group, decreased: Group, unchanged: Group,
-	            ownershipPercentage: Double, holdings: [InstitutionalHolding]) {
+	            ownershipPercentage: Double, holdings: [InstitutionalHolding])
+	{
 		self.symbol = symbol
 		self.totalHolders = totalHolders
 		self.totalShares = totalShares
@@ -154,7 +155,8 @@ public struct InstitutionalHolding: Codable, Hashable, Sendable {
 	///   - changeType: How the position changed.
 	///   - lastReported: Date of the latest report.
 	public init(holderName: String, sharesHeld: Int64, sharesChanged: Int64, sharesChangedPercentage: Double?,
-	            changeType: ChangeType, lastReported: MarketDay) {
+	            changeType: ChangeType, lastReported: MarketDay)
+	{
 		self.holderName = holderName
 		self.sharesHeld = sharesHeld
 		self.sharesChanged = sharesChanged

@@ -22,7 +22,7 @@ struct InstitutionalHoldingsTests {
 	}
 
 	@Test func requestURL() throws {
-		let items = URLComponents(url: try InstitutionalHoldingsRequest(symbol: "IBM").url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+		let items = try URLComponents(url: InstitutionalHoldingsRequest(symbol: "IBM").url, resolvingAgainstBaseURL: false)?.queryItems ?? []
 		#expect(items == [URLQueryItem(name: "function", value: "INSTITUTIONAL_HOLDINGS"), URLQueryItem(name: "symbol", value: "IBM")])
 	}
 
@@ -30,10 +30,10 @@ struct InstitutionalHoldingsTests {
 		let holdings = try decodeFixture()
 		#expect(holdings.symbol == "IBM")
 		#expect(holdings.totalHolders == 3937)
-		#expect(holdings.totalShares == 698_016_770)
-		#expect(holdings.increased == .init(holders: 1684, shares: 27_714_743))
-		#expect(holdings.decreased == .init(holders: 1848, shares: 41_233_775))
-		#expect(holdings.unchanged == .init(holders: 405, shares: 629_068_252))
+		#expect(holdings.totalShares == 698016770)
+		#expect(holdings.increased == .init(holders: 1684, shares: 27714743))
+		#expect(holdings.decreased == .init(holders: 1848, shares: 41233775))
+		#expect(holdings.unchanged == .init(holders: 405, shares: 629068252))
 		#expect(holdings.ownershipPercentage == 74)
 	}
 
@@ -45,8 +45,8 @@ struct InstitutionalHoldingsTests {
 	@Test func decodesLargestHolder() throws {
 		let vanguard = try #require(decodeFixture().holdings.first)
 		#expect(vanguard.holderName == "VANGUARD GROUP INC")
-		#expect(vanguard.sharesHeld == 97_216_131)
-		#expect(vanguard.sharesChanged == 1_439_824)
+		#expect(vanguard.sharesHeld == 97216131)
+		#expect(vanguard.sharesChanged == 1439824)
 		#expect(vanguard.sharesChangedPercentage == 1.5)
 		#expect(vanguard.changeType == .increased)
 		#expect(vanguard.lastReported == MarketDay("2025-12-31"))
@@ -82,7 +82,7 @@ struct InstitutionalHoldingsTests {
 	}
 
 	@Test func coversEveryReportDate() throws {
-		let dates = Set(try decodeFixture().holdings.map(\.lastReported))
+		let dates = try Set(decodeFixture().holdings.map(\.lastReported))
 		#expect(dates == Set(["2026-09-30", "2026-06-30", "2026-03-31", "2025-12-31"].compactMap { MarketDay($0) }))
 	}
 
@@ -125,7 +125,7 @@ struct InstitutionalHoldingsTests {
 		let api = AlphaVantage.mocked(testIdentifier: testIdentifier)
 		let holdings = try await api.institutionalHoldings(symbol: "IBM")
 		#expect(holdings.holdings.count == 18)
-		let items = URLComponents(url: try #require(captured.withLock { $0 }), resolvingAgainstBaseURL: false)?.queryItems ?? []
+		let items = try URLComponents(url: #require(captured.withLock { $0 }), resolvingAgainstBaseURL: false)?.queryItems ?? []
 		#expect(items.contains(URLQueryItem(name: "function", value: "INSTITUTIONAL_HOLDINGS")))
 		#expect(items.contains(URLQueryItem(name: "apikey", value: "demo")))
 	}

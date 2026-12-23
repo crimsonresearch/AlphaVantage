@@ -29,40 +29,40 @@ public indirect enum AnalyticsValue: Codable, Hashable, Sendable {
 		} else if let value = try? container.decode([AnalyticsValue].self) {
 			self = .array(value)
 		} else {
-			self = .object(try container.decode([String: AnalyticsValue].self))
+			self = try .object(container.decode([String: AnalyticsValue].self))
 		}
 	}
 
 	public func encode(to encoder: any Encoder) throws {
 		var container = encoder.singleValueContainer()
 		switch self {
-		case let .number(value): try container.encode(value)
-		case let .string(value): try container.encode(value)
-		case let .bool(value): try container.encode(value)
-		case let .array(value): try container.encode(value)
-		case let .object(value): try container.encode(value)
+		case .number(let value): try container.encode(value)
+		case .string(let value): try container.encode(value)
+		case .bool(let value): try container.encode(value)
+		case .array(let value): try container.encode(value)
+		case .object(let value): try container.encode(value)
 		case .null: try container.encodeNil()
 		}
 	}
 
 	/// The number, if this is one.
 	public var number: Double? {
-		if case let .number(value) = self { value } else { nil }
+		if case .number(let value) = self { value } else { nil }
 	}
 
 	/// The string, if this is one.
 	public var string: String? {
-		if case let .string(value) = self { value } else { nil }
+		if case .string(let value) = self { value } else { nil }
 	}
 
 	/// The elements, if this is an array.
 	public var array: [AnalyticsValue]? {
-		if case let .array(value) = self { value } else { nil }
+		if case .array(let value) = self { value } else { nil }
 	}
 
 	/// The members, if this is an object.
 	public var object: [String: AnalyticsValue]? {
-		if case let .object(value) = self { value } else { nil }
+		if case .object(let value) = self { value } else { nil }
 	}
 }
 
@@ -81,7 +81,8 @@ public struct AnalyticsMatrix: Hashable, Sendable {
 	/// - Returns: `nil` unless the triangle has one row per symbol, with row `i` of length `i + 1`.
 	public init?(symbols: [String], lowerTriangle: [[Double]]) {
 		guard lowerTriangle.count == symbols.count,
-		      lowerTriangle.enumerated().allSatisfy({ $0.element.count == $0.offset + 1 }) else {
+		      lowerTriangle.enumerated().allSatisfy({ $0.element.count == $0.offset + 1 })
+		else {
 			return nil
 		}
 		self.symbols = symbols
@@ -228,7 +229,8 @@ public struct AnalyticsFixedWindow: Codable, Hashable, Sendable {
 	public func matrix(for calculation: AnalyticsCalculation) -> AnalyticsMatrix? {
 		guard let object = result(for: calculation)?.object,
 		      let index = object["index"]?.array?.compactMap(\.string),
-		      let rows = object.first(where: { $0.key != "index" })?.value.array else {
+		      let rows = object.first(where: { $0.key != "index" })?.value.array
+		else {
 			return nil
 		}
 		let triangle = rows.map { $0.array?.compactMap(\.number) ?? [] }

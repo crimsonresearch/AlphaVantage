@@ -141,8 +141,8 @@ struct FinancialStatementsTests {
 
 	// MARK: - Client
 
-	private func checkClient<Report: Codable & Hashable & Sendable>(
-		function: String, fixture: String, call: (AlphaVantage) async throws -> FinancialStatements<Report>
+	private func checkClient(
+		function: String, fixture: String, call: (AlphaVantage) async throws -> FinancialStatements<some Codable & Hashable & Sendable>
 	) async throws {
 		let captured = Mutex<URL?>(nil)
 		let testIdentifier = UUID().uuidString

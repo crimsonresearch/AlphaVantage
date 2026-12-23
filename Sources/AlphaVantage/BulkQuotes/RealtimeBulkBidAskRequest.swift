@@ -21,7 +21,7 @@ public struct RealtimeBulkBidAskRequest: HTTPRequestConfigurable {
 	/// - Throws: `AlphaVantageError.invalid` if the list is empty, has more than 100 symbols, or contains
 	///   an empty symbol or one with a comma.
 	public init(symbols: [String]) throws {
-		queryItems.append(URLQueryItem(name: "symbol", value: try BulkSymbols.queryValue(symbols, for: .realtimeBulkBidAskPrices)))
+		try queryItems.append(URLQueryItem(name: "symbol", value: BulkSymbols.queryValue(symbols, for: .realtimeBulkBidAskPrices)))
 	}
 
 	public var responseDataTransformer: Transformer<Data, ResultType> {

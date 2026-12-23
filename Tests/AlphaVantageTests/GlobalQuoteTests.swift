@@ -7,8 +7,8 @@
 
 @testable import AlphaVantage
 import HTTPRequestable
-import MockURLProtocol
 import HTTPTypes
+import MockURLProtocol
 import os.log
 import XCTest
 
@@ -49,6 +49,6 @@ final class GlobalQuoteTests: XCTestCase {
 
 		let quote = try await api?.globalQuote(symbol: symbol)
 		XCTAssertNotNil(quote)
-		XCTAssertEqual(quote!.symbol, symbol)
+		XCTAssertEqual(quote?.symbol, symbol)
 	}
 }

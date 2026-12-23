@@ -18,7 +18,7 @@ import Testing
 
 struct AnalyticsFixedWindowTests {
 	private func items(_ request: AnalyticsFixedWindowRequest) throws -> [URLQueryItem] {
-		URLComponents(url: try request.url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+		try URLComponents(url: request.url, resolvingAgainstBaseURL: false)?.queryItems ?? []
 	}
 
 	private func decodeFixture() throws -> AnalyticsFixedWindow {
@@ -32,7 +32,8 @@ struct AnalyticsFixedWindowTests {
 	@Test func documentedExampleQuery() throws {
 		let request = try AnalyticsFixedWindowRequest(
 			symbols: ["AAPL", "MSFT", "IBM"], range: .dates(from: #require(MarketDay("2023-07-01")), to: MarketDay("2023-08-31")),
-			interval: .daily, ohlc: .close, calculations: [.mean, .standardDeviation(), .correlation()])
+			interval: .daily, ohlc: .close, calculations: [.mean, .standardDeviation(), .correlation()]
+		)
 		#expect(try items(request) == [
 			URLQueryItem(name: "function", value: "ANALYTICS_FIXED_WINDOW"),
 			URLQueryItem(name: "SYMBOLS", value: "AAPL,MSFT,IBM"),
@@ -204,9 +205,10 @@ struct AnalyticsFixedWindowTests {
 		let api = AlphaVantage.mocked(testIdentifier: testIdentifier)
 		let result = try await api.analyticsFixedWindow(
 			symbols: ["AAPL", "MSFT", "IBM"], range: .dates(from: #require(MarketDay("2023-07-01")), to: MarketDay("2023-08-31")),
-			interval: .daily, ohlc: .close, calculations: [.mean, .standardDeviation(), .correlation()])
+			interval: .daily, ohlc: .close, calculations: [.mean, .standardDeviation(), .correlation()]
+		)
 		#expect(result.matrix(for: .correlation()) != nil)
-		let items = URLComponents(url: try #require(captured.withLock { $0 }), resolvingAgainstBaseURL: false)?.queryItems ?? []
+		let items = try URLComponents(url: #require(captured.withLock { $0 }), resolvingAgainstBaseURL: false)?.queryItems ?? []
 		#expect(items.filter { $0.name == "RANGE" }.map(\.value) == ["2023-07-01", "2023-08-31"])
 		#expect(items.contains(URLQueryItem(name: "apikey", value: "demo")))
 	}

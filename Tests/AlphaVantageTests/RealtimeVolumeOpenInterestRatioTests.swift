@@ -104,7 +104,7 @@ struct RealtimeVolumeOpenInterestRatioTests {
 		let api = AlphaVantage.mocked(testIdentifier: testIdentifier)
 		let ratios = try await api.realtimeVolumeOpenInterestRatio(symbol: "NVDA")
 		#expect(ratios.contracts.count == 33)
-		let items = URLComponents(url: try #require(captured.withLock { $0 }), resolvingAgainstBaseURL: false)?.queryItems ?? []
+		let items = try URLComponents(url: #require(captured.withLock { $0 }), resolvingAgainstBaseURL: false)?.queryItems ?? []
 		#expect(items.contains(URLQueryItem(name: "function", value: "REALTIME_VOLUME_OPEN_INTEREST_RATIO")))
 		#expect(items.contains(URLQueryItem(name: "symbol", value: "NVDA")))
 	}

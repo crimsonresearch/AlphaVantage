@@ -80,7 +80,8 @@ struct TimeSeriesMonthlyAdjustedTests {
 	@Test func rawFieldsMatchUnadjustedMonthlySeries() throws {
 		// Both fixtures were fetched on 2026-11-20 for IBM.
 		let raw = try TimeSeriesMonthlyRequest(symbol: "IBM").responseDataTransformer(
-			Bundle.module.mockData(forResource: "TimeSeriesMonthlyIBM", withExtension: "json", subdirectory: "TestData"))
+			Bundle.module.mockData(forResource: "TimeSeriesMonthlyIBM", withExtension: "json", subdirectory: "TestData")
+		)
 		let adjusted = try decodeFixture()
 		#expect(Set(raw.timeSeries.keys) == Set(adjusted.timeSeries.keys))
 		for (month, bar) in adjusted.timeSeries {

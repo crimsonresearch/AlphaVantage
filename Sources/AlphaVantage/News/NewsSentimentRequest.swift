@@ -32,7 +32,8 @@ public struct NewsSentimentRequest: HTTPRequestConfigurable {
 	/// - Throws: `AlphaVantageError.invalid` for an empty `tickers` or `topics` list, a blank ticker or one
 	///   containing a comma, `timeTo` before `timeFrom`, or `limit` outside `1...1000`.
 	public init(tickers: [String]? = nil, topics: [NewsTopics]? = nil, timeFrom: Date? = nil, timeTo: Date? = nil,
-	            sort: NewsSort? = nil, limit: Int? = nil) throws {
+	            sort: NewsSort? = nil, limit: Int? = nil) throws
+	{
 		if let tickers {
 			let trimmed = tickers.map { $0.trimmingCharacters(in: .whitespaces) }
 			guard !trimmed.isEmpty else {

@@ -106,7 +106,7 @@ struct CongressTradesTests {
 		#expect(unknownMember.politician == "Ashley Hinson Arenholz")
 		#expect(unknownMember.party == nil && unknownMember.state == nil)
 		#expect(trades.contains { $0.amountRange == nil && $0.amountMin == nil && $0.amountMax == nil })
-		#expect(trades.contains { $0.amountRange == Decimal(5_000_001) ... Decimal(25_000_000) })
+		#expect(trades.contains { $0.amountRange == Decimal(5000001) ... Decimal(25000000) })
 		#expect(Set(trades.compactMap(\.assetTypeCode)).isSuperset(of: ["ST", "Stock", "sT", "OP"]))
 		#expect(trades.contains { $0.transactionType == .other })
 		#expect(trades.contains { $0.filingStatus == "AMENDED" })

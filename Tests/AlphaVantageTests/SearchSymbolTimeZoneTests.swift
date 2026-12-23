@@ -23,7 +23,7 @@ struct SearchSymbolTimeZoneTests {
 		#expect(zone.secondsFromGMT() == seconds)
 	}
 
-	@Test func acceptsNamedZones() throws {
+	@Test func acceptsNamedZones() {
 		#expect(MarketDate.timeZone(fromOffset: "US/Eastern") == TimeZone(identifier: "US/Eastern"))
 		#expect(MarketDate.timeZone(fromOffset: "Europe/London") == TimeZone(identifier: "Europe/London"))
 	}

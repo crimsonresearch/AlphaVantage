@@ -35,7 +35,7 @@ struct IndexDataTests {
 	}
 
 	private static let fixtures = ["IndexDataDJIWeekly", "IndexDataSPXWeekly", "IndexDataCOMPWeekly", "IndexDataNDXWeekly",
-	                                      "IndexDataVIXWeekly", "IndexDataRUTWeekly"]
+	                               "IndexDataVIXWeekly", "IndexDataRUTWeekly"]
 
 	// MARK: - Request
 
@@ -245,7 +245,7 @@ struct IndexDataTests {
 		parser.timeZone = .gmt
 		parser.dateFormat = "yyyy-MM-dd"
 		for bar in try decodeFixture(fixture).data.dropFirst() {
-			let weekday = calendar.component(.weekday, from: try #require(parser.date(from: bar.date)))
+			let weekday = try calendar.component(.weekday, from: #require(parser.date(from: bar.date)))
 			#expect([5, 6].contains(weekday), "\(bar.date) is not a Thursday or Friday")
 		}
 	}

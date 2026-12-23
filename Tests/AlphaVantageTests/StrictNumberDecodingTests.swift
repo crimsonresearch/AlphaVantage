@@ -123,7 +123,8 @@ struct StrictNumberDecodingTests {
 	/// Currency values are `Decimal`; percentages and scores are `Double`. Changing a type fails to compile here.
 	@Test func currencyIsDecimalAndPercentagesAreDouble() throws {
 		let quote = try GlobalQuoteRequest(symbol: "IBM").responseDataTransformer(
-			Bundle.module.mockData(forResource: "GlobalQuoteIBM", withExtension: "json", subdirectory: "TestData"))
+			Bundle.module.mockData(forResource: "GlobalQuoteIBM", withExtension: "json", subdirectory: "TestData")
+		)
 		let _: [Decimal] = [quote.open, quote.high, quote.low, quote.price, quote.previousClose, quote.change]
 		let _: Double = quote.changePercent
 
@@ -143,7 +144,8 @@ struct StrictNumberDecodingTests {
 		let _: [Decimal] = [daily.adjustedClose, daily.dividendAmount]
 
 		let match = try #require(SymbolSearchRequest(query: "x").responseDataTransformer(
-			Bundle.module.mockData(forResource: "SymbolSearch", withExtension: "json", subdirectory: "TestData")).first)
+			Bundle.module.mockData(forResource: "SymbolSearch", withExtension: "json", subdirectory: "TestData")
+		).first)
 		let _: Double = match.matchScore
 	}
 }

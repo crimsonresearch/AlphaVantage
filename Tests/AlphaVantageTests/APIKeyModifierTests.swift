@@ -20,7 +20,7 @@ struct APIKeyModifierTests {
 		var request = try GlobalQuoteRequest(symbol: "IBM").httpRequest
 		try await APIKeyModifier(apiKey: "secret").modify(&request, for: nil)
 		#expect(apiKeys(request.url) == ["secret"])
-		let items = URLComponents(url: try #require(request.url), resolvingAgainstBaseURL: false)?.queryItems ?? []
+		let items = try URLComponents(url: #require(request.url), resolvingAgainstBaseURL: false)?.queryItems ?? []
 		#expect(items.contains(URLQueryItem(name: "symbol", value: "IBM")))
 	}
 
@@ -31,7 +31,7 @@ struct APIKeyModifierTests {
 	}
 
 	@Test func replacesExistingKey() async throws {
-		var request = URLRequest(url: try #require(URL(string: "https://www.alphavantage.co/query?apikey=old&function=GLOBAL_QUOTE")))
+		var request = try URLRequest(url: #require(URL(string: "https://www.alphavantage.co/query?apikey=old&function=GLOBAL_QUOTE")))
 		try await APIKeyModifier(apiKey: "new").modify(&request, for: nil)
 		#expect(apiKeys(request.url) == ["new"])
 	}
@@ -44,7 +44,7 @@ struct APIKeyModifierTests {
 	}
 
 	@Test func keyIsNotSentToOtherHosts() async throws {
-		let request = HTTPRequest(method: .get, url: try #require(URL(string: "https://example.com/query")))
+		let request = try HTTPRequest(method: .get, url: #require(URL(string: "https://example.com/query")))
 		let modified = try await request.modify([APIKeyModifier(apiKey: "secret")], for: nil)
 		#expect(apiKeys(modified.url).isEmpty)
 	}

@@ -190,7 +190,8 @@ public struct CongressTrade: Codable, Hashable, Sendable {
 	            state: String?, stateDistrict: String?, symbol: String, tickerReported: String?, tickerSource: TickerSource,
 	            assetName: String, assetTypeCode: String?, transactionType: TransactionType, transactionDate: MarketDay,
 	            notificationDate: MarketDay?, amountMin: Decimal?, amountMax: Decimal?, owner: Owner, filingStatus: String?,
-	            filedDate: MarketDay, extraction: Extraction?) {
+	            filedDate: MarketDay, extraction: Extraction?)
+	{
 		self.chamber = chamber
 		self.politician = politician
 		self.bioguideID = bioguideID
@@ -247,7 +248,7 @@ public struct CongressTrade: Codable, Hashable, Sendable {
 		switch (amountMin, amountMax) {
 		case (nil, nil):
 			break
-		case let (min?, max?) where min <= max:
+		case (let min?, let max?) where min <= max:
 			break
 		default:
 			throw DecodingError.dataCorruptedError(forKey: .amountMax, in: container,

@@ -60,7 +60,7 @@ struct InsiderTransactionsTests {
 	}
 
 	@Test func everyDocumentedCodeDecodes() throws {
-		let codes = Set(try decodeFixture().map(\.transactionCode))
+		let codes = try Set(decodeFixture().map(\.transactionCode))
 		#expect(codes == [.grant, .paymentOfExercisePriceOrTax, .gift, .discretionary, .other, .exerciseOrConversion, .purchase, .sale])
 	}
 

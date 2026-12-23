@@ -20,15 +20,15 @@ public enum AlphaVantageError: LocalizedError {
 	public var errorDescription: String? {
 		switch self {
 		case .invalid(let message):
-			return String(localized: "invalid", bundle: .module) + ": \(message)"
+			String(localized: "invalid", bundle: .module) + ": \(message)"
 		case .errorMessage(let message):
-			return String(localized: "error_message", bundle: .module) + ": \(message)"
+			String(localized: "error_message", bundle: .module) + ": \(message)"
 		case .information(let message):
-			return String(localized: "information", bundle: .module) + ": \(message)"
+			String(localized: "information", bundle: .module) + ": \(message)"
 		case .conversion(let message):
-			return String(localized: "conversion", bundle: .module) + ": \(message)"
+			String(localized: "conversion", bundle: .module) + ": \(message)"
 		case .unknownError:
-			return String(localized: "unknown_error", bundle: .module)
+			String(localized: "unknown_error", bundle: .module)
 		}
 	}
 }

@@ -21,7 +21,7 @@ public struct RealtimeBulkQuotesRequest: HTTPRequestConfigurable {
 	///   an empty symbol or one with a comma. Alpha Vantage would silently drop symbols past the 100th,
 	///   so the request is refused instead.
 	public init(symbols: [String]) throws {
-		queryItems.append(URLQueryItem(name: "symbol", value: try BulkSymbols.queryValue(symbols, for: .realtimeBulkQuotes)))
+		try queryItems.append(URLQueryItem(name: "symbol", value: BulkSymbols.queryValue(symbols, for: .realtimeBulkQuotes)))
 	}
 
 	public var responseDataTransformer: Transformer<Data, ResultType> {
