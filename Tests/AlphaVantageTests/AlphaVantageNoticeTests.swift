@@ -18,7 +18,8 @@ struct AlphaVantageNoticeTests {
 	static let invalidCall = "Invalid API call. Please retry or visit the documentation (https://www.alphavantage.co/documentation/) for TIME_SERIES_DAILY."
 
 	private static func body(_ key: String, _ message: String) -> Data {
-		try! JSONSerialization.data(withJSONObject: [key: message])
+		// Encoding a [String: String] cannot fail; empty data would fail every test that uses it.
+		(try? JSONEncoder().encode([key: message])) ?? Data()
 	}
 
 	// MARK: - Detection

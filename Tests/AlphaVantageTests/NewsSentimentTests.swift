@@ -138,8 +138,8 @@ struct NewsSentimentTests {
 
 	@Test(arguments: fixtures)
 	func scoresAreInRangeAndMatchTheirLabels(fixture: String) throws {
-		func expectedLabel(_ x: Double) -> NewsSentimentLabel {
-			x <= -0.35 ? .bearish : x <= -0.15 ? .somewhatBearish : x < 0.15 ? .neutral : x < 0.35 ? .somewhatBullish : .bullish
+		func expectedLabel(_ score: Double) -> NewsSentimentLabel {
+			score <= -0.35 ? .bearish : score <= -0.15 ? .somewhatBearish : score < 0.15 ? .neutral : score < 0.35 ? .somewhatBullish : .bullish
 		}
 		for article in try decode(fixture).feed {
 			#expect(expectedLabel(article.overallSentimentScore) == article.overallSentimentLabel, "\(article.title)")

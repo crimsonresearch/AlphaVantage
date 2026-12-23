@@ -58,7 +58,8 @@ struct HistoricalPutCallRatioTests {
 		let dates = expirations.map(\.date)
 		#expect(dates == dates.sorted())
 		// Expirations start after the trading day.
-		#expect(dates.allSatisfy { $0 > (try! #require(MarketDay("2026-03-12"))) })
+		let tradingDay = try #require(MarketDay("2026-03-12"))
+		#expect(dates.allSatisfy { $0 > tradingDay })
 	}
 
 	@Test func nullRatioDecodesAsNil() throws {

@@ -318,7 +318,8 @@ enum NewsTime {
 		else {
 			return nil
 		}
-		func number(_ range: Range<Int>) -> Int { Int(String(decoding: bytes[range], as: UTF8.self))! }
+		// Every byte but the `T` is an ASCII digit (checked above).
+		func number(_ range: Range<Int>) -> Int { bytes[range].reduce(0) { $0 * 10 + Int($1 - UInt8(ascii: "0")) } }
 		let hour = number(9 ..< 11), minute = number(11 ..< 13), second = bytes.count == 15 ? number(13 ..< 15) : 0
 		guard let day = MarketDay(year: number(0 ..< 4), month: number(4 ..< 6), day: number(6 ..< 8)),
 		      hour < 24, minute < 60, second < 60 else {

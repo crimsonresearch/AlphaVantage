@@ -1,5 +1,5 @@
 //
-//  HTTPRequstable+AlphaVantage.swift
+//  HTTPRequestable+AlphaVantage.swift
 //
 //
 //  Created by Waqar Malik on 11/17/23.

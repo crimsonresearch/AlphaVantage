@@ -1,5 +1,5 @@
---exclude Pods, Package.swift
---swiftversion 5.5.1
+--exclude .build, Package.swift
+--swiftversion 6.0
 --binarygrouping none
 --decimalgrouping none
 --hexgrouping none

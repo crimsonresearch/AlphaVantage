@@ -1,7 +1,7 @@
 //
 //  GlobalMarketStatusMixedTests.swift
 //
-//  MARKET_STATUS request and a response with both open and closed markets.
+//  The MARKET_STATUS request, and a response with both open and closed markets.
 //  Fixture: https://www.alphavantage.co/query?function=MARKET_STATUS&apikey=demo (2026-11-22, Asian session).
 //
 

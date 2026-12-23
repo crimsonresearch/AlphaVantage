@@ -1,67 +1,64 @@
-opt_in_rules: # some rules are only opt-in
+# SwiftLint configuration. Formatting is SwiftFormat's job (.swiftformat); rules that
+# would fight it are disabled.
+
+included:
+  - Sources
+  - Tests
+
+excluded:
+  - .build
+
+opt_in_rules:
   - empty_count
-  # Find all the available rules by running:
-  # swiftlint rules
-#included: # paths to include during linting. `--path` is ignored if present.
-#  - Source
-excluded: # paths to ignore during linting. Takes precedence over `included`.
-  - Carthage
-  - Pods
-  - ../CareKit
-  - ../../CareKit
-  - Package.swift
-#  - Source/ExcludedFolder
-#  - Source/ExcludedFile.swift
-#  - Source/*/ExcludedFile.swift # Exclude files with a wildcard
-analyzer_rules: # Rules run by `swiftlint analyze` (experimental)
+
+analyzer_rules: # swiftlint analyze
   - explicit_self
-# configurable rules can be customized from this configuration file
-# binary rules can set their severity level
-force_cast: warning # implicitly
+
+disabled_rules:
+  - cyclomatic_complexity
+  - inclusive_language
+  - line_length
+  - opening_brace # SwiftFormat puts the brace of a wrapped declaration on its own line.
+  - trailing_comma # SwiftFormat adds trailing commas to multi-line collections.
+  - vertical_parameter_alignment
+
+force_cast: warning
 force_try:
-  severity: error # explicitly
-# rules that have both warning and error levels, can set just the warning level
-# implicitly
-#line_length: 230
-# they can set both implicitly with an array
+  severity: error
+
 type_body_length:
-  - 300 # warning
-  - 400 # error
-# or they can set both explicitly
+  warning: 300
+  error: 400
+
 file_length:
   warning: 800
   error: 1200
-# naming rules can set warnings/errors for min_length and max_length
-# additionally they can set excluded names
+
 function_body_length:
   warning: 100
   error: 200
+
 type_name:
-  min_length: 3 # only warning
-  max_length: # warning and error
+  min_length: 3
+  max_length:
     warning: 40
     error: 50
-  excluded: iPhone # excluded via string
-  allowed_symbols: ["_"] # these are allowed in type names
+  allowed_symbols: ["_"]
+
 nesting:
   type_level:
     warning: 3
+
+function_parameter_count: # parameterized tests take one parameter per column
+  warning: 8
+  error: 10
+
 identifier_name:
   allowed_symbols: "_"
-  min_length: 2 # only min_length
-    #error: 3 # only error
-  max_length: 50
-  excluded: # excluded via string array
+  min_length: 2
+  max_length: 60 # CashFlow mirrors Alpha Vantage's longest field name
+  excluded:
     - id
     - URL
-    - GlobalAPIKey
-reporter: "xcode" # reporter type (xcode, json, csv, checkstyle, junit, html, emoji, sonarqube, markdown)
 
-disabled_rules: # rule identifiers to exclude from running
- - cyclomatic_complexity
- - vertical_parameter_alignment
- - inclusive_language
- - line_length
- # - colon
- # - comma
- # - control_statement
+reporter: "xcode"

@@ -85,6 +85,7 @@ All notable changes to this project will be documented in this file.
 - **Breaking:** Raised minimum platforms to iOS 18, tvOS 18, macOS 15, watchOS 11, Mac Catalyst 18 and visionOS 2, as required by HTTPRequestable 0.80.
 - **Breaking:** Request types now conform to `HTTPRequestConfigurable` (HTTPRequestable 0.80) instead of `HTTPRequestable`. `queryItems` is non-optional `[URLQueryItem]`, and the separate static and instance `transformer` properties are merged into a single instance `responseDataTransformer` that takes only `Data`.
 - `GlobalQuoteRequest.queryItems` is now an array instead of a `Set`.
+- Deprecated `DataType`: no request takes a `datatype` parameter. It will be removed in the next major version.
 - Request types now use HTTPRequestable's `@Endpoint` macro. Building the package compiles swift-syntax, and Xcode asks you to trust the HTTPRequestable macro the first time.
 - Updated HTTPRequestable to 0.80.0 and swift-http-types to 1.8.0.
 - Package now uses swift-tools-version 6.0 and builds in the Swift 6 language mode.
