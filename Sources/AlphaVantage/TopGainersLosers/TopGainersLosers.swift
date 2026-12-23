@@ -8,14 +8,14 @@ import Foundation
 
 public struct TopGainersLosers: Codable, Hashable, Sendable {
   public let metadata: String
-  /// When the lists were last updated, as Alpha Vantage sends it: `YYYY-MM-DD HH:MM:SS <time zone>`,
-  /// for example `2026-11-23 16:15:59 US/Eastern`. See ``lastUpdatedDate`` for a `Date`.
-  public let lastUpdated: String
+  /// When the lists were last updated. Alpha Vantage sends it with its time zone, for example
+  /// `2026-11-23 16:15:59 US/Eastern`; it encodes as the same instant in UTC.
+  public let lastUpdated: Date
   public let gainers: [Ticker]
   public let losers: [Ticker]
   public let mostActivelyTraded: [Ticker]
 
-  public init(metadata: String, lastUpdated: String, gainers: [Ticker], losers: [Ticker], mostActivelyTraded: [Ticker]) {
+  public init(metadata: String, lastUpdated: Date, gainers: [Ticker], losers: [Ticker], mostActivelyTraded: [Ticker]) {
     self.metadata = metadata
     self.lastUpdated = lastUpdated
     self.gainers = gainers
@@ -23,16 +23,28 @@ public struct TopGainersLosers: Codable, Hashable, Sendable {
     self.mostActivelyTraded = mostActivelyTraded
   }
 
-  /// ``lastUpdated`` as a `Date`, interpreted in the time zone it names.
+  /// Decodes Alpha Vantage's response.
   ///
-  /// `nil` unless ``lastUpdated`` is exactly `YYYY-MM-DD HH:MM:SS` followed by a time zone identifier
-  /// Foundation recognizes, such as `US/Eastern`; it never falls back to another zone.
-  public var lastUpdatedDate: Date? {
-    let parts = lastUpdated.split(separator: " ", omittingEmptySubsequences: false)
-    guard parts.count == 3, parts[1].utf8.count == 8, let timeZone = TimeZone(identifier: String(parts[2])) else {
-      return nil
-    }
-    return MarketDate.date(from: "\(parts[0]) \(parts[1])", in: timeZone)
+  /// - Throws: `DecodingError` if a field is missing or malformed, including a `last_updated` that isn't
+  ///   `YYYY-MM-DD HH:MM[:SS]` followed by a known time zone.
+  public init(from decoder: any Decoder) throws {
+    let container = try decoder.container(keyedBy: CodingKeys.self)
+    self.metadata = try container.decode(String.self, forKey: .metadata)
+    self.lastUpdated = try container.decodeString(Date.self, forKey: .lastUpdated, expected: "a timestamp with a time zone",
+                                                  MarketDate.zonedDate(from:))
+    self.gainers = try container.decode([Ticker].self, forKey: .gainers)
+    self.losers = try container.decode([Ticker].self, forKey: .losers)
+    self.mostActivelyTraded = try container.decode([Ticker].self, forKey: .mostActivelyTraded)
+  }
+
+  /// Encodes in Alpha Vantage's shape, with `last_updated` in UTC.
+  public func encode(to encoder: any Encoder) throws {
+    var container = encoder.container(keyedBy: CodingKeys.self)
+    try container.encode(metadata, forKey: .metadata)
+    try container.encode(MarketDate.zonedString(from: lastUpdated), forKey: .lastUpdated)
+    try container.encode(gainers, forKey: .gainers)
+    try container.encode(losers, forKey: .losers)
+    try container.encode(mostActivelyTraded, forKey: .mostActivelyTraded)
   }
 
   public struct Ticker: Codable, Hashable, Sendable {

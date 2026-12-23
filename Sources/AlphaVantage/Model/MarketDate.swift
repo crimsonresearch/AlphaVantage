@@ -26,6 +26,25 @@ enum MarketDate {
     return TimeZone(identifier: trimmed)
   }
 
+  /// Parses a timestamp that names its own time zone, `YYYY-MM-DD HH:MM[:SS] <zone>`, for example
+  /// `2026-11-23 16:15:59 US/Eastern` or `2026-12-18 00:01 UTC`.
+  ///
+  /// - Returns: The instant, or `nil` unless the string is exactly that, with a real date and time and a known zone.
+  static func zonedDate(from string: String) -> Date? {
+    let parts = string.split(separator: " ", omittingEmptySubsequences: false)
+    guard parts.count == 3, let timestamp = MarketTimestamp("\(parts[0]) \(parts[1])"), timestamp.hasTime,
+          let timeZone = timeZone(named: String(parts[2]))
+    else {
+      return nil
+    }
+    return timestamp.date(in: timeZone)
+  }
+
+  /// Formats `date` as `YYYY-MM-DD HH:MM:SS UTC`, which ``zonedDate(from:)`` reads back.
+  static func zonedString(from date: Date) -> String {
+    UTCTimestamp.string(from: date) + " UTC"
+  }
+
   /// Parses a time zone as Alpha Vantage writes it in search results: a fixed UTC offset such as
   /// `UTC-05`, `UTC+01`, `UTC+5.5` or `UTC+05:30`, or a named zone such as `US/Eastern`.
   ///

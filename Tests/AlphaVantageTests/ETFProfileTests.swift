@@ -45,7 +45,7 @@ struct ETFProfileTests {
     #expect(profile.portfolioTurnover == nil)
     #expect(profile.dividendYield == 0.0045)
     #expect(profile.inceptionDate == MarketDay("1999-03-10"))
-    #expect(profile.lastUpdated == "2026-12-18 00:01 UTC")
+    #expect(profile.lastUpdated == ISO8601DateFormatter().date(from: "2026-12-18T00:01:00Z"))
     #expect(profile.isLeveraged == false)
   }
 
@@ -62,15 +62,21 @@ struct ETFProfileTests {
     #expect(unnamed.map(\.description) == ["FERROVIAL NV", "E-MINI NASDAQ 100 FUTURE DEC 26", "CASH", "EURO"])
   }
 
-  @Test func lastUpdatedDateUsesTheNamedZone() throws {
-    #expect(try decode(fixtureData()).lastUpdatedDate == ISO8601DateFormatter().date(from: "2026-12-18T00:01:00Z"))
-    #expect(try decode(replacing: ["last_updated": "2026-12-18 00:01 US/Eastern"]).lastUpdatedDate
+  @Test func lastUpdatedUsesTheNamedZone() throws {
+    #expect(try decode(replacing: ["last_updated": "2026-12-18 00:01 US/Eastern"]).lastUpdated
       == ISO8601DateFormatter().date(from: "2026-12-18T05:01:00Z"))
+    #expect(try decode(replacing: ["last_updated": "2026-12-18 00:01:30 UTC"]).lastUpdated
+      == ISO8601DateFormatter().date(from: "2026-12-18T00:01:30Z"))
   }
 
-  @Test(arguments: ["2026-12-18 00:01", "2026-12-18 00:01 Mars/Olympus", "2026-12-18 00:01:00 UTC", "2026-13-18 00:01 UTC", "n/a"])
-  func lastUpdatedDateIsNilWhenUnparseable(value: String) throws {
-    #expect(try decode(replacing: ["last_updated": value]).lastUpdatedDate == nil)
+  @Test(arguments: ["n/a", "None", "-", ""])
+  func missingLastUpdatedIsNil(value: String) throws {
+    #expect(try decode(replacing: ["last_updated": value]).lastUpdated == nil)
+  }
+
+  @Test(arguments: ["2026-12-18 00:01", "2026-12-18 00:01 Mars/Olympus", "2026-13-18 00:01 UTC", "2026-12-18 UTC", "yesterday"])
+  func malformedLastUpdatedFailsDecoding(value: String) {
+    #expect(throws: DecodingError.self) { try decode(replacing: ["last_updated": value]) }
   }
 
   @Test func leveragedFund() throws {

@@ -36,7 +36,8 @@ struct TopGainersLosersCurrentTests {
   @Test func decodesCurrentResponse() throws {
     let movers = try decodeFixture()
     #expect(movers.metadata == "Top gainers, losers, and most actively traded US tickers")
-    #expect(movers.lastUpdated == "2026-11-23 16:15:59 US/Eastern")
+    // 16:15:59 US/Eastern on 2026-11-23 is EST (UTC-5).
+    #expect(movers.lastUpdated == ISO8601DateFormatter().date(from: "2026-11-23T21:15:59Z"))
     #expect(movers.gainers.count == 20)
     #expect(movers.losers.count == 20)
     #expect(movers.mostActivelyTraded.count == 20)
@@ -65,28 +66,38 @@ struct TopGainersLosersCurrentTests {
     #expect(volumes == volumes.sorted(by: >))
   }
 
-  @Test func lastUpdatedDateUsesTheNamedZone() throws {
-    // 16:15:59 US/Eastern on 2026-11-23 is EST (UTC-5).
-    #expect(try decodeFixture().lastUpdatedDate == ISO8601DateFormatter().date(from: "2026-11-23T21:15:59Z"))
+  private static func decode(lastUpdated: String) throws -> TopGainersLosers {
+    let body = ["metadata": "", "last_updated": lastUpdated, "top_gainers": [], "top_losers": [],
+                "most_actively_traded": []] as [String: Any]
+    return try JSONDecoder().decode(TopGainersLosers.self, from: JSONSerialization.data(withJSONObject: body))
+  }
+
+  @Test func lastUpdatedUsesTheNamedZone() throws {
     // The 2023 fixture: 2023-11-17 16:15:59 US/Eastern, also EST.
     let old = try TopGainersLosersRequest().responseDataTransformer(
       Bundle.module.mockData(forResource: "TopGainersLosers", withExtension: "json", subdirectory: "TestData")
     )
-    #expect(old.lastUpdatedDate == ISO8601DateFormatter().date(from: "2023-11-17T21:15:59Z"))
+    #expect(old.lastUpdated == ISO8601DateFormatter().date(from: "2023-11-17T21:15:59Z"))
+    #expect(try Self.decode(lastUpdated: "2026-11-23 16:15 UTC").lastUpdated == ISO8601DateFormatter().date(from: "2026-11-23T16:15:00Z"))
   }
 
-  @Test func lastUpdatedDateFollowsDaylightSaving() {
+  @Test func lastUpdatedFollowsDaylightSaving() throws {
     // July is EDT (UTC-4).
-    let movers = TopGainersLosers(metadata: "", lastUpdated: "2026-07-01 16:15:59 US/Eastern", gainers: [], losers: [],
-                                  mostActivelyTraded: [])
-    #expect(movers.lastUpdatedDate == ISO8601DateFormatter().date(from: "2026-07-01T20:15:59Z"))
+    #expect(try Self.decode(lastUpdated: "2026-07-01 16:15:59 US/Eastern").lastUpdated
+      == ISO8601DateFormatter().date(from: "2026-07-01T20:15:59Z"))
   }
 
-  @Test(arguments: ["2026-11-23 16:15:59", "2026-11-23 16:15:59 Mars/Olympus", "2026-11-23 16:15 US/Eastern",
+  @Test(arguments: ["2026-11-23 16:15:59", "2026-11-23 16:15:59 Mars/Olympus", "2026-11-23", "2026-11-23 US/Eastern",
                     "2026-11-23T16:15:59 US/Eastern", "2026-13-23 16:15:59 US/Eastern", "2026-11-23 16:15:59  US/Eastern", ""])
-  func lastUpdatedDateIsNilWhenUnparseable(value: String) {
-    let movers = TopGainersLosers(metadata: "", lastUpdated: value, gainers: [], losers: [], mostActivelyTraded: [])
-    #expect(movers.lastUpdatedDate == nil)
+  func malformedLastUpdatedFailsDecoding(value: String) {
+    #expect(throws: DecodingError.self) { try Self.decode(lastUpdated: value) }
+  }
+
+  @Test func lastUpdatedRoundTripsAsUTC() throws {
+    let movers = try Self.decode(lastUpdated: "2026-11-23 16:15:59 US/Eastern")
+    let object = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(movers)) as? [String: Any])
+    #expect(object["last_updated"] as? String == "2026-11-23 21:15:59 UTC")
+    #expect(try JSONDecoder().decode(TopGainersLosers.self, from: JSONEncoder().encode(movers)) == movers)
   }
 
   @Test func clientSendsEntitlement() async throws {

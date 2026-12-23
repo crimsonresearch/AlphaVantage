@@ -104,27 +104,15 @@ public struct ETFProfile: Codable, Hashable, Sendable {
   public let dividendYield: Double?
   /// Date the fund started.
   public let inceptionDate: MarketDay?
-  /// When the profile was last updated, as Alpha Vantage sends it, for example `2026-12-18 00:01 UTC`.
-  /// See ``lastUpdatedDate`` for a `Date`.
-  public let lastUpdated: String?
+  /// When the profile was last updated. Alpha Vantage sends it with its time zone, for example
+  /// `2026-12-18 00:01 UTC`; `nil` when it sends none.
+  public let lastUpdated: Date?
   /// Whether the fund is leveraged.
   public let isLeveraged: Bool?
   /// Sector allocation, in the order sent.
   public let sectors: [Sector]
   /// Holdings, in the order sent.
   public let holdings: [Holding]
-
-  /// ``lastUpdated`` as a `Date`, interpreted in the time zone it names.
-  ///
-  /// `nil` unless ``lastUpdated`` is exactly `YYYY-MM-DD HH:MM` followed by a time zone identifier Foundation
-  /// recognizes, such as `UTC`; it never falls back to another zone.
-  public var lastUpdatedDate: Date? {
-    let parts = (lastUpdated ?? "").split(separator: " ", omittingEmptySubsequences: false)
-    guard parts.count == 3, parts[1].utf8.count == 5, let timeZone = TimeZone(identifier: String(parts[2])) else {
-      return nil
-    }
-    return MarketDate.date(from: "\(parts[0]) \(parts[1]):00", in: timeZone)
-  }
 
   /// Creates an ETF profile.
   ///
@@ -134,12 +122,12 @@ public struct ETFProfile: Codable, Hashable, Sendable {
   ///   - portfolioTurnover: Portfolio turnover, as a fraction.
   ///   - dividendYield: Dividend yield, as a fraction.
   ///   - inceptionDate: Date the fund started.
-  ///   - lastUpdated: Last update, as `YYYY-MM-DD HH:MM <time zone>`.
+  ///   - lastUpdated: Last update.
   ///   - isLeveraged: Whether the fund is leveraged.
   ///   - sectors: Sector allocation.
   ///   - holdings: Holdings.
   public init(netAssets: Decimal?, netExpenseRatio: Double?, portfolioTurnover: Double?, dividendYield: Double?,
-              inceptionDate: MarketDay?, lastUpdated: String?, isLeveraged: Bool?, sectors: [Sector], holdings: [Holding])
+              inceptionDate: MarketDay?, lastUpdated: Date?, isLeveraged: Bool?, sectors: [Sector], holdings: [Holding])
   {
     self.netAssets = netAssets
     self.netExpenseRatio = netExpenseRatio
@@ -163,7 +151,7 @@ public struct ETFProfile: Codable, Hashable, Sendable {
     self.portfolioTurnover = try container.decodeAvailable(forKey: .portfolioTurnover, double)
     self.dividendYield = try container.decodeAvailable(forKey: .dividendYield, double)
     self.inceptionDate = try container.decodeAvailable(forKey: .inceptionDate) { MarketDay($0) }
-    self.lastUpdated = try container.decodeAvailable(forKey: .lastUpdated) { $0 }
+    self.lastUpdated = try container.decodeAvailable(forKey: .lastUpdated, MarketDate.zonedDate(from:))
     self.isLeveraged = try container.decodeAvailable(forKey: .isLeveraged) { ["YES": true, "NO": false][$0] }
     self.sectors = try container.decode([Sector].self, forKey: .sectors)
     self.holdings = try container.decode([Holding].self, forKey: .holdings)
@@ -177,7 +165,7 @@ public struct ETFProfile: Codable, Hashable, Sendable {
     try container.encode(portfolioTurnover.map(plainString) ?? "n/a", forKey: .portfolioTurnover)
     try container.encode(dividendYield.map(plainString) ?? "n/a", forKey: .dividendYield)
     try container.encode(inceptionDate?.rawValue ?? "n/a", forKey: .inceptionDate)
-    try container.encode(lastUpdated ?? "n/a", forKey: .lastUpdated)
+    try container.encode(lastUpdated.map(MarketDate.zonedString(from:)) ?? "n/a", forKey: .lastUpdated)
     try container.encode(isLeveraged.map { $0 ? "YES" : "NO" } ?? "n/a", forKey: .isLeveraged)
     try container.encode(sectors, forKey: .sectors)
     try container.encode(holdings, forKey: .holdings)
