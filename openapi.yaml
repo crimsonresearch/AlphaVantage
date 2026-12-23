@@ -1154,7 +1154,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/SharesOutstanding"
                   - "$ref": "#/components/schemas/ErrorMessage"
             text/csv:
               schema:
@@ -1193,7 +1193,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/EarningsEstimates"
                   - "$ref": "#/components/schemas/ErrorMessage"
   "/query?function=LISTING_STATUS":
     get:
@@ -1227,6 +1227,7 @@ paths:
             text/csv:
               schema:
                 type: string
+                description: "Columns: `symbol`, `name` (may be empty), `exchange`, `assetType` (`Stock` or `ETF`), `ipoDate`, `delistingDate` (`null` while active), `status` (`Active` or `Delisted`). Rows are sorted by symbol; names containing commas are quoted. For a rate-limit or premium notice, Alpha Vantage sends the header followed by one letter of the notice key per column (`I,n,f,o,r,m,a`)."
   "/query?function=EARNINGS_CALENDAR":
     get:
       tags:
@@ -1254,6 +1255,7 @@ paths:
             text/csv:
               schema:
                 type: string
+                description: "Columns: `symbol`, `name`, `reportDate`, `fiscalDateEnding`, `estimate` (EPS; empty when there is none), `currency`, `timeOfTheDay` (`pre-market`, `post-market` or empty). Rows are sorted by report date. For a rate-limit or premium notice, Alpha Vantage sends the header followed by one letter of the notice key per column (`I,n,f,o,r,m,a`)."
   "/query?function=IPO_CALENDAR":
     get:
       tags:
@@ -1269,6 +1271,7 @@ paths:
             text/csv:
               schema:
                 type: string
+                description: "Columns: `symbol`, `name`, `ipoDate`, `priceRangeLow`, `priceRangeHigh` (`0` when no range is set), `currency`, `exchange`. For a rate-limit or premium notice, Alpha Vantage sends the header followed by one letter of the notice key per column (`I,n,f,o,r,m,a`)."
   "/query?function=CURRENCY_EXCHANGE_RATE":
     get:
       tags:
@@ -4891,16 +4894,173 @@ components:
           type: string
         annualEarnings:
           type: array
+          description: "Latest fiscal year first."
           items:
             type: object
-            additionalProperties:
-              type: string
+            properties:
+              fiscalDateEnding:
+                type: string
+                description: "`YYYY-MM-DD`."
+              reportedEPS:
+                type: string
+                description: "Reported EPS, or `None` when unavailable."
+            required:
+              - fiscalDateEnding
         quarterlyEarnings:
           type: array
+          description: "Latest fiscal quarter first."
           items:
             type: object
-            additionalProperties:
-              type: string
+            properties:
+              fiscalDateEnding:
+                type: string
+                description: "`YYYY-MM-DD`."
+              reportedDate:
+                type: string
+                description: "`YYYY-MM-DD`, or `None` when unavailable."
+              reportedEPS:
+                type: string
+                description: "Reported EPS, or `None` when unavailable."
+              estimatedEPS:
+                type: string
+                description: "Consensus EPS estimate, or `None` when unavailable."
+              surprise:
+                type: string
+                description: "Reported minus estimated EPS, or `None` when unavailable."
+              surprisePercentage:
+                type: string
+                description: "Surprise in percentage points, e.g. `2.4306`, or `None` when unavailable."
+              reportTime:
+                type: string
+                enum:
+                  - pre-market
+                  - post-market
+            required:
+              - fiscalDateEnding
+      required:
+        - symbol
+        - annualEarnings
+        - quarterlyEarnings
+      additionalProperties: true
+    SharesOutstanding:
+      type: object
+      properties:
+        symbol:
+          type: string
+        status:
+          type: string
+          example: success
+        data:
+          type: array
+          description: "Latest fiscal quarter first."
+          items:
+            type: object
+            properties:
+              date:
+                type: string
+                description: "Last day of the fiscal quarter, `YYYY-MM-DD`."
+              shares_outstanding_diluted:
+                type: string
+                description: "Whole number of shares, e.g. `7446000000`."
+              shares_outstanding_basic:
+                type: string
+                description: "Whole number of shares."
+            required:
+              - date
+      required:
+        - symbol
+        - data
+      additionalProperties: true
+    EarningsEstimates:
+      type: object
+      description: "Numbers are strings, counts with a zero fraction (`25.0000`); `null` when unavailable."
+      properties:
+        symbol:
+          type: string
+        estimates:
+          type: array
+          description: "Latest fiscal period first."
+          items:
+            type: object
+            properties:
+              date:
+                type: string
+                description: "Last day of the fiscal period, `YYYY-MM-DD`."
+              horizon:
+                type: string
+                enum:
+                  - fiscal year
+                  - fiscal quarter
+              eps_estimate_average:
+                type:
+                  - string
+                  - "null"
+              eps_estimate_high:
+                type:
+                  - string
+                  - "null"
+              eps_estimate_low:
+                type:
+                  - string
+                  - "null"
+              eps_estimate_analyst_count:
+                type:
+                  - string
+                  - "null"
+              eps_estimate_average_7_days_ago:
+                type:
+                  - string
+                  - "null"
+              eps_estimate_average_30_days_ago:
+                type:
+                  - string
+                  - "null"
+              eps_estimate_average_60_days_ago:
+                type:
+                  - string
+                  - "null"
+              eps_estimate_average_90_days_ago:
+                type:
+                  - string
+                  - "null"
+              eps_estimate_revision_up_trailing_7_days:
+                type:
+                  - string
+                  - "null"
+              eps_estimate_revision_down_trailing_7_days:
+                type:
+                  - string
+                  - "null"
+              eps_estimate_revision_up_trailing_30_days:
+                type:
+                  - string
+                  - "null"
+              eps_estimate_revision_down_trailing_30_days:
+                type:
+                  - string
+                  - "null"
+              revenue_estimate_average:
+                type:
+                  - string
+                  - "null"
+              revenue_estimate_high:
+                type:
+                  - string
+                  - "null"
+              revenue_estimate_low:
+                type:
+                  - string
+                  - "null"
+              revenue_estimate_analyst_count:
+                type:
+                  - string
+                  - "null"
+            required:
+              - date
+              - horizon
+      required:
+        - symbol
+        - estimates
       additionalProperties: true
     Splits:
       type: object

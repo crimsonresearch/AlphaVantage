@@ -32,6 +32,22 @@ enum NumberString {
 		return Decimal(string: string, locale: posix)
 	}
 
+	/// Parses a whole, non-negative count that may carry a zero fraction, such as `"25.0000"`.
+	///
+	/// - Returns: `nil` unless the string is a number with no non-zero fraction, from `0` to `Int.max`.
+	static func count(_ string: String) -> Int? {
+		guard let value = decimal(string), value >= 0, value <= Decimal(Int.max) else {
+			return nil
+		}
+		var rounded = Decimal()
+		var input = value
+		NSDecimalRound(&rounded, &input, 0, .plain)
+		guard rounded == value else {
+			return nil
+		}
+		return Int(exactly: NSDecimalNumber(decimal: rounded).int64Value)
+	}
+
 	/// Parses a percentage such as `"0.2501%"` into percentage points (`0.2501`).
 	/// The trailing `%` is required.
 	static func percentagePoints(_ string: String) -> Decimal? {

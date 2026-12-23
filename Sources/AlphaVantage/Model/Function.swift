@@ -39,6 +39,12 @@ public enum Function: String, Hashable, CaseIterable, Sendable, Codable {
 	case incomeStatement = "INCOME_STATEMENT"
 	case balanceSheet = "BALANCE_SHEET"
 	case cashFlow = "CASH_FLOW"
+	case sharesOutstanding = "SHARES_OUTSTANDING"
+	case earnings = "EARNINGS"
+	case earningsEstimates = "EARNINGS_ESTIMATES"
+	case listingStatus = "LISTING_STATUS"
+	case earningsCalendar = "EARNINGS_CALENDAR"
+	case ipoCalendar = "IPO_CALENDAR"
 	case search = "SYMBOL_SEARCH"
 	case marketStatus = "MARKET_STATUS"
 	case newsSentiment = "NEWS_SENTIMENT"
@@ -112,6 +118,18 @@ extension Function: CustomStringConvertible {
 			String(localized: "function_balance_sheet", bundle: .module)
 		case .cashFlow:
 			String(localized: "function_cash_flow", bundle: .module)
+		case .sharesOutstanding:
+			String(localized: "function_shares_outstanding", bundle: .module)
+		case .earnings:
+			String(localized: "function_earnings", bundle: .module)
+		case .earningsEstimates:
+			String(localized: "function_earnings_estimates", bundle: .module)
+		case .listingStatus:
+			String(localized: "function_listing_status", bundle: .module)
+		case .earningsCalendar:
+			String(localized: "function_earnings_calendar", bundle: .module)
+		case .ipoCalendar:
+			String(localized: "function_ipo_calendar", bundle: .module)
 		case .search:
 			String(localized: "function_search", bundle: .module)
 		case .marketStatus:

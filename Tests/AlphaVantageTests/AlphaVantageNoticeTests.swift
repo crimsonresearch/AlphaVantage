@@ -68,7 +68,7 @@ struct AlphaVantageNoticeTests {
 	}
 
 	@Test(arguments: ["GlobalQuote", "TimeSeriesDaily", "SymbolSearch", "IndexCatalog", "RealtimeBulkQuotes",
-	                  "GlobalMarketStatusMixed", "TopGainersLosers", "IndexDataDJIWeekly"])
+	                  "GlobalMarketStatusMixed", "TopGainersLosers", "IndexDataDJIWeekly", "SharesOutstandingMSFT"])
 	func realFixturesAreNotNotices(fixture: String) throws {
 		let data = try Bundle.module.mockData(forResource: fixture, withExtension: "json", subdirectory: "TestData")
 		#expect(AlphaVantageNotice.error(in: data) == nil)
@@ -127,6 +127,12 @@ struct AlphaVantageNoticeTests {
 		("incomeStatement", { _ = try await $0.incomeStatement(symbol: "IBM") }),
 		("balanceSheet", { _ = try await $0.balanceSheet(symbol: "IBM") }),
 		("cashFlow", { _ = try await $0.cashFlow(symbol: "IBM") }),
+		("sharesOutstanding", { _ = try await $0.sharesOutstanding(symbol: "MSFT") }),
+		("earnings", { _ = try await $0.earnings(symbol: "IBM") }),
+		("earningsEstimates", { _ = try await $0.earningsEstimates(symbol: "IBM") }),
+		("listingStatus", { _ = try await $0.listingStatus() }),
+		("earningsCalendar", { _ = try await $0.earningsCalendar() }),
+		("ipoCalendar", { _ = try await $0.ipoCalendar() }),
 	]
 
 	private func respond(_ body: Data, identifier: String) async throws {

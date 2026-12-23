@@ -111,6 +111,36 @@
         }
       }
     },
+    "function_earnings" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earnings"
+          }
+        }
+      }
+    },
+    "function_earnings_calendar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earnings Calendar"
+          }
+        }
+      }
+    },
+    "function_earnings_estimates" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earnings Estimates"
+          }
+        }
+      }
+    },
     "function_intraday_time_series" : {
       "localizations" : {
         "en" : {
@@ -231,6 +261,26 @@
         }
       }
     },
+    "function_ipo_calendar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPO Calendar"
+          }
+        }
+      }
+    },
+    "function_listing_status" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listing Status"
+          }
+        }
+      }
+    },
     "function_market_status" : {
       "localizations" : {
         "en" : {
@@ -337,6 +387,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search"
+          }
+        }
+      }
+    },
+    "function_shares_outstanding" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shares Outstanding"
           }
         }
       }
