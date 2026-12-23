@@ -15,7 +15,11 @@ public struct CurrencyExchangeRateRequest: HTTPRequestConfigurable {
   /// - Parameters:
   ///   - from: Source currency code, for example `USD` or `BTC`.
   ///   - to: Destination currency code, for example `JPY` or `EUR`.
-  public init(from: String, to: String) {
+  /// - Throws: `AlphaVantageError.invalid` if `from` or `to` is empty or only whitespace.
+  public init(from: String, to: String) throws {
+    let from = try RequestValidation.required(from, "from", for: .currencyExchangeRate)
+    let to = try RequestValidation.required(to, "to", for: .currencyExchangeRate)
+
     queryItems.append(URLQueryItem(name: "from_currency", value: from))
     queryItems.append(URLQueryItem(name: "to_currency", value: to))
   }

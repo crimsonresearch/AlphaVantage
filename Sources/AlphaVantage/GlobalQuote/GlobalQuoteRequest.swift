@@ -18,7 +18,10 @@ public struct GlobalQuoteRequest: HTTPRequestConfigurable {
   ///   - symbol: Global ticker, for example `IBM` or `300135.SHZ`.
   ///   - entitlement: `.realtime` or `.delayed` (15-minute) US market data; premium. Left `nil`, it is
   ///     not sent and Alpha Vantage returns end-of-day data.
-  public init(symbol: String, entitlement: Entitlement? = nil) {
+  /// - Throws: `AlphaVantageError.invalid` if `symbol` is empty or only whitespace.
+  public init(symbol: String, entitlement: Entitlement? = nil) throws {
+    let symbol = try RequestValidation.required(symbol, "symbol", for: .quote)
+
     queryItems.append(URLQueryItem(name: "symbol", value: symbol))
     if let entitlement {
       queryItems.append(URLQueryItem(name: "entitlement", value: entitlement.rawValue))

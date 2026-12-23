@@ -13,7 +13,12 @@ import HTTPTypes
 public struct SymbolSearchRequest: HTTPRequestConfigurable {
   public typealias ResultType = [SearchSymbol]
 
-  public init(query: String) {
+  /// Creates the request.
+  ///
+  /// - Throws: `AlphaVantageError.invalid` if `query` is empty or only whitespace.
+  public init(query: String) throws {
+    let query = try RequestValidation.required(query, "query", for: .search)
+
     let item = URLQueryItem(name: "keywords", value: query)
     queryItems.append(item)
   }

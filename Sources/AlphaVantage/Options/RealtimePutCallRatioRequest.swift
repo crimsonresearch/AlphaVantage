@@ -13,7 +13,10 @@ public struct RealtimePutCallRatioRequest: HTTPRequestConfigurable {
   /// Creates a realtime put-call ratio request.
   ///
   /// - Parameter symbol: Underlying equity, for example `IBM`.
-  public init(symbol: String) {
+  /// - Throws: `AlphaVantageError.invalid` if `symbol` is empty or only whitespace.
+  public init(symbol: String) throws {
+    let symbol = try RequestValidation.required(symbol, "symbol", for: .realtimePutCallRatio)
+
     queryItems.append(URLQueryItem(name: "symbol", value: symbol))
   }
 }

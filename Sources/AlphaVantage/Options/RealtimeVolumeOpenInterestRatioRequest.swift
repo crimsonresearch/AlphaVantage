@@ -14,7 +14,10 @@ public struct RealtimeVolumeOpenInterestRatioRequest: HTTPRequestConfigurable {
   /// Creates a realtime volume-to-open-interest ratio request.
   ///
   /// - Parameter symbol: Underlying equity, for example `NVDA`.
-  public init(symbol: String) {
+  /// - Throws: `AlphaVantageError.invalid` if `symbol` is empty or only whitespace.
+  public init(symbol: String) throws {
+    let symbol = try RequestValidation.required(symbol, "symbol", for: .realtimeVolumeOpenInterestRatio)
+
     queryItems.append(URLQueryItem(name: "symbol", value: symbol))
   }
 }

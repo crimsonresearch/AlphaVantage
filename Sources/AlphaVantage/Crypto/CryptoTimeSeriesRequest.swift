@@ -16,7 +16,11 @@ public struct CryptoTimeSeriesRequest: HTTPRequestConfigurable {
   ///   - symbol: Digital currency code, for example `BTC`.
   ///   - market: Market currency code, for example `EUR`.
   ///   - period: Which series, with its options.
-  public init(symbol: String, market: String, period: CryptoPeriod) {
+  /// - Throws: `AlphaVantageError.invalid` if `symbol` or `market` is empty or only whitespace.
+  public init(symbol: String, market: String, period: CryptoPeriod) throws {
+    let symbol = try RequestValidation.required(symbol, "symbol", for: period.function)
+    let market = try RequestValidation.required(market, "market", for: period.function)
+
     queryItems.append(URLQueryItem(name: "function", value: period.function.rawValue))
     queryItems.append(URLQueryItem(name: "symbol", value: symbol))
     queryItems.append(URLQueryItem(name: "market", value: market))

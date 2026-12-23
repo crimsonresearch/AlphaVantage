@@ -16,7 +16,11 @@ public struct ForexTimeSeriesRequest: HTTPRequestConfigurable {
   ///   - from: Source currency code, for example `EUR`.
   ///   - to: Destination currency code, for example `USD`.
   ///   - period: Which series, with its options.
-  public init(from: String, to: String, period: ForexPeriod) {
+  /// - Throws: `AlphaVantageError.invalid` if `from` or `to` is empty or only whitespace.
+  public init(from: String, to: String, period: ForexPeriod) throws {
+    let from = try RequestValidation.required(from, "from", for: period.function)
+    let to = try RequestValidation.required(to, "to", for: period.function)
+
     queryItems.append(URLQueryItem(name: "function", value: period.function.rawValue))
     queryItems.append(URLQueryItem(name: "from_symbol", value: from))
     queryItems.append(URLQueryItem(name: "to_symbol", value: to))

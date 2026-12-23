@@ -13,7 +13,10 @@ public struct TimeSeriesMonthlyAdjustedRequest: HTTPRequestConfigurable {
   /// Creates a monthly adjusted time series request.
   ///
   /// - Parameter symbol: Equity symbol, for example `IBM` or `TSCO.LON`.
-  public init(symbol: String) {
+  /// - Throws: `AlphaVantageError.invalid` if `symbol` is empty or only whitespace.
+  public init(symbol: String) throws {
+    let symbol = try RequestValidation.required(symbol, "symbol", for: .timeSeriesMonthlyAdjusted)
+
     queryItems.append(URLQueryItem(name: "symbol", value: symbol))
   }
 

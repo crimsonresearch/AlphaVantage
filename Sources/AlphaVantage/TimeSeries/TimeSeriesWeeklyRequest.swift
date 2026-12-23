@@ -13,7 +13,12 @@ import HTTPTypes
 public struct TimeSeriesWeeklyRequest: HTTPRequestConfigurable {
   public typealias ResultType = StockTimeSeries
 
-  public init(symbol: String) {
+  /// Creates the request.
+  ///
+  /// - Throws: `AlphaVantageError.invalid` if `symbol` is empty or only whitespace.
+  public init(symbol: String) throws {
+    let symbol = try RequestValidation.required(symbol, "symbol", for: .timeSeriesWeekly)
+
     let item = URLQueryItem(name: "symbol", value: symbol)
     queryItems.append(item)
   }

@@ -17,7 +17,10 @@ public struct EarningsCalendarRequest: HTTPRequestConfigurable {
   /// - Parameters:
   ///   - symbol: Only this company, for example `IBM`. Alpha Vantage defaults to every company.
   ///   - horizon: How far ahead to look. Alpha Vantage defaults to `.threeMonths`.
-  public init(symbol: String? = nil, horizon: EarningsCalendarHorizon? = nil) {
+  /// - Throws: `AlphaVantageError.invalid` if `symbol` is empty or only whitespace.
+  public init(symbol: String? = nil, horizon: EarningsCalendarHorizon? = nil) throws {
+    let symbol = try symbol.map { try RequestValidation.required($0, "symbol", for: .earningsCalendar) }
+
     if let symbol {
       queryItems.append(URLQueryItem(name: "symbol", value: symbol))
     }

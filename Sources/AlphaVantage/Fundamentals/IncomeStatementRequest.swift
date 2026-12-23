@@ -13,7 +13,10 @@ public struct IncomeStatementRequest: HTTPRequestConfigurable {
   /// Creates an income statement request.
   ///
   /// - Parameter symbol: Company symbol, for example `IBM`.
-  public init(symbol: String) {
+  /// - Throws: `AlphaVantageError.invalid` if `symbol` is empty or only whitespace.
+  public init(symbol: String) throws {
+    let symbol = try RequestValidation.required(symbol, "symbol", for: .incomeStatement)
+
     queryItems.append(URLQueryItem(name: "symbol", value: symbol))
   }
 }

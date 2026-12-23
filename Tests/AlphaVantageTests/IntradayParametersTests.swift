@@ -25,7 +25,7 @@ struct IntradayParametersTests {
   }
 
   @Test func allOptionalParameters() throws {
-    let request = Request(symbol: "IBM", interval: .fiveMinutes, adjusted: false, extendedHours: false,
+    let request = try Request(symbol: "IBM", interval: .fiveMinutes, adjusted: false, extendedHours: false,
                           month: YearMonth(year: 2009, month: 1), outputSize: .full, entitlement: .delayed)
     #expect(try queryItems(request.url) == [
       "function": "TIME_SERIES_INTRADAY", "symbol": "IBM", "interval": "5min",

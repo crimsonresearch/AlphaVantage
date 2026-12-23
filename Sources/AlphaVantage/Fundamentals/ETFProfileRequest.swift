@@ -13,7 +13,10 @@ public struct ETFProfileRequest: HTTPRequestConfigurable {
   /// Creates an ETF profile request.
   ///
   /// - Parameter symbol: ETF symbol, for example `QQQ`.
-  public init(symbol: String) {
+  /// - Throws: `AlphaVantageError.invalid` if `symbol` is empty or only whitespace.
+  public init(symbol: String) throws {
+    let symbol = try RequestValidation.required(symbol, "symbol", for: .etfProfile)
+
     queryItems.append(URLQueryItem(name: "symbol", value: symbol))
   }
 }
