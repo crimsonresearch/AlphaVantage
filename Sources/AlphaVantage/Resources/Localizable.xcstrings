@@ -21,6 +21,46 @@
         }
       }
     },
+    "function_ad" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaikin A/D Line (AD)"
+          }
+        }
+      }
+    },
+    "function_adosc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaikin A/D Oscillator (ADOSC)"
+          }
+        }
+      }
+    },
+    "function_adx" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Average Directional Movement Index (ADX)"
+          }
+        }
+      }
+    },
+    "function_adxr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Average Directional Movement Index Rating (ADXR)"
+          }
+        }
+      }
+    },
     "function_all_commodities" : {
       "localizations" : {
         "en" : {
@@ -61,12 +101,72 @@
         }
       }
     },
+    "function_apo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Absolute Price Oscillator (APO)"
+          }
+        }
+      }
+    },
+    "function_aroon" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aroon (AROON)"
+          }
+        }
+      }
+    },
+    "function_aroonosc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aroon Oscillator (AROONOSC)"
+          }
+        }
+      }
+    },
+    "function_atr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Average True Range (ATR)"
+          }
+        }
+      }
+    },
     "function_balance_sheet" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Balance Sheet"
+          }
+        }
+      }
+    },
+    "function_bbands" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bollinger Bands (BBANDS)"
+          }
+        }
+      }
+    },
+    "function_bop" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balance of Power (BOP)"
           }
         }
       }
@@ -87,6 +187,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cash Flow"
+          }
+        }
+      }
+    },
+    "function_cci" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commodity Channel Index (CCI)"
+          }
+        }
+      }
+    },
+    "function_cmo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chande Momentum Oscillator (CMO)"
           }
         }
       }
@@ -191,12 +311,32 @@
         }
       }
     },
+    "function_dema" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double Exponential Moving Average (DEMA)"
+          }
+        }
+      }
+    },
     "function_durables" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Durable Goods Orders"
+          }
+        }
+      }
+    },
+    "function_dx" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Directional Movement Index (DX)"
           }
         }
       }
@@ -231,6 +371,16 @@
         }
       }
     },
+    "function_ema" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exponential Moving Average (EMA)"
+          }
+        }
+      }
+    },
     "function_federal_funds_rate" : {
       "localizations" : {
         "en" : {
@@ -257,6 +407,66 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gold & Silver Spot Price"
+          }
+        }
+      }
+    },
+    "function_ht_dcperiod" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilbert Transform, Dominant Cycle Period (HT_DCPERIOD)"
+          }
+        }
+      }
+    },
+    "function_ht_dcphase" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilbert Transform, Dominant Cycle Phase (HT_DCPHASE)"
+          }
+        }
+      }
+    },
+    "function_ht_phasor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilbert Transform, Phasor Components (HT_PHASOR)"
+          }
+        }
+      }
+    },
+    "function_ht_sine" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilbert Transform, Sine Wave (HT_SINE)"
+          }
+        }
+      }
+    },
+    "function_ht_trendline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilbert Transform, Instantaneous Trendline (HT_TRENDLINE)"
+          }
+        }
+      }
+    },
+    "function_ht_trendmode" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilbert Transform, Trend vs Cycle Mode (HT_TRENDMODE)"
           }
         }
       }
@@ -401,6 +611,16 @@
         }
       }
     },
+    "function_kama" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaufman Adaptive Moving Average (KAMA)"
+          }
+        }
+      }
+    },
     "function_listing_status" : {
       "localizations" : {
         "en" : {
@@ -411,12 +631,102 @@
         }
       }
     },
+    "function_macd" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moving Average Convergence/Divergence (MACD)"
+          }
+        }
+      }
+    },
+    "function_macdext" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MACD with Controllable MA Type (MACDEXT)"
+          }
+        }
+      }
+    },
+    "function_mama" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MESA Adaptive Moving Average (MAMA)"
+          }
+        }
+      }
+    },
     "function_market_status" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Market status"
+          }
+        }
+      }
+    },
+    "function_mfi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Money Flow Index (MFI)"
+          }
+        }
+      }
+    },
+    "function_midpoint" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Midpoint over Period (MIDPOINT)"
+          }
+        }
+      }
+    },
+    "function_midprice" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Midpoint Price over Period (MIDPRICE)"
+          }
+        }
+      }
+    },
+    "function_minus_di" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minus Directional Indicator (MINUS_DI)"
+          }
+        }
+      }
+    },
+    "function_minus_dm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minus Directional Movement (MINUS_DM)"
+          }
+        }
+      }
+    },
+    "function_mom" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Momentum (MOM)"
           }
         }
       }
@@ -437,6 +747,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Monthy timer series"
+          }
+        }
+      }
+    },
+    "function_natr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normalized Average True Range (NATR)"
           }
         }
       }
@@ -467,6 +787,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nonfarm Payroll"
+          }
+        }
+      }
+    },
+    "function_obv" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On Balance Volume (OBV)"
+          }
+        }
+      }
+    },
+    "function_plus_di" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus Directional Indicator (PLUS_DI)"
+          }
+        }
+      }
+    },
+    "function_plus_dm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus Directional Movement (PLUS_DM)"
+          }
+        }
+      }
+    },
+    "function_ppo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percentage Price Oscillator (PPO)"
           }
         }
       }
@@ -561,6 +921,46 @@
         }
       }
     },
+    "function_roc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rate of Change (ROC)"
+          }
+        }
+      }
+    },
+    "function_rocr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rate of Change Ratio (ROCR)"
+          }
+        }
+      }
+    },
+    "function_rsi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relative Strength Index (RSI)"
+          }
+        }
+      }
+    },
+    "function_sar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parabolic SAR (SAR)"
+          }
+        }
+      }
+    },
     "function_search" : {
       "localizations" : {
         "en" : {
@@ -581,12 +981,52 @@
         }
       }
     },
+    "function_sma" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simple Moving Average (SMA)"
+          }
+        }
+      }
+    },
     "function_splits" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Splits"
+          }
+        }
+      }
+    },
+    "function_stoch" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stochastic Oscillator (STOCH)"
+          }
+        }
+      }
+    },
+    "function_stochf" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stochastic Fast (STOCHF)"
+          }
+        }
+      }
+    },
+    "function_stochrsi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stochastic RSI (STOCHRSI)"
           }
         }
       }
@@ -601,12 +1041,42 @@
         }
       }
     },
+    "function_t3" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triple Exponential Moving Average (T3)"
+          }
+        }
+      }
+    },
+    "function_tema" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triple Exponential Moving Average (TEMA)"
+          }
+        }
+      }
+    },
     "function_top_gainers_losers" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Top Gainers/Losers"
+          }
+        }
+      }
+    },
+    "function_trange" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "True Range (TRANGE)"
           }
         }
       }
@@ -621,12 +1091,52 @@
         }
       }
     },
+    "function_trima" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triangular Moving Average (TRIMA)"
+          }
+        }
+      }
+    },
+    "function_trix" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triple Smooth EMA Rate of Change (TRIX)"
+          }
+        }
+      }
+    },
+    "function_ultosc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultimate Oscillator (ULTOSC)"
+          }
+        }
+      }
+    },
     "function_unemployment" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unemployment Rate"
+          }
+        }
+      }
+    },
+    "function_vwap" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volume Weighted Average Price (VWAP)"
           }
         }
       }
@@ -657,6 +1167,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wheat"
+          }
+        }
+      }
+    },
+    "function_willr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Williams' %R (WILLR)"
+          }
+        }
+      }
+    },
+    "function_wma" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weighted Moving Average (WMA)"
           }
         }
       }

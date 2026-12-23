@@ -4444,7 +4444,7 @@ components:
       additionalProperties: true
     TechnicalIndicator:
       type: object
-      description: "`Meta Data` plus `Technical Analysis: <FUNCTION>` keyed by timestamp."
+      description: "`Meta Data` plus one `Technical Analysis: <name>` object keyed by timestamp (`YYYY-MM-DD`, or `YYYY-MM-DD HH:MM` for intraday intervals), latest first. The name is usually the function, but `AD` sends `Chaikin A/D`. Metadata keys are numbered (`1: Symbol`, `5.1: Fast Period`); numeric parameters are JSON numbers; the time zone is `US/Eastern` or `US/Eastern Time`. Data point fields are numeric strings named per indicator, e.g. `SMA`; `MACD`, `MACD_Signal`, `MACD_Hist`; `Real Upper Band`, `Real Middle Band`, `Real Lower Band`."
       properties:
         "Meta Data":
           type: object

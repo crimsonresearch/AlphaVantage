@@ -1,0 +1,57 @@
+{
+    "Meta Data": {
+        "1: Symbol": "IBM",
+        "2: Indicator": "Hilbert Transform - Instantaneous Trendline (HT_TRENDLINE)",
+        "3: Last Refreshed": "2026-12-22",
+        "4: Interval": "daily",
+        "5: Series Type": "close",
+        "6: Time Zone": "US/Eastern Time"
+    },
+    "Technical Analysis: HT_TRENDLINE": {
+        "2026-12-22": {
+            "HT_TRENDLINE": "257.0678"
+        },
+        "2026-12-21": {
+            "HT_TRENDLINE": "255.6642"
+        },
+        "2026-12-18": {
+            "HT_TRENDLINE": "254.3931"
+        },
+        "2026-12-17": {
+            "HT_TRENDLINE": "253.2752"
+        },
+        "2026-12-16": {
+            "HT_TRENDLINE": "252.2700"
+        },
+        "2026-12-15": {
+            "HT_TRENDLINE": "251.4030"
+        },
+        "2026-12-14": {
+            "HT_TRENDLINE": "250.5452"
+        },
+        "2026-12-11": {
+            "HT_TRENDLINE": "249.5222"
+        },
+        "2026-12-10": {
+            "HT_TRENDLINE": "248.6541"
+        },
+        "2026-12-09": {
+            "HT_TRENDLINE": "247.8190"
+        },
+        "2026-12-08": {
+            "HT_TRENDLINE": "246.9968"
+        },
+        "2026-12-07": {
+            "HT_TRENDLINE": "246.1476"
+        },
+        "2000-02-03": {
+            "HT_TRENDLINE": "55.1291"
+        },
+        "2000-02-02": {
+            "HT_TRENDLINE": "55.2342"
+        },
+        "2000-02-01": {
+            "HT_TRENDLINE": "55.4385"
+        }
+    }
+}

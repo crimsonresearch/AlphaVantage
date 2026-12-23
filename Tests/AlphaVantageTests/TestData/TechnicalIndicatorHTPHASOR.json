@@ -1,0 +1,72 @@
+{
+    "Meta Data": {
+        "1: Symbol": "IBM",
+        "2: Indicator": "Hilbert Transform - Phasor Components (HT_PHASOR)",
+        "3: Last Refreshed": "2026-12-22",
+        "4: Interval": "weekly",
+        "5: Series Type": "close",
+        "6: Time Zone": "US/Eastern Time"
+    },
+    "Technical Analysis: HT_PHASOR": {
+        "2026-12-22": {
+            "PHASE": "-7.2277",
+            "QUADRATURE": "-9.4454"
+        },
+        "2026-12-18": {
+            "PHASE": "4.1380",
+            "QUADRATURE": "-21.8014"
+        },
+        "2026-12-11": {
+            "PHASE": "13.6000",
+            "QUADRATURE": "-24.4222"
+        },
+        "2026-12-04": {
+            "PHASE": "25.7095",
+            "QUADRATURE": "-4.1642"
+        },
+        "2026-11-27": {
+            "PHASE": "17.3620",
+            "QUADRATURE": "26.0302"
+        },
+        "2026-11-20": {
+            "PHASE": "3.6163",
+            "QUADRATURE": "29.2410"
+        },
+        "2026-11-13": {
+            "PHASE": "-6.1254",
+            "QUADRATURE": "20.4903"
+        },
+        "2026-11-06": {
+            "PHASE": "-10.9660",
+            "QUADRATURE": "6.9850"
+        },
+        "2026-10-30": {
+            "PHASE": "-10.3379",
+            "QUADRATURE": "-10.8788"
+        },
+        "2026-10-23": {
+            "PHASE": "-1.2139",
+            "QUADRATURE": "-19.4555"
+        },
+        "2026-10-16": {
+            "PHASE": "4.1306",
+            "QUADRATURE": "-10.7079"
+        },
+        "2026-10-09": {
+            "PHASE": "4.1141",
+            "QUADRATURE": "-10.5009"
+        },
+        "2000-07-07": {
+            "PHASE": "0.8114",
+            "QUADRATURE": "4.4305"
+        },
+        "2000-06-30": {
+            "PHASE": "0.0904",
+            "QUADRATURE": "2.5296"
+        },
+        "2000-06-23": {
+            "PHASE": "-0.6322",
+            "QUADRATURE": "2.6148"
+        }
+    }
+}

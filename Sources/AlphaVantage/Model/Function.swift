@@ -68,6 +68,59 @@ public enum Function: String, Hashable, CaseIterable, Sendable, Codable {
 	case durables = "DURABLES"
 	case unemployment = "UNEMPLOYMENT"
 	case nonfarmPayroll = "NONFARM_PAYROLL"
+	case sma = "SMA"
+	case ema = "EMA"
+	case wma = "WMA"
+	case dema = "DEMA"
+	case tema = "TEMA"
+	case trima = "TRIMA"
+	case kama = "KAMA"
+	case mama = "MAMA"
+	case vwap = "VWAP"
+	case t3 = "T3"
+	case macd = "MACD"
+	case macdext = "MACDEXT"
+	case stoch = "STOCH"
+	case stochf = "STOCHF"
+	case rsi = "RSI"
+	case stochrsi = "STOCHRSI"
+	case willr = "WILLR"
+	case adx = "ADX"
+	case adxr = "ADXR"
+	case apo = "APO"
+	case ppo = "PPO"
+	case mom = "MOM"
+	case bop = "BOP"
+	case cci = "CCI"
+	case cmo = "CMO"
+	case roc = "ROC"
+	case rocr = "ROCR"
+	case aroon = "AROON"
+	case aroonosc = "AROONOSC"
+	case mfi = "MFI"
+	case trix = "TRIX"
+	case ultosc = "ULTOSC"
+	case dx = "DX"
+	case minusDI = "MINUS_DI"
+	case plusDI = "PLUS_DI"
+	case minusDM = "MINUS_DM"
+	case plusDM = "PLUS_DM"
+	case bbands = "BBANDS"
+	case midpoint = "MIDPOINT"
+	case midprice = "MIDPRICE"
+	case sar = "SAR"
+	case trange = "TRANGE"
+	case atr = "ATR"
+	case natr = "NATR"
+	case ad = "AD"
+	case adosc = "ADOSC"
+	case obv = "OBV"
+	case htTrendline = "HT_TRENDLINE"
+	case htSine = "HT_SINE"
+	case htTrendmode = "HT_TRENDMODE"
+	case htDCPeriod = "HT_DCPERIOD"
+	case htDCPhase = "HT_DCPHASE"
+	case htPhasor = "HT_PHASOR"
 	case search = "SYMBOL_SEARCH"
 	case marketStatus = "MARKET_STATUS"
 	case newsSentiment = "NEWS_SENTIMENT"
@@ -199,6 +252,112 @@ extension Function: CustomStringConvertible {
 			String(localized: "function_unemployment", bundle: .module)
 		case .nonfarmPayroll:
 			String(localized: "function_nonfarm_payroll", bundle: .module)
+		case .sma:
+			String(localized: "function_sma", bundle: .module)
+		case .ema:
+			String(localized: "function_ema", bundle: .module)
+		case .wma:
+			String(localized: "function_wma", bundle: .module)
+		case .dema:
+			String(localized: "function_dema", bundle: .module)
+		case .tema:
+			String(localized: "function_tema", bundle: .module)
+		case .trima:
+			String(localized: "function_trima", bundle: .module)
+		case .kama:
+			String(localized: "function_kama", bundle: .module)
+		case .mama:
+			String(localized: "function_mama", bundle: .module)
+		case .vwap:
+			String(localized: "function_vwap", bundle: .module)
+		case .t3:
+			String(localized: "function_t3", bundle: .module)
+		case .macd:
+			String(localized: "function_macd", bundle: .module)
+		case .macdext:
+			String(localized: "function_macdext", bundle: .module)
+		case .stoch:
+			String(localized: "function_stoch", bundle: .module)
+		case .stochf:
+			String(localized: "function_stochf", bundle: .module)
+		case .rsi:
+			String(localized: "function_rsi", bundle: .module)
+		case .stochrsi:
+			String(localized: "function_stochrsi", bundle: .module)
+		case .willr:
+			String(localized: "function_willr", bundle: .module)
+		case .adx:
+			String(localized: "function_adx", bundle: .module)
+		case .adxr:
+			String(localized: "function_adxr", bundle: .module)
+		case .apo:
+			String(localized: "function_apo", bundle: .module)
+		case .ppo:
+			String(localized: "function_ppo", bundle: .module)
+		case .mom:
+			String(localized: "function_mom", bundle: .module)
+		case .bop:
+			String(localized: "function_bop", bundle: .module)
+		case .cci:
+			String(localized: "function_cci", bundle: .module)
+		case .cmo:
+			String(localized: "function_cmo", bundle: .module)
+		case .roc:
+			String(localized: "function_roc", bundle: .module)
+		case .rocr:
+			String(localized: "function_rocr", bundle: .module)
+		case .aroon:
+			String(localized: "function_aroon", bundle: .module)
+		case .aroonosc:
+			String(localized: "function_aroonosc", bundle: .module)
+		case .mfi:
+			String(localized: "function_mfi", bundle: .module)
+		case .trix:
+			String(localized: "function_trix", bundle: .module)
+		case .ultosc:
+			String(localized: "function_ultosc", bundle: .module)
+		case .dx:
+			String(localized: "function_dx", bundle: .module)
+		case .minusDI:
+			String(localized: "function_minus_di", bundle: .module)
+		case .plusDI:
+			String(localized: "function_plus_di", bundle: .module)
+		case .minusDM:
+			String(localized: "function_minus_dm", bundle: .module)
+		case .plusDM:
+			String(localized: "function_plus_dm", bundle: .module)
+		case .bbands:
+			String(localized: "function_bbands", bundle: .module)
+		case .midpoint:
+			String(localized: "function_midpoint", bundle: .module)
+		case .midprice:
+			String(localized: "function_midprice", bundle: .module)
+		case .sar:
+			String(localized: "function_sar", bundle: .module)
+		case .trange:
+			String(localized: "function_trange", bundle: .module)
+		case .atr:
+			String(localized: "function_atr", bundle: .module)
+		case .natr:
+			String(localized: "function_natr", bundle: .module)
+		case .ad:
+			String(localized: "function_ad", bundle: .module)
+		case .adosc:
+			String(localized: "function_adosc", bundle: .module)
+		case .obv:
+			String(localized: "function_obv", bundle: .module)
+		case .htTrendline:
+			String(localized: "function_ht_trendline", bundle: .module)
+		case .htSine:
+			String(localized: "function_ht_sine", bundle: .module)
+		case .htTrendmode:
+			String(localized: "function_ht_trendmode", bundle: .module)
+		case .htDCPeriod:
+			String(localized: "function_ht_dcperiod", bundle: .module)
+		case .htDCPhase:
+			String(localized: "function_ht_dcphase", bundle: .module)
+		case .htPhasor:
+			String(localized: "function_ht_phasor", bundle: .module)
 		case .search:
 			String(localized: "function_search", bundle: .module)
 		case .marketStatus:

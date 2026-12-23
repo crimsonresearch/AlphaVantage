@@ -142,6 +142,7 @@ struct AlphaVantageNoticeTests {
 		("federalFundsRate", { _ = try await $0.federalFundsRate() }),
 		("cpi", { _ = try await $0.cpi() }),
 		("economicIndicator", { _ = try await $0.economicIndicator(.inflation) }),
+		("technicalIndicator", { _ = try await $0.technicalIndicator(.sma(timePeriod: 10, seriesType: .close), symbol: "IBM", interval: .daily) }),
 	]
 
 	private func respond(_ body: Data, identifier: String) async throws {

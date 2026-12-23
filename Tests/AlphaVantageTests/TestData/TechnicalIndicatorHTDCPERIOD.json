@@ -1,0 +1,57 @@
+{
+    "Meta Data": {
+        "1: Symbol": "IBM",
+        "2: Indicator": "Hilbert Transform - Dominant Cycle Period (HT_DCPERIOD)",
+        "3: Last Refreshed": "2026-12-22",
+        "4: Interval": "daily",
+        "5: Series Type": "close",
+        "6: Time Zone": "US/Eastern Time"
+    },
+    "Technical Analysis: HT_DCPERIOD": {
+        "2026-12-22": {
+            "DCPERIOD": "25.0590"
+        },
+        "2026-12-21": {
+            "DCPERIOD": "25.0404"
+        },
+        "2026-12-18": {
+            "DCPERIOD": "25.1007"
+        },
+        "2026-12-17": {
+            "DCPERIOD": "25.3189"
+        },
+        "2026-12-16": {
+            "DCPERIOD": "25.5757"
+        },
+        "2026-12-15": {
+            "DCPERIOD": "25.6223"
+        },
+        "2026-12-14": {
+            "DCPERIOD": "25.4542"
+        },
+        "2026-12-11": {
+            "DCPERIOD": "25.6097"
+        },
+        "2026-12-10": {
+            "DCPERIOD": "26.3570"
+        },
+        "2026-12-09": {
+            "DCPERIOD": "27.5544"
+        },
+        "2026-12-08": {
+            "DCPERIOD": "28.9239"
+        },
+        "2026-12-07": {
+            "DCPERIOD": "30.1056"
+        },
+        "1999-12-20": {
+            "DCPERIOD": "18.9332"
+        },
+        "1999-12-17": {
+            "DCPERIOD": "17.2118"
+        },
+        "1999-12-16": {
+            "DCPERIOD": "15.6467"
+        }
+    }
+}
