@@ -60,7 +60,8 @@ All notable changes to this project will be documented in this file.
 - `GlobalQuoteRequest` and `globalQuote` accept an optional `entitlement` (`.realtime` or `.delayed`, premium). It is not sent when `nil`.
 - `TimeSeriesDailyRequest` and `timeSeriesDaily` accept an optional `outputSize` (`.full` requires a premium key). It is not sent when `nil`.
 - `Entitlement` (`realtime`, `delayed`) and `YearMonth`, a validated `YYYY-MM` month.
-- `APIKeyModifier`, an `HTTPRequestModifier` that adds the `apikey` query parameter. It only sends the key to `www.alphavantage.co` and throws if the key is empty.
+- `APIKeyModifier`, an `HTTPRequestModifier` that adds the `apikey` query parameter. It only sends the key to `www.alphavantage.co` (or the hosts you allow), checking the host itself as well as relying on HTTPRequestable, and throws if the key is empty. Its description, debug description and reflection redact the key.
+- `APIKeyProvider`, for a key fetched when each request is sent (Keychain, rotation, a key per user): `APIKeyModifier(provider:)`, or `APIKeyModifier { try await ... }` with a closure. A provider error fails the request before it is sent.
 
 ### Fixed
 - Display names: `IntradayInterval.fiveMinutes` read "5 5in", `Function.timeSeriesMonthly` "Monthy timer series" and `Function.timeSeriesMonthlyAdjusted` "Monthy adjusted time series". They now read "5 min", "Monthly time series" and "Monthly adjusted time series".

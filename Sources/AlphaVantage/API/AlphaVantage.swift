@@ -16,6 +16,9 @@ import HTTPRequestable
 /// ```swift
 /// let api = AlphaVantage(requestModifiers: [APIKeyModifier(apiKey: "demo")])
 /// ```
+///
+/// To supply the key when each request is sent instead, use an ``APIKeyProvider`` or a closure:
+/// `APIKeyModifier { try await keychain.alphaVantageKey() }`.
 public final class AlphaVantage: HTTPTransferable, Sendable {
   public let session: URLSession
 
