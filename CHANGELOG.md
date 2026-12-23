@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-22
+
 ### Added
 - The analytics endpoints' error format, `{"error": ..., "trace": ...}`, also throws `AlphaVantageError.errorMessage` (without the server traceback).
 - Alpha Vantage's error, rate-limit and premium notices (`{"Error Message": ...}`, `{"Information": ...}`, `{"Note": ...}`, sent with HTTP 200) now throw `AlphaVantageError.errorMessage` or `.information` carrying the message, from every client method. Previously they surfaced as a generic `DecodingError`. This is done by `AlphaVantageNoticeInterceptor`, which `AlphaVantage` always installs first.
@@ -76,6 +78,7 @@ All notable changes to this project will be documented in this file.
 - An unrecognised `Time Zone` falls back to US/Eastern instead of the device's zone, and an unparseable date now throws `DecodingError` instead of decoding.
 
 ### Changed
+- **Breaking:** The package manifest now requires Swift tools 6.3 (Xcode 26.4 or later), which HTTPRequestable 0.80 already needed.
 - **Breaking:** Requests that take a symbol, currency code, market or search keywords now throw `AlphaVantageError.invalid` when it is empty or only whitespace, instead of sending it and getting an error back from Alpha Vantage, and send it trimmed. Their initialisers are now `throws`: `GlobalQuoteRequest`, the `TimeSeries*Request` types, the fundamentals requests (`CompanyOverviewRequest`, `EarningsRequest` and the rest), `EarningsCalendarRequest` (when a symbol is given), `InsiderTransactionsRequest`, `InstitutionalHoldingsRequest`, `RealtimePutCallRatioRequest`, `RealtimeVolumeOpenInterestRatioRequest`, `SymbolSearchRequest`, `CurrencyExchangeRateRequest`, `ForexTimeSeriesRequest` and `CryptoTimeSeriesRequest`. The client methods already throw, so calls through `AlphaVantage` are unchanged.
 - **Breaking:** The stock time series share one model. `timeSeriesIntraday`, `timeSeriesDaily`, `timeSeriesWeekly` and `timeSeriesMonthly` return `StockTimeSeries`, and the adjusted variants return `AdjustedStockTimeSeries`. Each has the metadata as properties (`symbol`, `lastRefreshed`, `interval`, `outputSize`, `timeZone`) and `bars`, an array sorted latest first, instead of `metadata` and a `timeSeries` dictionary keyed by date string. `timeSeriesIntraday` is no longer generic: it decodes the series for the interval you ask for. Removed `TimeSeriesIntraday1Min` … `TimeSeriesIntraday60Min`, `IntradayMetadata`, `IntradayQuote`, `TimeSeriesDaily`, `TimeSeriesWeekly`, `TimeSeriesMonthly`, their adjusted types, `DailyAdjustedQuote` and `PeriodAdjustedQuote`; use `StockBar` and `AdjustedStockBar`. Weekly and monthly adjusted bars have `splitCoefficient == nil`, as Alpha Vantage sends none.
 - **Breaking:** Time series timestamps are `MarketTimestamp`, a day or a day and time exactly as Alpha Vantage writes it, interpreted in the series' `timeZone` by `date(in:)`. This applies to `lastRefreshed` and bar timestamps of stock, forex, crypto and technical indicator series and to `CurrencyExchangeRate.lastRefreshed`. Days without a time are `MarketDay`; `GlobalQuote.latestTradingDay` is now a `MarketDay` instead of a `Date` at US/Eastern midnight.
