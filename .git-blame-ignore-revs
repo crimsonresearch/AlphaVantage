@@ -1,0 +1,7 @@
+# Formatting-only commits, skipped by git blame (git config blame.ignoreRevsFile .git-blame-ignore-revs).
+
+# Apply SwiftFormat to all sources and tests
+9cad48c90fe8c55e8fa8e63eb3267c067d517663
+
+# Indent with 2 spaces instead of tabs
+3be1e585fce79fe7796c437c11e124b598910731
