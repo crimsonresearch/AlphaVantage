@@ -826,7 +826,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Monthy adjusted time series"
+            "value" : "Monthly adjusted time series"
           }
         }
       }
@@ -836,7 +836,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Monthy timer series"
+            "value" : "Monthly time series"
           }
         }
       }
@@ -1316,7 +1316,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "5 5in"
+            "value" : "5 min"
           }
         }
       }

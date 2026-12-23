@@ -22,7 +22,7 @@ let package = Package(
     .target(name: "AlphaVantage", dependencies: ["HTTPRequestable",
                                                  .product(name: "HTTPTypes", package: "swift-http-types"),
                                                  .product(name: "HTTPTypesFoundation", package: "swift-http-types")],
-            resources: [.process("Resources")], swiftSettings: swiftSettings),
+            exclude: ["openapi.json", "original-openapi.yaml"], resources: [.process("Resources")], swiftSettings: swiftSettings),
     .testTarget(name: "AlphaVantageTests", dependencies: ["AlphaVantage", "HTTPRequestable",
                                                           .product(name: "MockURLProtocol", package: "HTTPRequestable"),
                                                           .product(name: "HTTPTypes", package: "swift-http-types"),

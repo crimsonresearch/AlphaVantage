@@ -63,6 +63,8 @@ All notable changes to this project will be documented in this file.
 - `APIKeyModifier`, an `HTTPRequestModifier` that adds the `apikey` query parameter. It only sends the key to `www.alphavantage.co` and throws if the key is empty.
 
 ### Fixed
+- Display names: `IntradayInterval.fiveMinutes` read "5 5in", `Function.timeSeriesMonthly` "Monthy timer series" and `Function.timeSeriesMonthlyAdjusted` "Monthy adjusted time series". They now read "5 min", "Monthly time series" and "Monthly adjusted time series".
+- The package no longer warns about `openapi.json` and `original-openapi.yaml` in the source folder; they are excluded from the target.
 - Dates from `GLOBAL_QUOTE`, `TIME_SERIES_DAILY`, `TIME_SERIES_WEEKLY` and `TIME_SERIES_MONTHLY` were parsed with the format `yyyy-mm-dd`, where `mm` is minutes, so every month decoded as January. They now use `yyyy-MM-dd`.
 - Number fields in `GlobalQuote`, `IntradayQuote` (daily, weekly, monthly and intraday bars), `TopGainersLosers.Ticker` and `SearchSymbol` silently decoded unparseable values as `0`. They now throw `DecodingError`. Number parsing also requires the whole string to be numeric: `Decimal(string:)` accepted `"12abc"` as 12 and `"1.2.3"` as 1.2, which affected the adjusted bar types too. Percentages must end in `%`.
 - `GlobalQuote.changePercent` was parsed with the device's locale, so in locales such as German or French `"0.2501%"` failed to parse and silently became `0`. It now uses `en_US_POSIX`.
