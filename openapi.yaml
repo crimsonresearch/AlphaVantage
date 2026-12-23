@@ -807,7 +807,7 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - "$ref": "#/components/schemas/GenericObject"
+                  - "$ref": "#/components/schemas/PoliticianMetadata"
                   - "$ref": "#/components/schemas/ErrorMessage"
   "/query?function=INSTITUTIONAL_HOLDINGS":
     get:
@@ -4341,9 +4341,58 @@ components:
           additionalProperties:
             "$ref": "#/components/schemas/OHLC"
       additionalProperties: true
+    PoliticianMetadata:
+      type: object
+      required: [politicians]
+      properties:
+        politicians:
+          type: array
+          items:
+            type: object
+            required: [bioguide_id, display_name, aliases, chamber, state, district, party, terms]
+            properties:
+              bioguide_id:
+                type: string
+              display_name:
+                type: string
+              aliases:
+                type: array
+                items:
+                  type: string
+              chamber:
+                type: string
+                enum: [house, senate]
+              state:
+                type: string
+              district:
+                type: [string, "null"]
+                description: "`null` for senators."
+              party:
+                type: string
+                description: "Usually `R`, `D` or `I`; full names such as `Libertarian` also occur."
+              terms:
+                type: array
+                description: "Latest first."
+                items:
+                  type: object
+                  required: [chamber, state, district, start_date, end_date]
+                  properties:
+                    chamber:
+                      type: string
+                      enum: [house, senate]
+                    state:
+                      type: string
+                    district:
+                      type: [string, "null"]
+                    start_date:
+                      type: string
+                      format: date
+                    end_date:
+                      type: string
+                      format: date
     CryptoTimeSeries:
       type: object
-      description: "`Meta Data` plus `Time Series (Digital Currency <Daily|Weekly|Monthly>)` or `Time Series Crypto (<interval>)`."
+      description: "`Meta Data` plus `Time Series (Digital Currency <Daily|Weekly|Monthly>)` or `Time Series Crypto (<interval>)`. Prices are numeric strings; `5. volume` is a string except in `CRYPTO_INTRADAY`, where it is a JSON integer."
       properties:
         "Meta Data":
           type: object
@@ -4355,7 +4404,7 @@ components:
           additionalProperties:
             type: object
             additionalProperties:
-              type: string
+              type: [string, integer]
       additionalProperties: true
     DataPoint:
       type: object

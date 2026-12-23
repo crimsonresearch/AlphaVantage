@@ -121,6 +121,16 @@ public enum Function: String, Hashable, CaseIterable, Sendable, Codable {
 	case htDCPeriod = "HT_DCPERIOD"
 	case htDCPhase = "HT_DCPHASE"
 	case htPhasor = "HT_PHASOR"
+	case politicianMetadata = "POLITICIAN_METADATA"
+	case currencyExchangeRate = "CURRENCY_EXCHANGE_RATE"
+	case fxIntraday = "FX_INTRADAY"
+	case fxDaily = "FX_DAILY"
+	case fxWeekly = "FX_WEEKLY"
+	case fxMonthly = "FX_MONTHLY"
+	case cryptoIntraday = "CRYPTO_INTRADAY"
+	case digitalCurrencyDaily = "DIGITAL_CURRENCY_DAILY"
+	case digitalCurrencyWeekly = "DIGITAL_CURRENCY_WEEKLY"
+	case digitalCurrencyMonthly = "DIGITAL_CURRENCY_MONTHLY"
 	case search = "SYMBOL_SEARCH"
 	case marketStatus = "MARKET_STATUS"
 	case newsSentiment = "NEWS_SENTIMENT"
@@ -358,6 +368,26 @@ extension Function: CustomStringConvertible {
 			String(localized: "function_ht_dcphase", bundle: .module)
 		case .htPhasor:
 			String(localized: "function_ht_phasor", bundle: .module)
+		case .politicianMetadata:
+			String(localized: "function_politician_metadata", bundle: .module)
+		case .currencyExchangeRate:
+			String(localized: "function_currency_exchange_rate", bundle: .module)
+		case .fxIntraday:
+			String(localized: "function_fx_intraday", bundle: .module)
+		case .fxDaily:
+			String(localized: "function_fx_daily", bundle: .module)
+		case .fxWeekly:
+			String(localized: "function_fx_weekly", bundle: .module)
+		case .fxMonthly:
+			String(localized: "function_fx_monthly", bundle: .module)
+		case .cryptoIntraday:
+			String(localized: "function_crypto_intraday", bundle: .module)
+		case .digitalCurrencyDaily:
+			String(localized: "function_digital_currency_daily", bundle: .module)
+		case .digitalCurrencyWeekly:
+			String(localized: "function_digital_currency_weekly", bundle: .module)
+		case .digitalCurrencyMonthly:
+			String(localized: "function_digital_currency_monthly", bundle: .module)
 		case .search:
 			String(localized: "function_search", bundle: .module)
 		case .marketStatus:

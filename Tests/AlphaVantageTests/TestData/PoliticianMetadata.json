@@ -1,0 +1,232 @@
+{
+    "politicians": [
+        {
+            "bioguide_id": "B001314",
+            "display_name": "Aaron Bean",
+            "aliases": [
+                "aaron bean",
+                "aaron paul bean",
+                "aaron p bean",
+                "a bean"
+            ],
+            "chamber": "house",
+            "state": "FL",
+            "district": "4",
+            "party": "R",
+            "terms": [
+                {
+                    "chamber": "house",
+                    "state": "FL",
+                    "district": "4",
+                    "start_date": "2025-01-03",
+                    "end_date": "2027-01-03"
+                },
+                {
+                    "chamber": "house",
+                    "state": "FL",
+                    "district": "4",
+                    "start_date": "2023-01-03",
+                    "end_date": "2025-01-03"
+                }
+            ]
+        },
+        {
+            "bioguide_id": "S001150",
+            "display_name": "Adam B. Schiff",
+            "aliases": [
+                "adam b schiff",
+                "adam schiff",
+                "a schiff"
+            ],
+            "chamber": "senate",
+            "state": "CA",
+            "district": null,
+            "party": "D",
+            "terms": [
+                {
+                    "chamber": "senate",
+                    "state": "CA",
+                    "district": null,
+                    "start_date": "2025-01-03",
+                    "end_date": "2031-01-03"
+                },
+                {
+                    "chamber": "senate",
+                    "state": "CA",
+                    "district": null,
+                    "start_date": "2024-12-09",
+                    "end_date": "2025-01-03"
+                },
+                {
+                    "chamber": "house",
+                    "state": "CA",
+                    "district": "30",
+                    "start_date": "2023-01-03",
+                    "end_date": "2024-12-08"
+                },
+                {
+                    "chamber": "house",
+                    "state": "CA",
+                    "district": "28",
+                    "start_date": "2021-01-03",
+                    "end_date": "2023-01-03"
+                },
+                {
+                    "chamber": "house",
+                    "state": "CA",
+                    "district": "28",
+                    "start_date": "2019-01-03",
+                    "end_date": "2021-01-03"
+                },
+                {
+                    "chamber": "house",
+                    "state": "CA",
+                    "district": "28",
+                    "start_date": "2017-01-03",
+                    "end_date": "2019-01-03"
+                },
+                {
+                    "chamber": "house",
+                    "state": "CA",
+                    "district": "28",
+                    "start_date": "2015-01-06",
+                    "end_date": "2017-01-03"
+                },
+                {
+                    "chamber": "house",
+                    "state": "CA",
+                    "district": "28",
+                    "start_date": "2013-01-03",
+                    "end_date": "2015-01-03"
+                },
+                {
+                    "chamber": "house",
+                    "state": "CA",
+                    "district": "29",
+                    "start_date": "2011-01-05",
+                    "end_date": "2013-01-03"
+                },
+                {
+                    "chamber": "house",
+                    "state": "CA",
+                    "district": "29",
+                    "start_date": "2009-01-06",
+                    "end_date": "2011-01-03"
+                },
+                {
+                    "chamber": "house",
+                    "state": "CA",
+                    "district": "29",
+                    "start_date": "2007-01-04",
+                    "end_date": "2009-01-03"
+                },
+                {
+                    "chamber": "house",
+                    "state": "CA",
+                    "district": "29",
+                    "start_date": "2005-01-04",
+                    "end_date": "2007-01-03"
+                },
+                {
+                    "chamber": "house",
+                    "state": "CA",
+                    "district": "29",
+                    "start_date": "2003-01-07",
+                    "end_date": "2005-01-03"
+                },
+                {
+                    "chamber": "house",
+                    "state": "CA",
+                    "district": "27",
+                    "start_date": "2001-01-03",
+                    "end_date": "2003-01-03"
+                }
+            ]
+        },
+        {
+            "bioguide_id": "A000367",
+            "display_name": "Justin Amash",
+            "aliases": [
+                "j amash",
+                "justin amash"
+            ],
+            "chamber": "house",
+            "state": "MI",
+            "district": "3",
+            "party": "Libertarian",
+            "terms": [
+                {
+                    "chamber": "house",
+                    "state": "MI",
+                    "district": "3",
+                    "start_date": "2019-01-03",
+                    "end_date": "2021-01-03"
+                },
+                {
+                    "chamber": "house",
+                    "state": "MI",
+                    "district": "3",
+                    "start_date": "2017-01-03",
+                    "end_date": "2019-01-03"
+                },
+                {
+                    "chamber": "house",
+                    "state": "MI",
+                    "district": "3",
+                    "start_date": "2015-01-06",
+                    "end_date": "2017-01-03"
+                },
+                {
+                    "chamber": "house",
+                    "state": "MI",
+                    "district": "3",
+                    "start_date": "2013-01-03",
+                    "end_date": "2015-01-03"
+                },
+                {
+                    "chamber": "house",
+                    "state": "MI",
+                    "district": "3",
+                    "start_date": "2011-01-05",
+                    "end_date": "2013-01-03"
+                }
+            ]
+        },
+        {
+            "bioguide_id": "K000383",
+            "display_name": "Angus S. King, Jr.",
+            "aliases": [
+                "a king",
+                "angus king",
+                "angus s king"
+            ],
+            "chamber": "senate",
+            "state": "ME",
+            "district": null,
+            "party": "I",
+            "terms": [
+                {
+                    "chamber": "senate",
+                    "state": "ME",
+                    "district": null,
+                    "start_date": "2025-01-03",
+                    "end_date": "2031-01-03"
+                },
+                {
+                    "chamber": "senate",
+                    "state": "ME",
+                    "district": null,
+                    "start_date": "2019-01-03",
+                    "end_date": "2025-01-03"
+                },
+                {
+                    "chamber": "senate",
+                    "state": "ME",
+                    "district": null,
+                    "start_date": "2013-01-03",
+                    "end_date": "2019-01-03"
+                }
+            ]
+        }
+    ]
+}

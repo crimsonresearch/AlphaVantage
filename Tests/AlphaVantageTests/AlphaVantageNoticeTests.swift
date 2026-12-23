@@ -116,6 +116,7 @@ struct AlphaVantageNoticeTests {
 		("earningsCallTranscript", { _ = try await $0.earningsCallTranscript(symbol: "IBM", quarter: FiscalQuarter("2024Q1")!) }),
 		("insiderTransactions", { _ = try await $0.insiderTransactions(symbol: "IBM") }),
 		("congressTrades", { _ = try await $0.congressTrades(symbol: "AAPL") }),
+		("politicianMetadata", { _ = try await $0.politicianMetadata() }),
 		("institutionalHoldings", { _ = try await $0.institutionalHoldings(symbol: "IBM") }),
 		("analyticsFixedWindow", { _ = try await $0.analyticsFixedWindow(symbols: ["IBM"], range: .full, interval: .daily, calculations: [.mean]) }),
 		("analyticsSlidingWindow", { _ = try await $0.analyticsSlidingWindow(symbols: ["IBM"], range: .full, interval: .daily, windowSize: 20, calculations: [.mean]) }),
@@ -142,6 +143,9 @@ struct AlphaVantageNoticeTests {
 		("federalFundsRate", { _ = try await $0.federalFundsRate() }),
 		("cpi", { _ = try await $0.cpi() }),
 		("economicIndicator", { _ = try await $0.economicIndicator(.inflation) }),
+		("currencyExchangeRate", { _ = try await $0.currencyExchangeRate(from: "BTC", to: "EUR") }),
+		("forexTimeSeries", { _ = try await $0.forexTimeSeries(from: "EUR", to: "USD", period: .daily()) }),
+		("cryptoTimeSeries", { _ = try await $0.cryptoTimeSeries(symbol: "BTC", market: "EUR", period: .daily) }),
 		("technicalIndicator", { _ = try await $0.technicalIndicator(.sma(timePeriod: 10, seriesType: .close), symbol: "IBM", interval: .daily) }),
 	]
 

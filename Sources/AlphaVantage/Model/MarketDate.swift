@@ -49,6 +49,23 @@ enum MarketDate {
 		return TimeZone(secondsFromGMT: seconds)
 	}
 
+	/// Whether `string` is `YYYY-MM-DD`, `YYYY-MM-DD HH:MM` or `YYYY-MM-DD HH:MM:SS` with a real date and time.
+	static func isTimestamp(_ string: String) -> Bool {
+		let parts = string.split(separator: " ", omittingEmptySubsequences: false)
+		guard (1 ... 2).contains(parts.count), MarketDay(String(parts[0])) != nil else {
+			return false
+		}
+		guard parts.count == 2 else {
+			return true
+		}
+		let time = parts[1].split(separator: ":", omittingEmptySubsequences: false)
+		guard (2 ... 3).contains(time.count), time.allSatisfy({ $0.utf8.count == 2 && $0.allSatisfy(\.isASCII) && $0.allSatisfy(\.isNumber) }) else {
+			return false
+		}
+		let numbers = time.compactMap { Int($0) }
+		return numbers.count == time.count && numbers[0] < 24 && numbers.dropFirst().allSatisfy { $0 < 60 }
+	}
+
 	/// Parses `string` as `yyyy-MM-dd HH:mm:ss.SSS`, `yyyy-MM-dd HH:mm:ss`, `yyyy-MM-dd HH:mm` or `yyyy-MM-dd` in `timeZone`.
 	///
 	/// A date without a time is midnight at the start of that day in `timeZone`.

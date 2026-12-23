@@ -112,7 +112,7 @@ extension TechnicalIndicatorSeries {
 		let symbol = try take("Symbol")
 		let indicatorName = try take("Indicator")
 		let lastRefreshed = try take("Last Refreshed")
-		guard isTimestamp(lastRefreshed) else {
+		guard MarketDate.isTimestamp(lastRefreshed) else {
 			throw corrupted("Last Refreshed is not a timestamp: \(lastRefreshed)")
 		}
 		let intervalName = try take("Interval")
@@ -130,7 +130,7 @@ extension TechnicalIndicatorSeries {
 		var values: [TechnicalIndicatorValue] = []
 		values.reserveCapacity(raw.series.count)
 		for (timestamp, strings) in raw.series {
-			guard isTimestamp(timestamp) else {
+			guard MarketDate.isTimestamp(timestamp) else {
 				throw corrupted("Not a timestamp: \(timestamp)")
 			}
 			guard Set(strings.keys) == expected else {
@@ -149,23 +149,6 @@ extension TechnicalIndicatorSeries {
 		values.sort { $0.timestamp > $1.timestamp }
 		return TechnicalIndicatorSeries(symbol: symbol, indicatorName: indicatorName, lastRefreshed: lastRefreshed, interval: interval,
 		                                timeZone: timeZone, parameters: metadata, values: values)
-	}
-
-	/// Whether `string` is `YYYY-MM-DD`, `YYYY-MM-DD HH:MM` or `YYYY-MM-DD HH:MM:SS` with a real date and time.
-	static func isTimestamp(_ string: String) -> Bool {
-		let parts = string.split(separator: " ", omittingEmptySubsequences: false)
-		guard (1 ... 2).contains(parts.count), MarketDay(String(parts[0])) != nil else {
-			return false
-		}
-		guard parts.count == 2 else {
-			return true
-		}
-		let time = parts[1].split(separator: ":", omittingEmptySubsequences: false)
-		guard (2 ... 3).contains(time.count), time.allSatisfy({ $0.utf8.count == 2 && $0.allSatisfy(\.isASCII) && $0.allSatisfy(\.isNumber) }) else {
-			return false
-		}
-		let numbers = time.compactMap { Int($0) }
-		return numbers.count == time.count && numbers[0] < 24 && numbers.dropFirst().allSatisfy { $0 < 60 }
 	}
 
 	private static func corrupted(_ message: String) -> DecodingError {

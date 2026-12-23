@@ -291,6 +291,26 @@
         }
       }
     },
+    "function_crypto_intraday" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crypto Intraday"
+          }
+        }
+      }
+    },
+    "function_currency_exchange_rate" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Currency Exchange Rate"
+          }
+        }
+      }
+    },
     "function_daily_adjusted_time_series" : {
       "localizations" : {
         "en" : {
@@ -387,6 +407,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Federal Funds Rate"
+          }
+        }
+      }
+    },
+    "function_fx_daily" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forex Daily"
+          }
+        }
+      }
+    },
+    "function_fx_intraday" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forex Intraday"
+          }
+        }
+      }
+    },
+    "function_fx_monthly" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forex Monthly"
+          }
+        }
+      }
+    },
+    "function_fx_weekly" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forex Weekly"
           }
         }
       }
@@ -497,6 +557,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Earnings Call Transcript"
+          }
+        }
+      }
+    },
+    "function_digital_currency_daily" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digital Currency Daily"
+          }
+        }
+      }
+    },
+    "function_digital_currency_monthly" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digital Currency Monthly"
+          }
+        }
+      }
+    },
+    "function_digital_currency_weekly" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digital Currency Weekly"
           }
         }
       }
@@ -817,6 +907,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plus Directional Movement (PLUS_DM)"
+          }
+        }
+      }
+    },
+    "function_politician_metadata" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politician Metadata"
           }
         }
       }

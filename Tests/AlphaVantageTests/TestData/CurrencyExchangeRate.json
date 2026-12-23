@@ -1,0 +1,13 @@
+{
+    "Realtime Currency Exchange Rate": {
+        "1. From_Currency Code": "BTC",
+        "2. From_Currency Name": "Bitcoin",
+        "3. To_Currency Code": "EUR",
+        "4. To_Currency Name": "Euro",
+        "5. Exchange Rate": "43991.53000000",
+        "6. Last Refreshed": "2026-12-23 03:52:30",
+        "7. Time Zone": "UTC",
+        "8. Bid Price": "43989.55400000",
+        "9. Ask Price": "43993.50500000"
+    }
+}
