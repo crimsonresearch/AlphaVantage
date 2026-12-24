@@ -16,10 +16,6 @@ public enum AlphaVantageError: LocalizedError {
   /// Alpha Vantage answered with a notice instead of data (`Information` or `Note`), for example a rate
   /// limit or a premium-only endpoint.
   case information(String)
-  @available(*, deprecated, message: "Never thrown; will be removed in the next major version.")
-  case conversion(String)
-  @available(*, deprecated, message: "Never thrown; will be removed in the next major version.")
-  case unknownError
 
   public var errorDescription: String? {
     switch self {
@@ -29,10 +25,6 @@ public enum AlphaVantageError: LocalizedError {
       String(localized: "error_message", bundle: .module) + ": \(message)"
     case .information(let message):
       String(localized: "information", bundle: .module) + ": \(message)"
-    case .conversion(let message):
-      String(localized: "conversion", bundle: .module) + ": \(message)"
-    case .unknownError:
-      String(localized: "unknown_error", bundle: .module)
     }
   }
 }

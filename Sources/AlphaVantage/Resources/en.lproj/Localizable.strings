@@ -1,6 +1,5 @@
 /* Display names for the AlphaVantage library. English only. */
 
-"conversion" = "Conversion";
 "error_message" = "Alpha Vantage error";
 "function_ad" = "Chaikin A/D Line (AD)";
 "function_adosc" = "Chaikin A/D Oscillator (ADOSC)";
@@ -137,4 +136,3 @@
 "intraday_interval_5min" = "5 min";
 "intraday_interval_60min" = "60 min";
 "invalid" = "Invalid";
-"unknown_error" = "Unknown";

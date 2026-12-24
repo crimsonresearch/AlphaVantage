@@ -4,21 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-23
+
 ### Added
 - A DocC catalog with getting-started, API key, error handling and dates articles, and every public type grouped by API category.
-
-### Changed
-- **Breaking:** `TopGainersLosers.lastUpdated` and `ETFProfile.lastUpdated` are now `Date` values instead of the strings Alpha Vantage sends, and `lastUpdatedDate` is removed: use `lastUpdated`. A `last_updated` that isn't `YYYY-MM-DD HH:MM[:SS]` followed by a known time zone now fails to decode instead of leaving `lastUpdatedDate` `nil`; `ETFProfile` still treats `n/a` as no value. Both encode it in UTC.
-
-### Fixed
-- Built with Swift 6.3's default build system, every `description` (functions, intervals, errors) showed its localization key, such as `function_daily_time_series`, instead of its name. That build system copies a string catalog into the bundle without compiling it, so the strings are now a plain `en.lproj/Localizable.strings`.
-
-### Deprecated
-- `AlphaVantageError.conversion` and `AlphaVantageError.unknownError`, which are never thrown.
-
-## [0.1.0] - 2026-12-22
-
-### Added
 - The analytics endpoints' error format, `{"error": ..., "trace": ...}`, also throws `AlphaVantageError.errorMessage` (without the server traceback).
 - Alpha Vantage's error, rate-limit and premium notices (`{"Error Message": ...}`, `{"Information": ...}`, `{"Note": ...}`, sent with HTTP 200) now throw `AlphaVantageError.errorMessage` or `.information` carrying the message, from every client method. Previously they surfaced as a generic `DecodingError`. This is done by `AlphaVantageNoticeInterceptor`, which `AlphaVantage` always installs first.
 - `AlphaVantage.init(session:requestModifiers:interceptors:)` accepts additional response interceptors, applied after the notice interceptor.
@@ -40,7 +29,7 @@ All notable changes to this project will be documented in this file.
 - `ANALYTICS_SLIDING_WINDOW`: `AnalyticsSlidingWindowRequest` and `analyticsSlidingWindow(symbols:range:interval:ohlc:windowSize:calculations:)`, with `runningValues(for:)` (symbol to date to value) and `windowStarts(for:)`. The request requires a window of at least 10 and rejects metrics sliding windows don't support (`AnalyticsCalculation.supportsSlidingWindow`). `AnalyticsMetadata.windowSize` is set for sliding-window results. Result lookup ignores case, since Alpha Vantage upper-cases keys (`STDDEV(ANNUALIZED=TRUE)`).
 - `OVERVIEW`: `CompanyOverviewRequest`, `companyOverview(symbol:)` and the `CompanyOverview` model: company information, financial ratios and key metrics. Currency amounts are `Decimal`, ratios and percentages `Double`, share and rating counts `Int64`, and dates `MarketDay`. Values Alpha Vantage does not have (`None`, `-`, empty or missing) decode as `nil`.
 - `COMPANY_LOGO`: `CompanyLogoRequest`, `companyLogo(symbol:)` and the `CompanyLogo` model, with the PNG and SVG logo locations (`pngURL`, `svgURL`). Decoding throws unless both are `https` URLs.
-- `ETF_PROFILE`: `ETFProfileRequest`, `etfProfile(symbol:)` and the `ETFProfile` model: net assets (`Decimal`), expense ratio, turnover, dividend yield, inception date, `isLeveraged`, sector allocation and holdings. Ratios and weights are fractions (`Double`). Values sent as `n/a`, including the symbols of cash and futures positions, decode as `nil`. `lastUpdatedDate` is `lastUpdated` as a `Date`.
+- `ETF_PROFILE`: `ETFProfileRequest`, `etfProfile(symbol:)` and the `ETFProfile` model: net assets (`Decimal`), expense ratio, turnover, dividend yield, inception date, `isLeveraged`, sector allocation and holdings. Ratios and weights are fractions (`Double`). Values sent as `n/a`, including the symbols of cash and futures positions, decode as `nil`. `lastUpdated` is a `Date`.
 - `DIVIDENDS`: `DividendsRequest`, `dividends(symbol:)` and the `Dividends`/`Dividend` models, with the ex-dividend, declaration, record and payment dates (`MarketDay`) and the amount per share (`Decimal`). Dates sent as `None`, common for older dividends, decode as `nil`.
 - `SPLITS`: `SplitsRequest`, `splits(symbol:)` and the `Splits`/`Split` models, with the effective date (`MarketDay`) and the split factor (`Decimal`, new shares per old share).
 - `INCOME_STATEMENT`, `BALANCE_SHEET` and `CASH_FLOW`: `IncomeStatementRequest`, `BalanceSheetRequest` and `CashFlowRequest`, with `incomeStatement(symbol:)`, `balanceSheet(symbol:)` and `cashFlow(symbol:)`. Each returns `FinancialStatements` with annual and quarterly `IncomeStatement`, `BalanceSheet` or `CashFlow` reports. Amounts are `Decimal`; values sent as `None` decode as `nil`.
@@ -70,7 +59,6 @@ All notable changes to this project will be documented in this file.
 - `TIME_SERIES_WEEKLY_ADJUSTED`: `TimeSeriesWeeklyAdjustedRequest`, `timeSeriesWeeklyAdjusted(symbol:)`, returning `AdjustedStockTimeSeries` with adjusted close and weekly dividend amount.
 - `TIME_SERIES_MONTHLY_ADJUSTED`: `TimeSeriesMonthlyAdjustedRequest`, `timeSeriesMonthlyAdjusted(symbol:)`, returning `AdjustedStockTimeSeries`.
 - `TopGainersLosersRequest` and `topGainersLosers` accept an optional `entitlement` (`.realtime` or `.delayed`, premium). It is not sent when `nil`; existing calls are unchanged.
-- `TopGainersLosers.lastUpdatedDate`: `lastUpdated` as a `Date`, interpreted in the time zone the string names (for example `US/Eastern`). `nil` if it doesn't parse. `lastUpdated` itself is unchanged.
 - `GlobalQuoteRequest` and `globalQuote` accept an optional `entitlement` (`.realtime` or `.delayed`, premium). It is not sent when `nil`.
 - `TimeSeriesDailyRequest` and `timeSeriesDaily` accept an optional `outputSize` (`.full` requires a premium key). It is not sent when `nil`.
 - `Entitlement` (`realtime`, `delayed`) and `YearMonth`, a validated `YYYY-MM` month.
@@ -90,6 +78,7 @@ All notable changes to this project will be documented in this file.
 - An unrecognised `Time Zone` falls back to US/Eastern instead of the device's zone, and an unparseable date now throws `DecodingError` instead of decoding.
 
 ### Changed
+- **Breaking:** `TopGainersLosers.lastUpdated` is now a `Date` instead of the string Alpha Vantage sends. A `last_updated` that isn't `YYYY-MM-DD HH:MM[:SS]` followed by a known time zone fails to decode. It encodes in UTC.
 - **Breaking:** The package manifest now requires Swift tools 6.3 (Xcode 26.4 or later), which HTTPRequestable 0.80 already needed.
 - **Breaking:** Requests that take a symbol, currency code, market or search keywords now throw `AlphaVantageError.invalid` when it is empty or only whitespace, instead of sending it and getting an error back from Alpha Vantage, and send it trimmed. Their initialisers are now `throws`: `GlobalQuoteRequest`, the `TimeSeries*Request` types, the fundamentals requests (`CompanyOverviewRequest`, `EarningsRequest` and the rest), `EarningsCalendarRequest` (when a symbol is given), `InsiderTransactionsRequest`, `InstitutionalHoldingsRequest`, `RealtimePutCallRatioRequest`, `RealtimeVolumeOpenInterestRatioRequest`, `SymbolSearchRequest`, `CurrencyExchangeRateRequest`, `ForexTimeSeriesRequest` and `CryptoTimeSeriesRequest`. The client methods already throw, so calls through `AlphaVantage` are unchanged.
 - **Breaking:** The stock time series share one model. `timeSeriesIntraday`, `timeSeriesDaily`, `timeSeriesWeekly` and `timeSeriesMonthly` return `StockTimeSeries`, and the adjusted variants return `AdjustedStockTimeSeries`. Each has the metadata as properties (`symbol`, `lastRefreshed`, `interval`, `outputSize`, `timeZone`) and `bars`, an array sorted latest first, instead of `metadata` and a `timeSeries` dictionary keyed by date string. `timeSeriesIntraday` is no longer generic: it decodes the series for the interval you ask for. Removed `TimeSeriesIntraday1Min` … `TimeSeriesIntraday60Min`, `IntradayMetadata`, `IntradayQuote`, `TimeSeriesDaily`, `TimeSeriesWeekly`, `TimeSeriesMonthly`, their adjusted types, `DailyAdjustedQuote` and `PeriodAdjustedQuote`; use `StockBar` and `AdjustedStockBar`. Weekly and monthly adjusted bars have `splitCoefficient == nil`, as Alpha Vantage sends none.
