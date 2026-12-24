@@ -57,6 +57,11 @@ let api = AlphaVantage(requestModifiers: [APIKeyModifier { try await keychain.al
 The key is only added to requests for `www.alphavantage.co` (pass `allowedHosts:` to use a proxy), an empty key fails
 the request instead of sending it, and printing or dumping the modifier shows `<redacted>`.
 
+## Documentation
+
+The package includes a DocC catalog with articles on getting started, managing the API key, errors and dates.
+In Xcode choose **Product › Build Documentation**.
+
 ## Examples
 
 ### Stock time series

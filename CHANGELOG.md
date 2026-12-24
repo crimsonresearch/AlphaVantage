@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- A DocC catalog with getting-started, API key, error handling and dates articles, and every public type grouped by API category.
+
 ### Changed
 - **Breaking:** `TopGainersLosers.lastUpdated` and `ETFProfile.lastUpdated` are now `Date` values instead of the strings Alpha Vantage sends, and `lastUpdatedDate` is removed: use `lastUpdated`. A `last_updated` that isn't `YYYY-MM-DD HH:MM[:SS]` followed by a known time zone now fails to decode instead of leaving `lastUpdatedDate` `nil`; `ETFProfile` still treats `n/a` as no value. Both encode it in UTC.
 
