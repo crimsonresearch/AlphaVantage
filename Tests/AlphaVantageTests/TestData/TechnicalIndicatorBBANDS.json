@@ -1,0 +1,91 @@
+{
+    "Meta Data": {
+        "1: Symbol": "IBM",
+        "2: Indicator": "Bollinger Bands (BBANDS)",
+        "3: Last Refreshed": "2026-12-22",
+        "4: Interval": "weekly",
+        "5: Time Period": 5,
+        "6.1: Deviation multiplier for upper band": 3,
+        "6.2: Deviation multiplier for lower band": 3,
+        "6.3: MA Type": 0,
+        "7: Series Type": "close",
+        "8: Time Zone": "US/Eastern Time"
+    },
+    "Technical Analysis: BBANDS": {
+        "2026-12-22": {
+            "Real Upper Band": "304.9330",
+            "Real Middle Band": "270.2660",
+            "Real Lower Band": "235.5990"
+        },
+        "2026-12-18": {
+            "Real Upper Band": "319.3487",
+            "Real Middle Band": "259.0020",
+            "Real Lower Band": "198.6553"
+        },
+        "2026-12-11": {
+            "Real Upper Band": "308.1303",
+            "Real Middle Band": "253.1120",
+            "Real Lower Band": "198.0937"
+        },
+        "2026-12-04": {
+            "Real Upper Band": "290.8212",
+            "Real Middle Band": "246.7157",
+            "Real Lower Band": "202.6102"
+        },
+        "2026-11-27": {
+            "Real Upper Band": "275.3881",
+            "Real Middle Band": "243.8018",
+            "Real Lower Band": "212.2154"
+        },
+        "2026-11-20": {
+            "Real Upper Band": "277.3435",
+            "Real Middle Band": "244.5497",
+            "Real Lower Band": "211.7559"
+        },
+        "2026-11-13": {
+            "Real Upper Band": "271.9825",
+            "Real Middle Band": "245.7710",
+            "Real Lower Band": "219.5595"
+        },
+        "2026-11-06": {
+            "Real Upper Band": "276.8268",
+            "Real Middle Band": "241.4592",
+            "Real Lower Band": "206.0916"
+        },
+        "2026-10-30": {
+            "Real Upper Band": "279.5896",
+            "Real Middle Band": "237.0179",
+            "Real Lower Band": "194.4463"
+        },
+        "2026-10-23": {
+            "Real Upper Band": "263.7289",
+            "Real Middle Band": "230.6023",
+            "Real Lower Band": "197.4756"
+        },
+        "2026-10-16": {
+            "Real Upper Band": "235.5693",
+            "Real Middle Band": "225.8332",
+            "Real Lower Band": "216.0971"
+        },
+        "2026-10-09": {
+            "Real Upper Band": "249.4784",
+            "Real Middle Band": "228.0479",
+            "Real Lower Band": "206.6174"
+        },
+        "1999-12-23": {
+            "Real Upper Band": "55.6341",
+            "Real Middle Band": "52.3859",
+            "Real Lower Band": "49.1377"
+        },
+        "1999-12-17": {
+            "Real Upper Band": "56.2869",
+            "Real Middle Band": "51.9357",
+            "Real Lower Band": "47.5844"
+        },
+        "1999-12-10": {
+            "Real Upper Band": "58.4169",
+            "Real Middle Band": "50.5762",
+            "Real Lower Band": "42.7356"
+        }
+    }
+}

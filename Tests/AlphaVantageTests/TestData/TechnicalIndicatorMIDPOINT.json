@@ -1,0 +1,58 @@
+{
+    "Meta Data": {
+        "1: Symbol": "IBM",
+        "2: Indicator": "MidPoint over period (MIDPOINT)",
+        "3: Last Refreshed": "2026-12-22",
+        "4: Interval": "daily",
+        "5: Time Period": 10,
+        "6: Series Type": "close",
+        "7: Time Zone": "US/Eastern Time"
+    },
+    "Technical Analysis: MIDPOINT": {
+        "2026-12-22": {
+            "MIDPOINT": "274.6150"
+        },
+        "2026-12-21": {
+            "MIDPOINT": "275.9150"
+        },
+        "2026-12-18": {
+            "MIDPOINT": "275.9150"
+        },
+        "2026-12-17": {
+            "MIDPOINT": "275.9150"
+        },
+        "2026-12-16": {
+            "MIDPOINT": "275.9150"
+        },
+        "2026-12-15": {
+            "MIDPOINT": "269.4250"
+        },
+        "2026-12-14": {
+            "MIDPOINT": "266.3650"
+        },
+        "2026-12-11": {
+            "MIDPOINT": "265.7150"
+        },
+        "2026-12-10": {
+            "MIDPOINT": "265.7150"
+        },
+        "2026-12-09": {
+            "MIDPOINT": "264.8300"
+        },
+        "2026-12-08": {
+            "MIDPOINT": "260.9050"
+        },
+        "2026-12-07": {
+            "MIDPOINT": "253.8350"
+        },
+        "1999-11-16": {
+            "MIDPOINT": "45.0111"
+        },
+        "1999-11-15": {
+            "MIDPOINT": "45.0111"
+        },
+        "1999-11-12": {
+            "MIDPOINT": "45.0111"
+        }
+    }
+}

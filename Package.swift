@@ -1,27 +1,22 @@
-// swift-tools-version:5.10
+// swift-tools-version:6.3
 
 import PackageDescription
 
 let swiftSettings: [SwiftSetting] = [
-  .enableUpcomingFeature("BareSlashRegexLiterals"),
-  .enableUpcomingFeature("ConciseMagicFile"),
   .enableUpcomingFeature("ExistentialAny"),
-  .enableUpcomingFeature("ForwardTrailingClosures"),
-  .enableUpcomingFeature("ImplicitOpenExistentials"),
-  .enableUpcomingFeature("StrictConcurrency"),
   .unsafeFlags(["-warn-concurrency", "-enable-actor-data-race-checks"]),
 ]
 
 let package = Package(
   name: "AlphaVantage",
   defaultLocalization: "en",
-  platforms: [.iOS(.v17), .tvOS(.v17), .macOS(.v14), .watchOS(.v10), .macCatalyst(.v17), .visionOS(.v1)],
+  platforms: [.iOS(.v18), .tvOS(.v18), .macOS(.v15), .watchOS(.v11), .macCatalyst(.v18), .visionOS(.v2)],
   products: [
     .library(name: "AlphaVantage", targets: ["AlphaVantage"]),
   ],
   dependencies: [
-    .package(url: "https://github.com/wmalloc/HTTPRequestable.git", from: "0.7.4"),
-    .package(url: "https://github.com/apple/swift-http-types.git", from: "1.0.3"),
+    .package(url: "https://github.com/wmalloc/HTTPRequestable.git", from: "0.80.0"),
+    .package(url: "https://github.com/apple/swift-http-types.git", from: "1.8.0"),
   ],
   targets: [
     .target(name: "AlphaVantage", dependencies: ["HTTPRequestable",
@@ -29,6 +24,7 @@ let package = Package(
                                                  .product(name: "HTTPTypesFoundation", package: "swift-http-types")],
             resources: [.process("Resources")], swiftSettings: swiftSettings),
     .testTarget(name: "AlphaVantageTests", dependencies: ["AlphaVantage", "HTTPRequestable",
+                                                          .product(name: "MockURLProtocol", package: "HTTPRequestable"),
                                                           .product(name: "HTTPTypes", package: "swift-http-types"),
                                                           .product(name: "HTTPTypesFoundation", package: "swift-http-types")],
                 resources: [.copy("TestData")]),

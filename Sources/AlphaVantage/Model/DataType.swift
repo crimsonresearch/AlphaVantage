@@ -6,19 +6,19 @@
 
 import Foundation
 
-public enum DataType: String, Hashable, CaseIterable, Sendable, Codable {
-	case json
-	case csv
-}
+/// Alpha Vantage's `datatype` parameter.
+///
+/// No request takes it: JSON endpoints decode into typed models, and the CSV-only endpoints are parsed as CSV.
+@available(*, deprecated, message: "No request takes a data type; this will be removed in the next major version.")
+public enum DataType: String, Hashable, CaseIterable, Sendable, Codable, CustomStringConvertible, CustomDebugStringConvertible {
+  case json
+  case csv
 
-extension DataType: CustomStringConvertible {
-	public var description: String {
-		rawValue
-	}
-}
+  public var description: String {
+    rawValue
+  }
 
-extension DataType: CustomDebugStringConvertible {
-	public var debugDescription: String {
-		rawValue
-	}
+  public var debugDescription: String {
+    rawValue
+  }
 }

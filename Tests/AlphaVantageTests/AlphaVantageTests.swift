@@ -1,23 +1,21 @@
 @testable import AlphaVantage
 import HTTPRequestable
 import HTTPTypes
+import MockURLProtocol
 import os.log
 import XCTest
 
 private let log = Logger(subsystem: "net.crimsonresearch.AlphaVantage", category: "Tests")
 
 final class AlphaVantageTests: XCTestCase {
-	var api: AlphaVantage?
+  var api: AlphaVantage?
+  let testIdentifier = UUID().uuidString
 
-	override func setUpWithError() throws {
-		let config = URLSessionConfiguration.ephemeral
-		config.protocolClasses = [URLProtocolMock.self]
+  override func setUpWithError() throws {
+    api = .mocked(testIdentifier: testIdentifier)
+  }
 
-		let session = URLSession(configuration: config)
-		api = AlphaVantage(apiKey: "demo", session: session)
-	}
-
-	override func tearDownWithError() throws {
-		api = nil
-	}
+  override func tearDownWithError() throws {
+    api = nil
+  }
 }

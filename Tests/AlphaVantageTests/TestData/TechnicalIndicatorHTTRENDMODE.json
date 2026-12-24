@@ -1,0 +1,57 @@
+{
+    "Meta Data": {
+        "1: Symbol": "IBM",
+        "2: Indicator": "Hilbert Transform - Trend vs Cycle Mode (HT_TRENDMODE)",
+        "3: Last Refreshed": "2026-12-22",
+        "4: Interval": "weekly",
+        "5: Series Type": "close",
+        "6: Time Zone": "US/Eastern Time"
+    },
+    "Technical Analysis: HT_TRENDMODE": {
+        "2026-12-22": {
+            "TRENDMODE": "1"
+        },
+        "2026-12-18": {
+            "TRENDMODE": "1"
+        },
+        "2026-12-11": {
+            "TRENDMODE": "1"
+        },
+        "2026-12-04": {
+            "TRENDMODE": "1"
+        },
+        "2026-11-27": {
+            "TRENDMODE": "1"
+        },
+        "2026-11-20": {
+            "TRENDMODE": "1"
+        },
+        "2026-11-13": {
+            "TRENDMODE": "1"
+        },
+        "2026-11-06": {
+            "TRENDMODE": "1"
+        },
+        "2026-10-30": {
+            "TRENDMODE": "1"
+        },
+        "2026-10-23": {
+            "TRENDMODE": "1"
+        },
+        "2026-10-16": {
+            "TRENDMODE": "1"
+        },
+        "2026-10-09": {
+            "TRENDMODE": "1"
+        },
+        "1999-11-26": {
+            "TRENDMODE": "0"
+        },
+        "1999-11-19": {
+            "TRENDMODE": "0"
+        },
+        "1999-11-12": {
+            "TRENDMODE": "0"
+        }
+    }
+}

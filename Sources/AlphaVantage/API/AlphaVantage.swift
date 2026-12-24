@@ -8,74 +8,43 @@
 import Foundation
 import HTTPRequestable
 
-public class AlphaVantage: HTTPTransferable, @unchecked Sendable {
-	public let session: URLSession
-	public var apiKey: String = ""
+/// Client for the Alpha Vantage API.
+///
+/// The client does not hold an API key. Create an ``APIKeyModifier`` and pass it in
+/// `requestModifiers`; it adds the key to each request:
+///
+/// ```swift
+/// let api = AlphaVantage(requestModifiers: [APIKeyModifier(apiKey: "demo")])
+/// ```
+///
+/// To supply the key when each request is sent instead, use an ``APIKeyProvider`` or a closure:
+/// `APIKeyModifier { try await keychain.alphaVantageKey() }`.
+public final class AlphaVantage: HTTPTransferable, Sendable {
+  public let session: URLSession
 
-	public var apiKitQueryItem: URLQueryItem {
-		URLQueryItem(name: "apikey", value: apiKey)
-	}
+  /// Modifiers applied to every outgoing request, in order.
+  public let requestModifiers: [any HTTPRequestModifier]
 
-	public required init(session: URLSession) {
-		self.session = session
-	}
+  /// Interceptors applied to every response. The first is always an ``AlphaVantageNoticeInterceptor``,
+  /// which turns Alpha Vantage's error and rate-limit notices into ``AlphaVantageError``.
+  public let interceptors: [any HTTPInterceptor]
 
-	required convenience init(apiKey: String, session: URLSession = .shared) {
-		self.init(session: session)
-		self.apiKey = apiKey
-	}
+  /// Retry policy for failed requests. `nil` disables retries.
+  public var retryPolicy: RetryPolicy? { nil }
 
-	public func getGlobalQuote(symbol: String) async throws -> GlobalQuote {
-		var request = GlobalQuoteRequestable(symbol: symbol)
-		request.queryItems?.insert(apiKitQueryItem)
-		return try await object(for: request)
-	}
-
-	public func getTimeSeriesIntraday<T: Decodable>(symbol: String, interval: IntradayInterval) async throws -> T {
-		var request = TimeSeriesIntradayRequestable<T>(symbol: symbol, interval: interval)
-		request.queryItems?.append(apiKitQueryItem)
-		let result = try await object(for: request)
-		return result
-	}
-
-	public func getTimeSeriesDaily(symbol: String) async throws -> TimeSeriesDaily {
-		var request = TimeSeriesDailyRequestable(symbol: symbol)
-		request.queryItems?.append(apiKitQueryItem)
-		let result = try await object(for: request)
-		return result
-	}
-
-	public func getTimeSeriesWeekly(symbol: String) async throws -> TimeSeriesWeekly {
-		var request = TimeSeriesWeeklyRequestable(symbol: symbol)
-		request.queryItems?.append(apiKitQueryItem)
-		let result = try await object(for: request)
-		return result
-	}
-
-	public func getTimeSeriesMonthly(symbol: String) async throws -> TimeSeriesMonthly {
-		var request = TimeSeriesMonthlyRequestable(symbol: symbol)
-		request.queryItems?.append(apiKitQueryItem)
-		let result = try await object(for: request)
-		return result
-	}
-
-	public func getSymbolSearch(query: String) async throws -> [SearchSymbol] {
-		var request = SymbolSearchRequestable(query: query)
-		request.queryItems?.append(apiKitQueryItem)
-		return try await object(for: request)
-	}
-
-	public func getGlobalMarketStatus() async throws -> [GlobalMarketStatus.Market] {
-		var request = GlobalMarketStatusRequestable()
-		request.queryItems?.append(apiKitQueryItem)
-		let result = try await object(for: request)
-		return result.markets
-	}
-
-	public func getTopGainersLosers() async throws -> TopGainersLosers {
-		var request = TopGainersLosersRequestable()
-		request.queryItems?.append(apiKitQueryItem)
-		let result = try await object(for: request)
-		return result
-	}
+  /// Creates a client.
+  ///
+  /// - Parameters:
+  ///   - session: The URL session used to send requests. Defaults to `.shared`.
+  ///   - requestModifiers: Modifiers applied to every request, in order. Include an
+  ///     ``APIKeyModifier``; without one, requests are sent without an API key and
+  ///     Alpha Vantage rejects them.
+  ///   - interceptors: Additional response interceptors, applied after the notice interceptor.
+  public init(session: URLSession = .shared, requestModifiers: [any HTTPRequestModifier],
+              interceptors: [any HTTPInterceptor] = [])
+  {
+    self.session = session
+    self.requestModifiers = requestModifiers
+    self.interceptors = [AlphaVantageNoticeInterceptor()] + interceptors
+  }
 }

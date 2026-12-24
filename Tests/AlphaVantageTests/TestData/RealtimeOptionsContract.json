@@ -1,0 +1,28 @@
+{
+    "endpoint": "Realtime Options",
+    "message": "This is a premium endpoint. ***THE SAMPLE DATA SCHEMA BELOW IS ARTIFICIAL AND FOR ILLUSTRATION PURPOSES ONLY***. To access the actual data, please subscribe to either the 600 requests per minute or the 1200 requests per minute premium plan at https://www.alphavantage.co/premium/ if you would like to access realtime US options data for personal non-professional use. For professional/commercial use, please contact support at support@alphavantage.co.",
+    "data": [
+        {
+            "contractID": "IBM270115C00390000",
+            "symbol": "IBM",
+            "expiration": "2027-01-15",
+            "strike": "390.00",
+            "type": "call",
+            "last": "6.30",
+            "mark": "6.88",
+            "bid": "6.60",
+            "bid_size": "53",
+            "ask": "7.15",
+            "ask_size": "11",
+            "volume": "63",
+            "open_interest": "1013",
+            "date": "2025-02-28",
+            "implied_volatility": "0.23766",
+            "delta": "0.17818",
+            "gamma": "0.00317",
+            "theta": "-0.02015",
+            "vega": "0.90231",
+            "rho": "0.71615"
+        }
+    ]
+}

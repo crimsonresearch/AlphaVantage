@@ -1,0 +1,231 @@
+{
+    "symbol": "NVDA",
+    "date": "2026-04-06",
+    "data": [
+        {
+            "contractID": "NVDA260406C00105000",
+            "symbol": "NVDA",
+            "expiration": "2026-04-06",
+            "strike": "105.00",
+            "type": "call",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": "60.00000000"
+        },
+        {
+            "contractID": "NVDA260406P00105000",
+            "symbol": "NVDA",
+            "expiration": "2026-04-06",
+            "strike": "105.00",
+            "type": "put",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": "0.04878049"
+        },
+        {
+            "contractID": "NVDA260406C00110000",
+            "symbol": "NVDA",
+            "expiration": "2026-04-06",
+            "strike": "110.00",
+            "type": "call",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": null
+        },
+        {
+            "contractID": "NVDA260406P00110000",
+            "symbol": "NVDA",
+            "expiration": "2026-04-06",
+            "strike": "110.00",
+            "type": "put",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": "0.09677419"
+        },
+        {
+            "contractID": "NVDA260406C00115000",
+            "symbol": "NVDA",
+            "expiration": "2026-04-06",
+            "strike": "115.00",
+            "type": "call",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": null
+        },
+        {
+            "contractID": "NVDA260406P00115000",
+            "symbol": "NVDA",
+            "expiration": "2026-04-06",
+            "strike": "115.00",
+            "type": "put",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": "0.00000000"
+        },
+        {
+            "contractID": "NVDA260406C00120000",
+            "symbol": "NVDA",
+            "expiration": "2026-04-06",
+            "strike": "120.00",
+            "type": "call",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": "0.40909091"
+        },
+        {
+            "contractID": "NVDA260406P00120000",
+            "symbol": "NVDA",
+            "expiration": "2026-04-06",
+            "strike": "120.00",
+            "type": "put",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": "0.00000000"
+        },
+        {
+            "contractID": "NVDA260406C00125000",
+            "symbol": "NVDA",
+            "expiration": "2026-04-06",
+            "strike": "125.00",
+            "type": "call",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": "0.37142857"
+        },
+        {
+            "contractID": "NVDA260406P00125000",
+            "symbol": "NVDA",
+            "expiration": "2026-04-06",
+            "strike": "125.00",
+            "type": "put",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": "0.00000000"
+        },
+        {
+            "contractID": "NVDA260406C00130000",
+            "symbol": "NVDA",
+            "expiration": "2026-04-06",
+            "strike": "130.00",
+            "type": "call",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": "0.29629630"
+        },
+        {
+            "contractID": "NVDA260406P00130000",
+            "symbol": "NVDA",
+            "expiration": "2026-04-06",
+            "strike": "130.00",
+            "type": "put",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": "0.00000000"
+        },
+        {
+            "contractID": "NVDA260406C00135000",
+            "symbol": "NVDA",
+            "expiration": "2026-04-06",
+            "strike": "135.00",
+            "type": "call",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": "0.40000000"
+        },
+        {
+            "contractID": "NVDA260406P00135000",
+            "symbol": "NVDA",
+            "expiration": "2026-04-06",
+            "strike": "135.00",
+            "type": "put",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": "0.00848176"
+        },
+        {
+            "contractID": "NVDA260406C00140000",
+            "symbol": "NVDA",
+            "expiration": "2026-04-06",
+            "strike": "140.00",
+            "type": "call",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": "1.38709677"
+        },
+        {
+            "contractID": "NVDA260406P00140000",
+            "symbol": "NVDA",
+            "expiration": "2026-04-06",
+            "strike": "140.00",
+            "type": "put",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": "0.00232108"
+        },
+        {
+            "contractID": "NVDA260408P00307500",
+            "symbol": "NVDA",
+            "expiration": "2026-04-08",
+            "strike": "307.50",
+            "type": "put",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": null
+        },
+        {
+            "contractID": "NVDA260417C00285000",
+            "symbol": "NVDA",
+            "expiration": "2026-04-17",
+            "strike": "285.00",
+            "type": "call",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": null
+        },
+        {
+            "contractID": "NVDA260501P00325000",
+            "symbol": "NVDA",
+            "expiration": "2026-05-01",
+            "strike": "325.00",
+            "type": "put",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": null
+        },
+        {
+            "contractID": "NVDA260522P00185000",
+            "symbol": "NVDA",
+            "expiration": "2026-05-22",
+            "strike": "185.00",
+            "type": "put",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": "512.50000000"
+        },
+        {
+            "contractID": "NVDA260618P00370000",
+            "symbol": "NVDA",
+            "expiration": "2026-06-18",
+            "strike": "370.00",
+            "type": "put",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": null
+        },
+        {
+            "contractID": "NVDA281215C00370000",
+            "symbol": "NVDA",
+            "expiration": "2028-12-15",
+            "strike": "370.00",
+            "type": "call",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": "0.00018332"
+        },
+        {
+            "contractID": "NVDA281215P00370000",
+            "symbol": "NVDA",
+            "expiration": "2028-12-15",
+            "strike": "370.00",
+            "type": "put",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": "0.00000000"
+        },
+        {
+            "contractID": "NVDA281215C00380000",
+            "symbol": "NVDA",
+            "expiration": "2028-12-15",
+            "strike": "380.00",
+            "type": "call",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": "0.00728019"
+        },
+        {
+            "contractID": "NVDA281215P00380000",
+            "symbol": "NVDA",
+            "expiration": "2028-12-15",
+            "strike": "380.00",
+            "type": "put",
+            "date": "2026-04-06",
+            "volume_open_interest_ratio": "0.00000000"
+        }
+    ]
+}

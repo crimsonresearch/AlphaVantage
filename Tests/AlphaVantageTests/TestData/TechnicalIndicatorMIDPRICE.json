@@ -1,0 +1,57 @@
+{
+    "Meta Data": {
+        "1: Symbol": "IBM",
+        "2: Indicator": "Midpoint Price over period (MIDPRICE)",
+        "3: Last Refreshed": "2026-12-22",
+        "4: Interval": "daily",
+        "5: Time Period": 10,
+        "6: Time Zone": "US/Eastern Time"
+    },
+    "Technical Analysis: MIDPRICE": {
+        "2026-12-22": {
+            "MIDPRICE": "276.3150"
+        },
+        "2026-12-21": {
+            "MIDPRICE": "276.3150"
+        },
+        "2026-12-18": {
+            "MIDPRICE": "276.3150"
+        },
+        "2026-12-17": {
+            "MIDPRICE": "276.3150"
+        },
+        "2026-12-16": {
+            "MIDPRICE": "275.7500"
+        },
+        "2026-12-15": {
+            "MIDPRICE": "268.8850"
+        },
+        "2026-12-14": {
+            "MIDPRICE": "266.9550"
+        },
+        "2026-12-11": {
+            "MIDPRICE": "266.9550"
+        },
+        "2026-12-10": {
+            "MIDPRICE": "266.9550"
+        },
+        "2026-12-09": {
+            "MIDPRICE": "261.2550"
+        },
+        "2026-12-08": {
+            "MIDPRICE": "259.2525"
+        },
+        "2026-12-07": {
+            "MIDPRICE": "254.8000"
+        },
+        "1999-11-16": {
+            "MIDPRICE": "45.0713"
+        },
+        "1999-11-15": {
+            "MIDPRICE": "45.0713"
+        },
+        "1999-11-12": {
+            "MIDPRICE": "45.3561"
+        }
+    }
+}

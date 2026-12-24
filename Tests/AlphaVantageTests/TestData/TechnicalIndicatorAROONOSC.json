@@ -1,0 +1,57 @@
+{
+    "Meta Data": {
+        "1: Symbol": "IBM",
+        "2: Indicator": "Aroon Oscillator (AROONOSC)",
+        "3: Last Refreshed": "2026-12-22",
+        "4: Interval": "daily",
+        "5: Time Period": 10,
+        "6: Time Zone": "US/Eastern Time"
+    },
+    "Technical Analysis: AROONOSC": {
+        "2026-12-22": {
+            "AROONOSC": "-40.0000"
+        },
+        "2026-12-21": {
+            "AROONOSC": "-40.0000"
+        },
+        "2026-12-18": {
+            "AROONOSC": "-40.0000"
+        },
+        "2026-12-17": {
+            "AROONOSC": "40.0000"
+        },
+        "2026-12-16": {
+            "AROONOSC": "50.0000"
+        },
+        "2026-12-15": {
+            "AROONOSC": "60.0000"
+        },
+        "2026-12-14": {
+            "AROONOSC": "60.0000"
+        },
+        "2026-12-11": {
+            "AROONOSC": "60.0000"
+        },
+        "2026-12-10": {
+            "AROONOSC": "90.0000"
+        },
+        "2026-12-09": {
+            "AROONOSC": "100.0000"
+        },
+        "2026-12-08": {
+            "AROONOSC": "100.0000"
+        },
+        "2026-12-07": {
+            "AROONOSC": "100.0000"
+        },
+        "1999-11-17": {
+            "AROONOSC": "50.0000"
+        },
+        "1999-11-16": {
+            "AROONOSC": "50.0000"
+        },
+        "1999-11-15": {
+            "AROONOSC": "-30.0000"
+        }
+    }
+}

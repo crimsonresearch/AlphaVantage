@@ -1,0 +1,2416 @@
+{
+    "items": "50",
+    "sentiment_score_definition": "x <= -0.35: Bearish; -0.35 < x <= -0.15: Somewhat-Bearish; -0.15 < x < 0.15: Neutral; 0.15 <= x < 0.35: Somewhat_Bullish; x >= 0.35: Bullish",
+    "relevance_score_definition": "0 < x <= 1, with a higher score indicating higher relevance.",
+    "feed": [
+        {
+            "title": "Best Buy's First Report Card Under Bonfig Lands as Holiday Season Kicks Off",
+            "url": "https://finance.biggo.com/news/ac45dfca-3617-428c-9f77-bee392489a6c",
+            "time_published": "20261123T223518",
+            "authors": [],
+            "summary": "Best Buy's First Report Card Under Bonfig Lands as Holiday Season Kicks Off",
+            "banner_image": "https://img.biggo.com/DHZdseTR6ykx1YHIZnQ_1cwsteLMrocT5Ryr02wEgs8/fit/1720/0/sm/0/aHR0cHM6Ly9pbWcuYmdvLm9uZS9uZXdzLWltYWdlL2FpX2dlbmVyYXRlZC8yMDI2LTExL2FjNDVkZmNhLTM2MTctNDI4Yy05Zjc3LWJlZTM5MjQ4OWE2Y18xNzk1NDczNDU4X2RlZmF1bHQuanBn.webp",
+            "source": "BigGo Finance",
+            "category_within_source": "General",
+            "source_domain": "BigGo Finance",
+            "topics": [
+                {
+                    "topic": "earnings",
+                    "relevance_score": "0.925241"
+                },
+                {
+                    "topic": "retail_wholesale",
+                    "relevance_score": "0.845903"
+                },
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.641257"
+                },
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.644443"
+                }
+            ],
+            "overall_sentiment_score": 0.179717,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "BBY",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.338062",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.715131",
+                    "ticker_sentiment_score": "0.145597",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "WMT",
+                    "relevance_score": "0.610077",
+                    "ticker_sentiment_score": "0.141941",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AMZN",
+                    "relevance_score": "0.628920",
+                    "ticker_sentiment_score": "0.149277",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "ESPN, The Walt Disney Company, the NFL and IMAX to Bring the Super Bowl to IMAX for the First Time",
+            "url": "https://www.imax.com/pr/espn-walt-disney-company-nfl-and-imax-bring-super-bowl-imax",
+            "time_published": "20261123T192938",
+            "authors": [],
+            "summary": "ESPN, The Walt Disney Company, the NFL and IMAX to Bring the Super Bowl to IMAX for the First Time",
+            "banner_image": "https://mms.businesswire.com/media/20261123817746/en/2980099/4/SBLXI_IMAX_1080x1350.jpg",
+            "source": "IMAX",
+            "category_within_source": "General",
+            "source_domain": "IMAX",
+            "topics": [
+                {
+                    "topic": "retail_wholesale",
+                    "relevance_score": "0.640151"
+                }
+            ],
+            "overall_sentiment_score": 0.440816,
+            "overall_sentiment_label": "Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "DIS",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.638134",
+                    "ticker_sentiment_label": "Bullish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.631298",
+                    "ticker_sentiment_score": "0.273401",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "ESPN, Disney, the NFL and IMAX to bring the Super Bowl to IMAX for the first time",
+            "url": "https://thewaltdisneycompany.com/news/espn-super-bowl-imax/",
+            "time_published": "20261123T192907",
+            "authors": [],
+            "summary": "ESPN, Disney, the NFL and IMAX to bring the Super Bowl to IMAX for the first time",
+            "banner_image": "https://thewaltdisneycompany.com/app/uploads/2026/11/Picture1-1024x579.jpg",
+            "source": "The Walt Disney Company",
+            "category_within_source": "General",
+            "source_domain": "The Walt Disney Company",
+            "topics": [
+                {
+                    "topic": "retail_wholesale",
+                    "relevance_score": "0.705262"
+                }
+            ],
+            "overall_sentiment_score": 0.316096,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "DIS",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.487395",
+                    "ticker_sentiment_label": "Bullish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.706007",
+                    "ticker_sentiment_score": "0.253764",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "CMCSA",
+                    "relevance_score": "0.646875",
+                    "ticker_sentiment_score": "0.203675",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "FOX",
+                    "relevance_score": "0.587224",
+                    "ticker_sentiment_score": "0.227528",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Apple Prepares to Launch Product(Red) HomePod Mini and AirPods Max",
+            "url": "https://uk.finance.yahoo.com/news/apple-prepares-launch-product-red-190058113.html",
+            "time_published": "20261123T192813",
+            "authors": [
+                "Mark Gurman"
+            ],
+            "summary": "Apple Prepares to Launch Product(Red) HomePod Mini and AirPods Max",
+            "banner_image": "https://s.yimg.com/lo/mysterio/api/af6cc113ee8883c863c0b506af628bd694f0b87c017d6046d5703685b571ac39/lightyear_networkapi/resizefit_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fbloomberg_holding_pen_162%2F04cd960b94ac1d0a690762a8e9528ef6.jpg",
+            "source": "Yahoo Finance UK",
+            "category_within_source": "General",
+            "source_domain": "Yahoo Finance UK",
+            "topics": [
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.930890"
+                }
+            ],
+            "overall_sentiment_score": 0.344537,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.338724",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "ESPN, The Walt Disney Company, the NFL and IMAX to Bring the Super Bowl to IMAX for the First Time",
+            "url": "https://www.yourvalley.net/stories/espn-the-walt-disney-company-the-nfl-and-imax-to-bring-the-super-bowl-to-imax-for-the-first-time,743451",
+            "time_published": "20261123T190247",
+            "authors": [],
+            "summary": "ESPN, The Walt Disney Company, the NFL and IMAX to Bring the Super Bowl to IMAX for the First Time",
+            "banner_image": "https://mapi.associatedpress.com/v2/items/d3d3e917fb90cecf2700abc33301bf69.0/preview/preview.jpg?nfe=true&wm=false&app=MPK&tag=iid~d3d3e917fb90cecf2700abc33301bf69!rsn~0!cid~8d4483a044814d3aba1b646190e005a9!orgId~46611!qt~EnHjX_mZDXeI!orgNm~Daily%20Independent%20News%20-%20Sun%20(API%20Production%20Key)!role~Preview!mt~photo!fmt~JPEG%20Baseline",
+            "source": "Your Valley",
+            "category_within_source": "General",
+            "source_domain": "Your Valley",
+            "topics": [
+                {
+                    "topic": "retail_wholesale",
+                    "relevance_score": "0.630648"
+                },
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.739866"
+                }
+            ],
+            "overall_sentiment_score": 0.274115,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "DIS",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.484900",
+                    "ticker_sentiment_label": "Bullish"
+                },
+                {
+                    "ticker": "NFLX",
+                    "relevance_score": "0.589472",
+                    "ticker_sentiment_score": "0.116365",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.620501",
+                    "ticker_sentiment_score": "0.294737",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Xfinity Unwraps More Savings This Holiday Season with Its Biggest Black Friday Offers Yet",
+            "url": "https://www.01net.it/xfinity-unwraps-more-savings-this-holiday-season-with-its-biggest-black-friday-offers-yet/",
+            "time_published": "20261123T180202",
+            "authors": [
+                "Business Wire"
+            ],
+            "summary": "Xfinity Unwraps More Savings This Holiday Season with Its Biggest Black Friday Offers Yet",
+            "banner_image": "https://mms.businesswire.com/media/20261123431879/en/2978702/22/xfinity-black-friday-blog-16x9-thumbnail-v2.jpg",
+            "source": "01net",
+            "category_within_source": "General",
+            "source_domain": "01net",
+            "topics": [
+                {
+                    "topic": "retail_wholesale",
+                    "relevance_score": "0.916231"
+                },
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.813600"
+                }
+            ],
+            "overall_sentiment_score": 0.382298,
+            "overall_sentiment_label": "Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "CMCSV",
+                    "relevance_score": "0.349776",
+                    "ticker_sentiment_score": "0.019909",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CMCSA",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.614704",
+                    "ticker_sentiment_label": "Bullish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.704654",
+                    "ticker_sentiment_score": "0.521125",
+                    "ticker_sentiment_label": "Bullish"
+                },
+                {
+                    "ticker": "NFLX",
+                    "relevance_score": "0.581022",
+                    "ticker_sentiment_score": "0.435515",
+                    "ticker_sentiment_label": "Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Should Apple really move fast and break things?",
+            "url": "https://www.computerworld.com/article/4252153/should-apple-really-move-fast-and-break-things.html",
+            "time_published": "20261123T172748",
+            "authors": [
+                "Jonny Evans"
+            ],
+            "summary": "Should Apple really move fast and break things?",
+            "banner_image": "https://www.computerworld.com/wp-content/uploads/2026/11/4252153-0-94033400-1795455353-Apples-keynote-event_guests_arrive_at_Steve_Jobs_Theater-03252019.jpg?quality=50&strip=all&w=1024",
+            "source": "Computerworld",
+            "category_within_source": "General",
+            "source_domain": "Computerworld",
+            "topics": [
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.930478"
+                },
+                {
+                    "topic": "finance",
+                    "relevance_score": "0.617196"
+                }
+            ],
+            "overall_sentiment_score": 0.169283,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.265734",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.559340",
+                    "ticker_sentiment_score": "0.016865",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "OKXICE opens tokenized stock trading with 113 assets as 67 companies object to being listed",
+            "url": "https://mlq.ai/news/okxice-opens-tokenized-stock-trading-with-113-assets-as-67-companies-object-to-being-listed/",
+            "time_published": "20261123T152252",
+            "authors": [
+                "MLQ.ai Newsroom",
+                "Peter Foy"
+            ],
+            "summary": "OKXICE opens tokenized stock trading with 113 assets as 67 companies object to being listed",
+            "banner_image": "https://mlq.ai/media/news_images/okxice-opens-tokenized-stock-trading-with-113-assets-as-67-companies-object-_TCvaLdr.jpg",
+            "source": "MLQ.ai",
+            "category_within_source": "General",
+            "source_domain": "MLQ.ai",
+            "topics": [
+                {
+                    "topic": "blockchain",
+                    "relevance_score": "0.900752"
+                },
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.842165"
+                },
+                {
+                    "topic": "finance",
+                    "relevance_score": "0.739421"
+                },
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.621472"
+                }
+            ],
+            "overall_sentiment_score": -0.079872,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "ICE",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.140536",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.805284",
+                    "ticker_sentiment_score": "0.120377",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.620444",
+                    "ticker_sentiment_score": "-0.314994",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                }
+            ]
+        },
+        {
+            "title": "Leak reveals ‘precise updates’ on the next frenzy of Apple launches",
+            "url": "https://www.macworld.com/article/3294090/leak-reveals-precise-updates-on-the-next-frenzy-of-apple-launches.html",
+            "time_published": "20261123T151157",
+            "authors": [
+                "David Price"
+            ],
+            "summary": "Leak reveals ‘precise updates’ on the next frenzy of Apple launches",
+            "banner_image": "https://www.macworld.com/wp-content/uploads/2026/11/3294090-0-82543400-1795446323-iphones-with-ipad.jpg?quality=50&strip=all&w=1024",
+            "source": "Macworld",
+            "category_within_source": "General",
+            "source_domain": "Macworld",
+            "topics": [
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.940720"
+                }
+            ],
+            "overall_sentiment_score": 0.635797,
+            "overall_sentiment_label": "Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.646724",
+                    "ticker_sentiment_label": "Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Apple Inc. : Bernstein reiterates its Buy rating",
+            "url": "https://www.marketscreener.com/news/apple-inc-bernstein-reiterates-its-buy-rating-ce7851dada8dfe22",
+            "time_published": "20261123T140614",
+            "authors": [],
+            "summary": "Apple Inc. : Bernstein reiterates its Buy rating",
+            "banner_image": null,
+            "source": "marketscreener.com",
+            "category_within_source": "General",
+            "source_domain": "marketscreener.com",
+            "topics": [
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.948283"
+                },
+                {
+                    "topic": "finance",
+                    "relevance_score": "0.821655"
+                },
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.722958"
+                }
+            ],
+            "overall_sentiment_score": 0.516645,
+            "overall_sentiment_label": "Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.546593",
+                    "ticker_sentiment_label": "Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Adding ETFs with overlapping holdings can reduce diversification benefits in your portfolio.",
+            "url": "https://pluang.com/en/news-feed/investor-etf-memikirkan-ulang-apa-itu-diversifikasi",
+            "time_published": "20261123T140536",
+            "authors": [
+                "Dana George"
+            ],
+            "summary": "Adding ETFs with overlapping holdings can reduce diversification benefits in your portfolio.",
+            "banner_image": "https://image-cdn.pluang.com/web/news-cards/v2/GSS/73f8b5983db112a7dfcd4ab86f864f794f52938c43f53e0640e552743bb9e274-en.webp",
+            "source": "Pluang",
+            "category_within_source": "General",
+            "source_domain": "Pluang",
+            "topics": [
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.944485"
+                },
+                {
+                    "topic": "finance",
+                    "relevance_score": "0.820060"
+                }
+            ],
+            "overall_sentiment_score": -0.10758,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "IVV",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "-0.252568",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.705739",
+                    "ticker_sentiment_score": "-0.098349",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "NVDA",
+                    "relevance_score": "0.684862",
+                    "ticker_sentiment_score": "-0.070680",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.612802",
+                    "ticker_sentiment_score": "-0.098137",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Apple Is Up 29% This Year and Already Above Wall Street’s Target. Our Model Sees $400+",
+            "url": "https://247wallst.com/investing/2026/11/23/apple-is-up-29-this-year-and-already-above-wall-streets-target-our-model-sees-400/",
+            "time_published": "20261123T140514",
+            "authors": [
+                "Vandita Jadeja"
+            ],
+            "summary": "Apple Is Up 29% This Year and Already Above Wall Street’s Target. Our Model Sees $400+",
+            "banner_image": "https://247wallst.com/wp-content/uploads/2017/08/apple-store.jpg",
+            "source": "24/7 Wall St.",
+            "category_within_source": "General",
+            "source_domain": "24/7 Wall St.",
+            "topics": [
+                {
+                    "topic": "earnings",
+                    "relevance_score": "0.942840"
+                },
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.807552"
+                },
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.739514"
+                },
+                {
+                    "topic": "economy_macro",
+                    "relevance_score": "0.630593"
+                }
+            ],
+            "overall_sentiment_score": 0.350578,
+            "overall_sentiment_label": "Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.603846",
+                    "ticker_sentiment_label": "Bullish"
+                },
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.606842",
+                    "ticker_sentiment_score": "0.220624",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "GOOGL",
+                    "relevance_score": "0.637693",
+                    "ticker_sentiment_score": "0.239390",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "GPN",
+                    "relevance_score": "0.598127",
+                    "ticker_sentiment_score": "0.411695",
+                    "ticker_sentiment_label": "Bullish"
+                },
+                {
+                    "ticker": "GIS",
+                    "relevance_score": "0.592645",
+                    "ticker_sentiment_score": "0.324092",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "OKX and NYSE Parent ICE Launch Tokenized Stock Venue With 113 Assets Lined Up",
+            "url": "https://unchainedcrypto.com/okx-and-nyse-parent-ice-launch-tokenized-stock-venue-with-113-assets-lined-up/",
+            "time_published": "20261123T140205",
+            "authors": [
+                "David Okoya"
+            ],
+            "summary": "OKX and NYSE Parent ICE Launch Tokenized Stock Venue With 113 Assets Lined Up",
+            "banner_image": "https://unchainedcrypto.com/wp-content/uploads/2026/11/okxice-tokenized-stock-venue-opens-nov-23.jpg",
+            "source": "unchainedcrypto.com",
+            "category_within_source": "General",
+            "source_domain": "unchainedcrypto.com",
+            "topics": [
+                {
+                    "topic": "blockchain",
+                    "relevance_score": "0.915715"
+                },
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.815127"
+                },
+                {
+                    "topic": "finance",
+                    "relevance_score": "0.700278"
+                },
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.603373"
+                }
+            ],
+            "overall_sentiment_score": -0.012873,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "ICE",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.301015",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.843346",
+                    "ticker_sentiment_score": "0.269761",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.713306",
+                    "ticker_sentiment_score": "-0.229500",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                },
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.610930",
+                    "ticker_sentiment_score": "-0.200981",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                },
+                {
+                    "ticker": "NVDA",
+                    "relevance_score": "0.608342",
+                    "ticker_sentiment_score": "-0.247609",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                }
+            ]
+        },
+        {
+            "title": "Fidelity Investments, Strive, Etoro join OKX-ICE tokenized securities venue",
+            "url": "https://www.coindesk.com/business/2026/11/23/fidelity-investments-strive-etoro-join-okx-ice-tokenized-securities-venue",
+            "time_published": "20261123T135005",
+            "authors": [
+                "Krisztian Sandor",
+                "Sheldon Reback"
+            ],
+            "summary": "Fidelity Investments, Strive, Etoro join OKX-ICE tokenized securities venue",
+            "banner_image": "https://www.coindesk.com/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fs3y3vcno%2Fproduction%2F5edaabfa8b7541835109ec0ac755c451f9b8f2c4-2760x1518.png%3Frect%3D31%2C0%2C2699%2C1518%26w%3D1920%26h%3D1080%26auto%3Dformat&w=1200&q=75",
+            "source": "CoinDesk",
+            "category_within_source": "General",
+            "source_domain": "CoinDesk",
+            "topics": [
+                {
+                    "topic": "blockchain",
+                    "relevance_score": "0.907322"
+                },
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.837147"
+                },
+                {
+                    "topic": "finance",
+                    "relevance_score": "0.740423"
+                },
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.644004"
+                }
+            ],
+            "overall_sentiment_score": -0.012518,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "ICE",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.303430",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.741163",
+                    "ticker_sentiment_score": "0.308647",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "JPM",
+                    "relevance_score": "0.648317",
+                    "ticker_sentiment_score": "-0.219328",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.630468",
+                    "ticker_sentiment_score": "-0.240741",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                },
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.615266",
+                    "ticker_sentiment_score": "-0.201829",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                }
+            ]
+        },
+        {
+            "title": "AllianceBernstein Converts Equity Income Mutual Fund Into DIVA ETF",
+            "url": "https://www.securities.io/alliancebernstein-converts-equity-income-mutual-fund-into-diva-etf/",
+            "time_published": "20261123T130032",
+            "authors": [
+                "Malcolm Reed"
+            ],
+            "summary": "AllianceBernstein Converts Equity Income Mutual Fund Into DIVA ETF",
+            "banner_image": "https://www.securities.io/wp-content/uploads/2026/11/alliancebernstein-converts-equity-income-mutual-fund-into-diva-etf.jpg",
+            "source": "Securities.io",
+            "category_within_source": "General",
+            "source_domain": "Securities.io",
+            "topics": [
+                {
+                    "topic": "finance",
+                    "relevance_score": "0.946435"
+                },
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.749815"
+                }
+            ],
+            "overall_sentiment_score": 0.256356,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "AB",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.322401",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "GS",
+                    "relevance_score": "0.734059",
+                    "ticker_sentiment_score": "0.144788",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.606869",
+                    "ticker_sentiment_score": "0.284836",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.647575",
+                    "ticker_sentiment_score": "0.284861",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "NVDA",
+                    "relevance_score": "0.642864",
+                    "ticker_sentiment_score": "0.261691",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Apple is taking big swings again. So what if it misses a few?",
+            "url": "https://www.macworld.com/article/3286126/apple-is-taking-big-swings-again-so-what-if-some-of-them-are-misses.html",
+            "time_published": "20261123T113115",
+            "authors": [
+                "David Price"
+            ],
+            "summary": "Apple is taking big swings again. So what if it misses a few?",
+            "banner_image": "https://www.macworld.com/wp-content/uploads/2026/11/3286126-0-96503400-1795433413-Apple-HomeView_0973.jpeg?quality=50&strip=all&w=1024",
+            "source": "Macworld",
+            "category_within_source": "General",
+            "source_domain": "Macworld",
+            "topics": [
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.933690"
+                }
+            ],
+            "overall_sentiment_score": -0.119329,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "-0.147210",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Apple Inc. : Receives a Buy rating from JP Morgan",
+            "url": "https://www.marketscreener.com/news/apple-inc-receives-a-buy-rating-from-jp-morgan-ce7851dad88eff2c",
+            "time_published": "20261123T112915",
+            "authors": [],
+            "summary": "Apple Inc. : Receives a Buy rating from JP Morgan",
+            "banner_image": null,
+            "source": "marketscreener.com",
+            "category_within_source": "General",
+            "source_domain": "marketscreener.com",
+            "topics": [
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.833209"
+                },
+                {
+                    "topic": "finance",
+                    "relevance_score": "0.713977"
+                },
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.611955"
+                }
+            ],
+            "overall_sentiment_score": 0.544801,
+            "overall_sentiment_label": "Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.534983",
+                    "ticker_sentiment_label": "Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Apple Develops Autonomous AI Agent for Enhanced User Experience",
+            "url": "https://www.indianewsnetwork.com/en/apple-develops-autonomous-ai-agent-enhanced-user-experience-20261123",
+            "time_published": "20261123T110135",
+            "authors": [
+                "India News Network"
+            ],
+            "summary": "Apple Develops Autonomous AI Agent for Enhanced User Experience",
+            "banner_image": "https://static.toiimg.com/thumb/resizemode-4,msid-136013877,imgsize-54816,width-1200/136013877.jpg",
+            "source": "India News Network",
+            "category_within_source": "General",
+            "source_domain": "India News Network",
+            "topics": [
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.900455"
+                },
+                {
+                    "topic": "earnings",
+                    "relevance_score": "0.723478"
+                }
+            ],
+            "overall_sentiment_score": 0.282081,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.272403",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "When Microsoft, Apple, and the FAA can't keep it up, it's a system of a down",
+            "url": "https://www.theregister.com/columnists/2026/11/23/when-microsoft-apple-and-the-faa-cant-keep-it-up-its-a-system-of-a-down/5311363",
+            "time_published": "20261123T090927",
+            "authors": [
+                "Rupert Goodwins"
+            ],
+            "summary": "When Microsoft, Apple, and the FAA can't keep it up, it's a system of a down",
+            "banner_image": "https://image.theregister.com/5311515.jpg?imageId=5311515&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg",
+            "source": "The Register",
+            "category_within_source": "General",
+            "source_domain": "The Register",
+            "topics": [
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.917573"
+                }
+            ],
+            "overall_sentiment_score": -0.188171,
+            "overall_sentiment_label": "Somewhat-Bearish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.985640",
+                    "ticker_sentiment_score": "-0.328035",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.878666",
+                    "ticker_sentiment_score": "-0.304638",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                },
+                {
+                    "ticker": "GOOGL",
+                    "relevance_score": "0.622586",
+                    "ticker_sentiment_score": "0.128588",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AMZN",
+                    "relevance_score": "0.577376",
+                    "ticker_sentiment_score": "-0.117895",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Dan Ives Names Apple, SpaceX Safe Bets Amid Tech Sell-Off - Apple (NASDAQ:AAPL)",
+            "url": "https://www.benzinga.com/markets/tech/26/11/63519333/dan-ives-names-apple-hyperscalers-spacex-cybersecurity-safe-bets-tech-sell-off",
+            "time_published": "20261123T081011",
+            "authors": [
+                "Radhika Anilkumar Nadig"
+            ],
+            "summary": "Dan Ives Names Apple, SpaceX Safe Bets Amid Tech Sell-Off - Apple (NASDAQ:AAPL)",
+            "banner_image": "https://cdn.benzinga.com/cdn-cgi/image/width=3840,format=auto,quality=85/files/images/story/2026/11/23/Apple-Reshapes-AI-Leadership.jpg",
+            "source": "Benzinga",
+            "category_within_source": "General",
+            "source_domain": "Benzinga",
+            "topics": [
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "1.000000"
+                },
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.905085"
+                },
+                {
+                    "topic": "earnings",
+                    "relevance_score": "0.734233"
+                },
+                {
+                    "topic": "economy_monetary",
+                    "relevance_score": "0.641929"
+                }
+            ],
+            "overall_sentiment_score": 0.340469,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.952447",
+                    "ticker_sentiment_score": "0.426994",
+                    "ticker_sentiment_label": "Bullish"
+                },
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.723670",
+                    "ticker_sentiment_score": "0.325060",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "AMZN",
+                    "relevance_score": "0.665675",
+                    "ticker_sentiment_score": "0.296110",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "GOOGL",
+                    "relevance_score": "0.644871",
+                    "ticker_sentiment_score": "0.253557",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "PANW",
+                    "relevance_score": "0.581202",
+                    "ticker_sentiment_score": "0.324349",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Apple Developing Its Own Computer-Use AI Agent While Tightening Controls on Third-Party Rivals",
+            "url": "https://theaiinsider.tech/2026/11/23/apple-developing-its-own-computer-use-ai-agent-while-tightening-controls-on-third-party-rivals/",
+            "time_published": "20261123T080312",
+            "authors": [
+                "James Dargan"
+            ],
+            "summary": "Apple Developing Its Own Computer-Use AI Agent While Tightening Controls on Third-Party Rivals",
+            "banner_image": "https://theaiinsider.tech/wp-content/uploads/2026/11/Screenshot-2025-12-02-at-07.52.22.png",
+            "source": "AI Insider",
+            "category_within_source": "General",
+            "source_domain": "AI Insider",
+            "topics": [
+                {
+                    "topic": "technology",
+                    "relevance_score": "1.000000"
+                }
+            ],
+            "overall_sentiment_score": 0.238502,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.300572",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "META",
+                    "relevance_score": "0.630624",
+                    "ticker_sentiment_score": "0.112527",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "NVDA",
+                    "relevance_score": "0.560498",
+                    "ticker_sentiment_score": "0.219504",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Apple Builds Autonomous AI Agent To Take On OpenAI And Anthropic",
+            "url": "https://dataconomy.com/2026/11/23/apple-builds-autonomous-ai-agent-to-take-on-openai-and/",
+            "time_published": "20261123T074612",
+            "authors": [
+                "Aytun Çelebi"
+            ],
+            "summary": "Apple Builds Autonomous AI Agent To Take On OpenAI And Anthropic",
+            "banner_image": null,
+            "source": "Dataconomy",
+            "category_within_source": "General",
+            "source_domain": "Dataconomy",
+            "topics": [
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.930917"
+                }
+            ],
+            "overall_sentiment_score": 0.252161,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.421978",
+                    "ticker_sentiment_label": "Bullish"
+                },
+                {
+                    "ticker": "GOOGL",
+                    "relevance_score": "0.628853",
+                    "ticker_sentiment_score": "0.228701",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "GOOG",
+                    "relevance_score": "0.608480",
+                    "ticker_sentiment_score": "0.219494",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.618061",
+                    "ticker_sentiment_score": "0.244482",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "AMZN",
+                    "relevance_score": "0.629404",
+                    "ticker_sentiment_score": "0.238637",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Trump’s Intelligence Chief Warns Americans to Brace for More Tech Disruptions as AI Era Forces System Upg",
+            "url": "https://www.benzinga.com/markets/tech/26/11/63519133/trumps-intelligence-chief-warns-americans-to-brace-for-more-tech-disruptions-as-ai-era-forces-system-upgrades-bumps-in-the-road",
+            "time_published": "20261123T074233",
+            "authors": [
+                "Namrata Sen"
+            ],
+            "summary": "Trump’s Intelligence Chief Warns Americans to Brace for More Tech Disruptions as AI Era Forces System Upg",
+            "banner_image": "https://cdn.benzinga.com/cdn-cgi/image/width=3840,format=auto,quality=85/files/images/story/2025/07/24/article-header-background-image.png",
+            "source": "Benzinga",
+            "category_within_source": "General",
+            "source_domain": "Benzinga",
+            "topics": [
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.910326"
+                },
+                {
+                    "topic": "economy_macro",
+                    "relevance_score": "0.749019"
+                },
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.626850"
+                },
+                {
+                    "topic": "finance",
+                    "relevance_score": "0.607852"
+                }
+            ],
+            "overall_sentiment_score": -0.062747,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "UAL",
+                    "relevance_score": "0.708718",
+                    "ticker_sentiment_score": "-0.083650",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.628810",
+                    "ticker_sentiment_score": "0.051566",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.616164",
+                    "ticker_sentiment_score": "-0.069842",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "JPM",
+                    "relevance_score": "0.588913",
+                    "ticker_sentiment_score": "-0.063688",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Kodak's $34.99 SlideTag Pairs Color E Ink Photo Frame With Bluetooth Tracking",
+            "url": "https://finance.biggo.com/news/4e204285-5a85-4307-bfbc-447d38981c80",
+            "time_published": "20261123T072940",
+            "authors": [],
+            "summary": "Kodak's $34.99 SlideTag Pairs Color E Ink Photo Frame With Bluetooth Tracking",
+            "banner_image": "https://img.biggo.com/QI8Q2oaRgeRAO0OUNvQTBaLQBwuA7yDcDNfXpwJSr8s/fit/1720/0/sm/0/aHR0cHM6Ly9pbWcuYmdvLm9uZS9uZXdzLWltYWdlL2FpX2dlbmVyYXRlZC8yMDI2LTExLzRlMjA0Mjg1LTVhODUtNDMwNy1iZmJjLTQ0N2QzODk4MWM4MF8xNzk1NDE5NTg4X2RlZmF1bHQuanBn.webp",
+            "source": "BigGo Finance",
+            "category_within_source": "General",
+            "source_domain": "BigGo Finance",
+            "topics": [
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.918017"
+                },
+                {
+                    "topic": "retail_wholesale",
+                    "relevance_score": "0.814619"
+                }
+            ],
+            "overall_sentiment_score": 0.213819,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "KODK",
+                    "relevance_score": "0.955307",
+                    "ticker_sentiment_score": "0.324122",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.702756",
+                    "ticker_sentiment_score": "0.113988",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "GOOGL",
+                    "relevance_score": "0.689566",
+                    "ticker_sentiment_score": "0.103824",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Form 4 Victory Capital Holdings Inc For: 22 November By Investing.com",
+            "url": "https://ca.investing.com/news/stock-market-news/form-4-victory-capital-holdings-inc-for-22-november-93CH-4974714",
+            "time_published": "20261123T042126",
+            "authors": [
+                "Investing.com"
+            ],
+            "summary": "Form 4 Victory Capital Holdings Inc For: 22 November By Investing.com",
+            "banner_image": "https://content-media.investing.com/news/moved_LYNXMPEM40318_1200_L.jpg",
+            "source": "Investing.com Canada",
+            "category_within_source": "General",
+            "source_domain": "Investing.com Canada",
+            "topics": [
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.935080"
+                },
+                {
+                    "topic": "finance",
+                    "relevance_score": "0.709952"
+                }
+            ],
+            "overall_sentiment_score": -0.183273,
+            "overall_sentiment_label": "Somewhat-Bearish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "VCTR",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "-0.120029",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "NVDA",
+                    "relevance_score": "0.640314",
+                    "ticker_sentiment_score": "-0.334278",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                },
+                {
+                    "ticker": "TSLA",
+                    "relevance_score": "0.634101",
+                    "ticker_sentiment_score": "-0.320444",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.616459",
+                    "ticker_sentiment_score": "-0.236792",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                },
+                {
+                    "ticker": "DELL",
+                    "relevance_score": "0.609187",
+                    "ticker_sentiment_score": "0.235019",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Worried About Nvidia? Buy This Fantastic Artificial Intelligence (AI) Stock Instead",
+            "url": "https://www.theglobeandmail.com/investing/markets/markets-news/motley/8958815/worried-about-nvidia-buy-this-fantastic-artificial-intelligence-ai-stock-instead/",
+            "time_published": "20261123T035914",
+            "authors": [
+                "Motley Fool",
+                "Jennifer Saibil"
+            ],
+            "summary": "Worried About Nvidia? Buy This Fantastic Artificial Intelligence (AI) Stock Instead",
+            "banner_image": "https://barchart-news-media-prod.aws.barchart.com/FC/567b7696fdc297cbe7d301a9d98ffef1/%3Furl%3Dhttps%253a%252f%252fcdn.content.foolcdn.com%252fimages%252f1umn9qeh%252fproduction%252f36a811976c21a5c95a5d2c112141ae0643710351-2000x1333.png%26amp%3Bw%3D700",
+            "source": "The Globe and Mail",
+            "category_within_source": "General",
+            "source_domain": "The Globe and Mail",
+            "topics": [
+                {
+                    "topic": "earnings",
+                    "relevance_score": "0.946458"
+                },
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.837164"
+                },
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.729703"
+                },
+                {
+                    "topic": "manufacturing",
+                    "relevance_score": "0.628369"
+                }
+            ],
+            "overall_sentiment_score": 0.36326,
+            "overall_sentiment_label": "Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "TSM",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.627364",
+                    "ticker_sentiment_label": "Bullish"
+                },
+                {
+                    "ticker": "NVDA",
+                    "relevance_score": "0.919886",
+                    "ticker_sentiment_score": "0.272109",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.611967",
+                    "ticker_sentiment_score": "0.127100",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Apple’s camera chief Jon McCormack retires amid AI shift",
+            "url": "https://www.communicationstoday.co.in/apples-camera-chief-jon-mccormack-retires-amid-ai-shift/",
+            "time_published": "20261123T031143",
+            "authors": [],
+            "summary": "Apple’s camera chief Jon McCormack retires amid AI shift",
+            "banner_image": "https://www.communicationstoday.co.in/wp-content/uploads/2026/11/Apple-chasing-AI-chip-company-deals.jpg",
+            "source": "Communications Today",
+            "category_within_source": "General",
+            "source_domain": "Communications Today",
+            "topics": [
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.923549"
+                }
+            ],
+            "overall_sentiment_score": -0.13798,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "-0.108336",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "GOOGL",
+                    "relevance_score": "0.600131",
+                    "ticker_sentiment_score": "-0.146314",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "GOOG",
+                    "relevance_score": "0.648578",
+                    "ticker_sentiment_score": "-0.113805",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "ANT|Anthropic Ord Shs Class A|Price:88.910|Chg%:-8.260",
+            "url": "https://www.tradingkey.com/markets/stocks/ant",
+            "time_published": "20261122T210246",
+            "authors": [],
+            "summary": "ANT|Anthropic Ord Shs Class A|Price:88.910|Chg%:-8.260",
+            "banner_image": null,
+            "source": "TradingKey",
+            "category_within_source": "General",
+            "source_domain": "TradingKey",
+            "topics": [
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.933825"
+                },
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.844393"
+                }
+            ],
+            "overall_sentiment_score": -0.314121,
+            "overall_sentiment_label": "Somewhat-Bearish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "ANT",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "-0.318937",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.630839",
+                    "ticker_sentiment_score": "-0.227929",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                },
+                {
+                    "ticker": "NVDA",
+                    "relevance_score": "0.639915",
+                    "ticker_sentiment_score": "-0.305995",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                }
+            ]
+        },
+        {
+            "title": "Apple’s Computer-Use AI Agent May Not Launch Until Late 2027",
+            "url": "https://www.macobserver.com/news/apples-computer-use-ai-agent-may-not-launch-until-late-2027/",
+            "time_published": "20261122T205050",
+            "authors": [
+                "Mike Peterson"
+            ],
+            "summary": "Apple’s Computer-Use AI Agent May Not Launch Until Late 2027",
+            "banner_image": "https://www.macobserver.com/wp-content/uploads/2026/11/ai-agent-computer-use.jpg",
+            "source": "The Mac Observer",
+            "category_within_source": "General",
+            "source_domain": "The Mac Observer",
+            "topics": [
+                {
+                    "topic": "technology",
+                    "relevance_score": "1.000000"
+                }
+            ],
+            "overall_sentiment_score": -0.13625,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "CUSTOM",
+                    "relevance_score": "0.310456",
+                    "ticker_sentiment_score": "0.010260",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "-0.216116",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                },
+                {
+                    "ticker": "GOOGL",
+                    "relevance_score": "0.644751",
+                    "ticker_sentiment_score": "-0.145690",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "GOOG",
+                    "relevance_score": "0.639806",
+                    "ticker_sentiment_score": "-0.114985",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.628354",
+                    "ticker_sentiment_score": "-0.148448",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "MacBook Pro Adobe RGB Support: Essential Tips for Photos and Prints - AppleMagazine",
+            "url": "https://applemagazine.com/macbook-pro-adobe-rgb-photo-printing/",
+            "time_published": "20261122T191811",
+            "authors": [
+                "Hannah"
+            ],
+            "summary": "MacBook Pro Adobe RGB Support: Essential Tips for Photos and Prints - AppleMagazine",
+            "banner_image": "https://applemagazine.com/wp-content/uploads/2026/10/MacBook-Pro-PROLED-XDR-7.jpg",
+            "source": "AppleMagazine",
+            "category_within_source": "General",
+            "source_domain": "AppleMagazine",
+            "topics": [
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.925018"
+                }
+            ],
+            "overall_sentiment_score": 0.292826,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "ADBE",
+                    "relevance_score": "0.871953",
+                    "ticker_sentiment_score": "0.295741",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.905128",
+                    "ticker_sentiment_score": "0.315951",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "7 HLTH 2026 Announcements You Don’t Want to Miss",
+            "url": "https://medcitynews.com/2026/11/7-hlth-2026-announcements-you-dont-want-to-miss/",
+            "time_published": "20261122T191200",
+            "authors": [
+                "Marissa Plescia"
+            ],
+            "summary": "7 HLTH 2026 Announcements You Don’t Want to Miss",
+            "banner_image": "https://medcitynews.com/wp-content/uploads/sites/7/2026/11/Screenshot-2026-11-22-at-6.09.04-PM-1024x674.png",
+            "source": "MedCity News",
+            "category_within_source": "General",
+            "source_domain": "MedCity News",
+            "topics": [
+                {
+                    "topic": "life_sciences",
+                    "relevance_score": "0.909347"
+                },
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.820236"
+                }
+            ],
+            "overall_sentiment_score": 0.243908,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "TDOC",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.335323",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.732725",
+                    "ticker_sentiment_score": "0.100704",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "LLY",
+                    "relevance_score": "0.631498",
+                    "ticker_sentiment_score": "0.217142",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "ETF Investors Are Rethinking What “Diversified” Really Means",
+            "url": "https://www.theglobeandmail.com/investing/markets/stocks/GOOG/pressreleases/8956889/etf-investors-are-rethinking-what-diversified-really-means/",
+            "time_published": "20261122T180536",
+            "authors": [
+                "Motley Fool"
+            ],
+            "summary": "ETF Investors Are Rethinking What “Diversified” Really Means",
+            "banner_image": "https://barchart-news-media-prod.aws.barchart.com/FC/e4c31046ef4ad6d60ab94cd25f048d93/%3Furl%3Dhttps%253a%252f%252fcdn.content.foolcdn.com%252fimages%252f1umn9qeh%252fproduction%252ffcf5c3c0cb45165e6282dafc75975cb184d61493-1290x860.jpg%26amp%3Bw%3D700",
+            "source": "The Globe and Mail",
+            "category_within_source": "General",
+            "source_domain": "The Globe and Mail",
+            "topics": [
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.942306"
+                },
+                {
+                    "topic": "finance",
+                    "relevance_score": "0.814506"
+                }
+            ],
+            "overall_sentiment_score": 0.103549,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "IVV",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.137950",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.708314",
+                    "ticker_sentiment_score": "0.102394",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "NVDA",
+                    "relevance_score": "0.604232",
+                    "ticker_sentiment_score": "0.148093",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.614557",
+                    "ticker_sentiment_score": "0.148803",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AMZN",
+                    "relevance_score": "0.603114",
+                    "ticker_sentiment_score": "0.115615",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Apple AirPods Pro 3 just dropped to $169.99 for Black Friday",
+            "url": "https://www.usatoday.com/story/shopping/deals/black-friday/2026/11/22/apple-airpods-pro-3-wireless-earbuds-amazon-deal/92912758007/",
+            "time_published": "20261122T165050",
+            "authors": [
+                "Rachel Cortez"
+            ],
+            "summary": "Apple AirPods Pro 3 just dropped to $169.99 for Black Friday",
+            "banner_image": "https://www.usatoday.com/gcdn/authoring/authoring-images/2026/11/22/USAT/92912882007-apple-air-pods-pro-3-wireless-earbuds-amazon-deal.png?width=660&height=372&fit=crop&format=pjpg&auto=webp",
+            "source": "USA Today",
+            "category_within_source": "General",
+            "source_domain": "USA Today",
+            "topics": [
+                {
+                    "topic": "retail_wholesale",
+                    "relevance_score": "0.826072"
+                },
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.739188"
+                }
+            ],
+            "overall_sentiment_score": 0.303679,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "CUSTOM",
+                    "relevance_score": "0.331904",
+                    "ticker_sentiment_score": "0.019938",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.543141",
+                    "ticker_sentiment_label": "Bullish"
+                },
+                {
+                    "ticker": "AMZN",
+                    "relevance_score": "0.816123",
+                    "ticker_sentiment_score": "0.401782",
+                    "ticker_sentiment_label": "Bullish"
+                }
+            ]
+        },
+        {
+            "title": "I'm Raising My Fair Value Estimate for Berkshire Hathaway Stock. Here's What I Think It's Worth.",
+            "url": "https://www.theglobeandmail.com/investing/markets/stocks/BRK-B-N/pressreleases/8956464/im-raising-my-fair-value-estimate-for-berkshire-hathaway-stock-heres-what-i-think-its-worth/",
+            "time_published": "20261122T163517",
+            "authors": [
+                "Motley Fool"
+            ],
+            "summary": "I'm Raising My Fair Value Estimate for Berkshire Hathaway Stock. Here's What I Think It's Worth.",
+            "banner_image": "https://barchart-news-media-prod.aws.barchart.com/FC/eccde092da317a4d83ad90983cd6f5c8/%3Furl%3Dhttps%253a%252f%252fcdn.content.foolcdn.com%252fimages%252f1umn9qeh%252fproduction%252f944e0431cf34787d4c109a930544ffe9cccff265-2560x1707.jpg%26amp%3Bw%3D700",
+            "source": "The Globe and Mail",
+            "category_within_source": "General",
+            "source_domain": "The Globe and Mail",
+            "topics": [
+                {
+                    "topic": "earnings",
+                    "relevance_score": "0.932338"
+                },
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.825464"
+                },
+                {
+                    "topic": "finance",
+                    "relevance_score": "0.725428"
+                },
+                {
+                    "topic": "economy_macro",
+                    "relevance_score": "0.601442"
+                }
+            ],
+            "overall_sentiment_score": 0.104376,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "BRK-A",
+                    "relevance_score": "0.317728",
+                    "ticker_sentiment_score": "0.032935",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.711275",
+                    "ticker_sentiment_score": "0.120284",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "GOOGL",
+                    "relevance_score": "0.578039",
+                    "ticker_sentiment_score": "0.117848",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "GOOG",
+                    "relevance_score": "0.564774",
+                    "ticker_sentiment_score": "0.110877",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "How much is your old Garmin worth in 2026?",
+            "url": "https://gadgetsandwearables.com/2026/11/22/garmin-watches-resale-value/",
+            "time_published": "20261122T131314",
+            "authors": [
+                "Marko Maslakovic"
+            ],
+            "summary": "How much is your old Garmin worth in 2026?",
+            "banner_image": "https://gadgetsandwearables.com/wp-content/uploads/26/11/Garmin-Fenix-5-1024x576.jpg",
+            "source": "Gadgets & Wearables",
+            "category_within_source": "General",
+            "source_domain": "Gadgets & Wearables",
+            "topics": [
+                {
+                    "topic": "retail_wholesale",
+                    "relevance_score": "0.745373"
+                },
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.817805"
+                }
+            ],
+            "overall_sentiment_score": 0.000458,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "GRMN",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.146546",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.604407",
+                    "ticker_sentiment_score": "-0.108978",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Garmin, Apple and Oura lead very different accuracy tests",
+            "url": "https://gadgetsandwearables.com/2026/11/21/wearable-brands-accuracy-ranking/",
+            "time_published": "20261122T131314",
+            "authors": [
+                "Marko Maslakovic"
+            ],
+            "summary": "Garmin, Apple and Oura lead very different accuracy tests",
+            "banner_image": "https://gadgetsandwearables.com/wp-content/uploads/2026/11/Wearable-accuracy-rankings-November-2026-1024x576.jpg",
+            "source": "Gadgets & Wearables",
+            "category_within_source": "General",
+            "source_domain": "Gadgets & Wearables",
+            "topics": [
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.945393"
+                }
+            ],
+            "overall_sentiment_score": 0.258405,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "GRMN",
+                    "relevance_score": "0.912257",
+                    "ticker_sentiment_score": "0.287533",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.841876",
+                    "ticker_sentiment_score": "0.206976",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "iShares MSCI Japan ETF Tokenized bStocks price today, EWJB to USD live price, marketcap and chart",
+            "url": "https://coinmarketcap.com/currencies/ishares-msci-japan-etf-tokenized-bstocks/",
+            "time_published": "20261122T121711",
+            "authors": [],
+            "summary": "iShares MSCI Japan ETF Tokenized bStocks price today, EWJB to USD live price, marketcap and chart",
+            "banner_image": "https://s2.coinmarketcap.com/static/img/coins/64x64/42863.png",
+            "source": "CoinMarketCap",
+            "category_within_source": "General",
+            "source_domain": "CoinMarketCap",
+            "topics": [
+                {
+                    "topic": "blockchain",
+                    "relevance_score": "0.900960"
+                },
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.823609"
+                }
+            ],
+            "overall_sentiment_score": 0.277875,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "EWJ",
+                    "relevance_score": "0.844901",
+                    "ticker_sentiment_score": "0.103467",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.600838",
+                    "ticker_sentiment_score": "0.339978",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.606330",
+                    "ticker_sentiment_score": "0.316456",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Roman DBDR Acquisition Corp. II (DRDB) Seasonal returns chart",
+            "url": "https://uk.finance.yahoo.com/quote/DRDB/seasonality/",
+            "time_published": "20261122T114731",
+            "authors": [],
+            "summary": "Roman DBDR Acquisition Corp. II (DRDB) Seasonal returns chart",
+            "banner_image": null,
+            "source": "Yahoo Finance UK",
+            "category_within_source": "General",
+            "source_domain": "Yahoo Finance UK",
+            "topics": [
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.908950"
+                }
+            ],
+            "overall_sentiment_score": 0.041216,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "DRDB",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.004263",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "NVDA",
+                    "relevance_score": "0.632208",
+                    "ticker_sentiment_score": "0.010922",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "TSLA",
+                    "relevance_score": "0.640300",
+                    "ticker_sentiment_score": "0.037364",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.628959",
+                    "ticker_sentiment_score": "0.044928",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.609422",
+                    "ticker_sentiment_score": "0.044840",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Quest Diagnostics Sees Hospital Deal Growth as 2027 Medicare Cuts Loom",
+            "url": "https://www.tradingview.com/news/marketbeat:8247bd0bf094b:0-quest-diagnostics-sees-hospital-deal-growth-as-2027-medicare-cuts-loom/",
+            "time_published": "20261122T114358",
+            "authors": [],
+            "summary": "Quest Diagnostics Sees Hospital Deal Growth as 2027 Medicare Cuts Loom",
+            "banner_image": "https://s3.tradingview.com/news/image/marketbeat:8247bd0bf094b-6e634b263530c7377a955f9cf2ccc57b-resized.webp",
+            "source": "TradingView",
+            "category_within_source": "General",
+            "source_domain": "TradingView",
+            "topics": [
+                {
+                    "topic": "life_sciences",
+                    "relevance_score": "0.930331"
+                },
+                {
+                    "topic": "mergers_and_acquisitions",
+                    "relevance_score": "0.817927"
+                },
+                {
+                    "topic": "earnings",
+                    "relevance_score": "0.701391"
+                },
+                {
+                    "topic": "economy_fiscal",
+                    "relevance_score": "0.607278"
+                }
+            ],
+            "overall_sentiment_score": 0.199834,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "DGX",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.217028",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.695132",
+                    "ticker_sentiment_score": "0.234025",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "UNH",
+                    "relevance_score": "0.608335",
+                    "ticker_sentiment_score": "0.117107",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Berkshire's $358 Billion Portfolio Now Leans on AI: Three Holdings Make Up 41.6%",
+            "url": "https://finance.biggo.com/news/9ae381b4-212e-4ded-81ce-58e048566417",
+            "time_published": "20261122T113517",
+            "authors": [],
+            "summary": "Berkshire's $358 Billion Portfolio Now Leans on AI: Three Holdings Make Up 41.6%",
+            "banner_image": "https://img.biggo.com/Up-GVGxp3yzuZmlxkHOGHV5yWqAssaSEONuYerRZ1cs/fit/1720/0/sm/0/aHR0cHM6Ly9pbWcuYmdvLm9uZS9uZXdzLWltYWdlL2FpX2dlbmVyYXRlZC8yMDI2LTExLzlhZTM4MWI0LTIxMmUtNGRlZC04MWNlLTU4ZTA0ODU2NjQxN18xNzk1MzQ3NTExX2RlZmF1bHQuanBn.webp",
+            "source": "BigGo Finance",
+            "category_within_source": "General",
+            "source_domain": "BigGo Finance",
+            "topics": [
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.934503"
+                },
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.813165"
+                },
+                {
+                    "topic": "earnings",
+                    "relevance_score": "0.726746"
+                }
+            ],
+            "overall_sentiment_score": 0.264154,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "BRK-A",
+                    "relevance_score": "0.328111",
+                    "ticker_sentiment_score": "0.042776",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.945160",
+                    "ticker_sentiment_score": "0.319678",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "GOOGL",
+                    "relevance_score": "0.812250",
+                    "ticker_sentiment_score": "0.305279",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "GOOG",
+                    "relevance_score": "0.809284",
+                    "ticker_sentiment_score": "0.346399",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "KO",
+                    "relevance_score": "0.723250",
+                    "ticker_sentiment_score": "0.256970",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "The 2 ETFs I'd Buy Today: 1 for Growth, 1 for Dividends",
+            "url": "https://www.theglobeandmail.com/investing/markets/markets-news/motley/8954672/the-2-etfs-i-d-buy-today-1-for-growth-1-for-dividends/",
+            "time_published": "20261122T094541",
+            "authors": [
+                "Motley Fool"
+            ],
+            "summary": "The 2 ETFs I'd Buy Today: 1 for Growth, 1 for Dividends",
+            "banner_image": "https://barchart-news-media-prod.aws.barchart.com/FC/cab92f0a8743182a7442ca2cc9781ec5/%3Furl%3Dhttps%253a%252f%252fcdn.content.foolcdn.com%252fimages%252f1umn9qeh%252fproduction%252fed0eb781bac0786e7946090349608d8cd2bb943c-2122x1413.jpg%26amp%3Bw%3D700",
+            "source": "The Globe and Mail",
+            "category_within_source": "General",
+            "source_domain": "The Globe and Mail",
+            "topics": [
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.925744"
+                },
+                {
+                    "topic": "finance",
+                    "relevance_score": "0.843087"
+                }
+            ],
+            "overall_sentiment_score": 0.195021,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "REGS",
+                    "relevance_score": "0.320269",
+                    "ticker_sentiment_score": "0.012183",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "NVDA",
+                    "relevance_score": "0.731124",
+                    "ticker_sentiment_score": "0.328221",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.670698",
+                    "ticker_sentiment_score": "0.210378",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.623200",
+                    "ticker_sentiment_score": "0.217329",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "First Trust Advisors LP Acquires 133,664 Shares of Visa Inc. $V",
+            "url": "https://www.marketbeat.com/instant-alerts/filing-first-trust-advisors-lp-acquires-133664-shares-of-visa-inc-v-2026-11-22/",
+            "time_published": "20261122T092000",
+            "authors": [
+                "MarketBeat"
+            ],
+            "summary": "First Trust Advisors LP Acquires 133,664 Shares of Visa Inc. $V",
+            "banner_image": "https://www.marketbeat.com/logos/visa-inc-logo-1200x675.png?v=20210709134004",
+            "source": "MarketBeat",
+            "category_within_source": "General",
+            "source_domain": "MarketBeat",
+            "topics": [
+                {
+                    "topic": "earnings",
+                    "relevance_score": "0.917308"
+                },
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.817427"
+                },
+                {
+                    "topic": "finance",
+                    "relevance_score": "0.707025"
+                },
+                {
+                    "topic": "economy_macro",
+                    "relevance_score": "0.632044"
+                }
+            ],
+            "overall_sentiment_score": 0.123217,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "V",
+                    "relevance_score": "0.997405",
+                    "ticker_sentiment_score": "0.313336",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "MA",
+                    "relevance_score": "0.681074",
+                    "ticker_sentiment_score": "0.125810",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "JPM",
+                    "relevance_score": "0.599855",
+                    "ticker_sentiment_score": "0.006253",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.571464",
+                    "ticker_sentiment_score": "0.119910",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "MS",
+                    "relevance_score": "0.549440",
+                    "ticker_sentiment_score": "0.040075",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Key facts: Anthropic IPO Raises $81.3B; Ratings Issued; Shares Slip",
+            "url": "https://www.tradingview.com/news/tradingview:39f1c02deb048:0-key-facts-anthropic-ipo-raises-81-3b-ratings-issued-shares-slip/",
+            "time_published": "20261122T080246",
+            "authors": [],
+            "summary": "Key facts: Anthropic IPO Raises $81.3B; Ratings Issued; Shares Slip",
+            "banner_image": "https://s3.tradingview.com/news/logo/tradingview--theme-light.svg",
+            "source": "TradingView",
+            "category_within_source": "General",
+            "source_domain": "TradingView",
+            "topics": [
+                {
+                    "topic": "ipo",
+                    "relevance_score": "0.922003"
+                },
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.840734"
+                },
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.705207"
+                }
+            ],
+            "overall_sentiment_score": -0.110378,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "ANT",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.122860",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.721655",
+                    "ticker_sentiment_score": "-0.268465",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                }
+            ]
+        },
+        {
+            "title": "Analysts Offer Insights on Technology Companies: Palo Alto Networks (PANW) and Apple (AAPL)",
+            "url": "https://www.theglobeandmail.com/investing/markets/stocks/AAPL/pressreleases/8947314/analysts-offer-insights-on-technology-companies-palo-alto-networks-panw-and-apple-aapl/",
+            "time_published": "20261122T074108",
+            "authors": [
+                "Tipranks"
+            ],
+            "summary": "Analysts Offer Insights on Technology Companies: Palo Alto Networks (PANW) and Apple (AAPL)",
+            "banner_image": null,
+            "source": "The Globe and Mail",
+            "category_within_source": "General",
+            "source_domain": "The Globe and Mail",
+            "topics": [
+                {
+                    "topic": "technology",
+                    "relevance_score": "1.000000"
+                },
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.939341"
+                },
+                {
+                    "topic": "earnings",
+                    "relevance_score": "0.812003"
+                },
+                {
+                    "topic": "ipo",
+                    "relevance_score": "0.617300"
+                }
+            ],
+            "overall_sentiment_score": 0.22699,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "TENB",
+                    "relevance_score": "0.343116",
+                    "ticker_sentiment_score": "0.000243",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "PANW",
+                    "relevance_score": "0.947842",
+                    "ticker_sentiment_score": "0.543339",
+                    "ticker_sentiment_label": "Bullish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.731074",
+                    "ticker_sentiment_score": "0.111901",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "The 2 ETFs I'd Buy Today: 1 for Growth, 1 for Dividends",
+            "url": "https://www.theglobeandmail.com/investing/markets/stocks/AAPL/pressreleases/8954672/the-2-etfs-id-buy-today-1-for-growth-1-for-dividends/",
+            "time_published": "20261122T064525",
+            "authors": [
+                "Motley Fool"
+            ],
+            "summary": "The 2 ETFs I'd Buy Today: 1 for Growth, 1 for Dividends",
+            "banner_image": "https://barchart-news-media-prod.aws.barchart.com/FC/cab92f0a8743182a7442ca2cc9781ec5/%3Furl%3Dhttps%253a%252f%252fcdn.content.foolcdn.com%252fimages%252f1umn9qeh%252fproduction%252fed0eb781bac0786e7946090349608d8cd2bb943c-2122x1413.jpg%26amp%3Bw%3D700",
+            "source": "The Globe and Mail",
+            "category_within_source": "General",
+            "source_domain": "The Globe and Mail",
+            "topics": [
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "1.000000"
+                }
+            ],
+            "overall_sentiment_score": 0.347419,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "SCHD",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.341184",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "NVDA",
+                    "relevance_score": "0.626664",
+                    "ticker_sentiment_score": "0.305420",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.602873",
+                    "ticker_sentiment_score": "0.345554",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.645080",
+                    "ticker_sentiment_score": "0.332433",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Apple AI Agent Job Listing: 3 Rivals, Late 2027 Window",
+            "url": "https://shattered.io/apple-ai-agent-job-listing-1-role-3-rivals-0-launch-dates/",
+            "time_published": "20261122T055050",
+            "authors": [
+                "Marcus Bell"
+            ],
+            "summary": "Apple AI Agent Job Listing: 3 Rivals, Late 2027 Window",
+            "banner_image": "https://shattered.io/wp-content/uploads/2026/11/apple-ai-agent-job-listing-1-role-3-rivals-0-launch-dates-img13-1024x576.webp",
+            "source": "shattered.io",
+            "category_within_source": "General",
+            "source_domain": "shattered.io",
+            "topics": [
+                {
+                    "topic": "technology",
+                    "relevance_score": "1.000000"
+                },
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.628552"
+                }
+            ],
+            "overall_sentiment_score": 0.090015,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "CUSTOM",
+                    "relevance_score": "0.313314",
+                    "ticker_sentiment_score": "0.023177",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.958643",
+                    "ticker_sentiment_score": "0.293862",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "META",
+                    "relevance_score": "0.708739",
+                    "ticker_sentiment_score": "0.071969",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.602389",
+                    "ticker_sentiment_score": "0.055065",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "GOOGL",
+                    "relevance_score": "0.586063",
+                    "ticker_sentiment_score": "0.066100",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Analysts Offer Insights on Technology Companies: Palo Alto Networks (PANW) and Apple (AAPL)",
+            "url": "https://www.theglobeandmail.com/investing/markets/stocks/PANW/pressreleases/8947314/analysts-offer-insights-on-technology-companies-palo-alto-networks-panw-and-apple-aapl/",
+            "time_published": "20261122T052406",
+            "authors": [],
+            "summary": "Analysts Offer Insights on Technology Companies: Palo Alto Networks (PANW) and Apple (AAPL)",
+            "banner_image": null,
+            "source": "The Globe and Mail",
+            "category_within_source": "General",
+            "source_domain": "The Globe and Mail",
+            "topics": [
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "1.000000"
+                },
+                {
+                    "topic": "technology",
+                    "relevance_score": "1.000000"
+                },
+                {
+                    "topic": "earnings",
+                    "relevance_score": "0.600008"
+                }
+            ],
+            "overall_sentiment_score": 0.30071,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "PANW",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.510157",
+                    "ticker_sentiment_label": "Bullish"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.938842",
+                    "ticker_sentiment_score": "0.101162",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "New York Times Company (The) (NYT) Stock Forecasts",
+            "url": "https://ca.finance.yahoo.com/research/reports/ARGUS_3270_AnalystReport_1794942482000",
+            "time_published": "20261122T050305",
+            "authors": [],
+            "summary": "New York Times Company (The) (NYT) Stock Forecasts",
+            "banner_image": "https://s.yimg.com/uc/fin/img/20/04/cdae35e.png",
+            "source": "Yahoo! Finance Canada",
+            "category_within_source": "General",
+            "source_domain": "Yahoo! Finance Canada",
+            "topics": [
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.900906"
+                },
+                {
+                    "topic": "earnings",
+                    "relevance_score": "0.834429"
+                },
+                {
+                    "topic": "finance",
+                    "relevance_score": "0.715191"
+                }
+            ],
+            "overall_sentiment_score": 0.152734,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "NYT",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "0.282204",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "NTRS",
+                    "relevance_score": "0.622309",
+                    "ticker_sentiment_score": "0.135028",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "NWS",
+                    "relevance_score": "0.644471",
+                    "ticker_sentiment_score": "0.104905",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.550741",
+                    "ticker_sentiment_score": "0.122179",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Key facts: Alphabet raises AI capex; Search slows; FCF turns negative",
+            "url": "https://www.tradingview.com/news/tradingview:ad9989668767f:0-key-facts-alphabet-raises-ai-capex-search-slows-fcf-turns-negative/",
+            "time_published": "20261122T030912",
+            "authors": [],
+            "summary": "Key facts: Alphabet raises AI capex; Search slows; FCF turns negative",
+            "banner_image": null,
+            "source": "TradingView",
+            "category_within_source": "General",
+            "source_domain": "TradingView",
+            "topics": [
+                {
+                    "topic": "earnings",
+                    "relevance_score": "0.949505"
+                },
+                {
+                    "topic": "technology",
+                    "relevance_score": "0.824123"
+                },
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.647657"
+                },
+                {
+                    "topic": "economy_fiscal",
+                    "relevance_score": "0.644729"
+                }
+            ],
+            "overall_sentiment_score": 0.060374,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "GOOG",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "-0.112794",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "GOOGL",
+                    "relevance_score": "0.917107",
+                    "ticker_sentiment_score": "0.138660",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "META",
+                    "relevance_score": "0.612660",
+                    "ticker_sentiment_score": "0.126377",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.615654",
+                    "ticker_sentiment_score": "0.114203",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Symmetry Panoramic Sector Momentum ETF (SMOM) Seasonal returns chart",
+            "url": "https://uk.finance.yahoo.com/quote/SMOM/seasonality/",
+            "time_published": "20261122T024621",
+            "authors": [],
+            "summary": "Symmetry Panoramic Sector Momentum ETF (SMOM) Seasonal returns chart",
+            "banner_image": null,
+            "source": "Yahoo Finance UK",
+            "category_within_source": "General",
+            "source_domain": "Yahoo Finance UK",
+            "topics": [
+                {
+                    "topic": "financial_markets",
+                    "relevance_score": "0.901392"
+                },
+                {
+                    "topic": "finance",
+                    "relevance_score": "0.739646"
+                }
+            ],
+            "overall_sentiment_score": -0.067504,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "SMOM",
+                    "relevance_score": "1.000000",
+                    "ticker_sentiment_score": "-0.302268",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                },
+                {
+                    "ticker": "NVDA",
+                    "relevance_score": "0.619197",
+                    "ticker_sentiment_score": "0.026013",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "TSLA",
+                    "relevance_score": "0.625705",
+                    "ticker_sentiment_score": "0.006808",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AAPL",
+                    "relevance_score": "0.644715",
+                    "ticker_sentiment_score": "0.013922",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.648070",
+                    "ticker_sentiment_score": "0.035969",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        }
+    ]
+}

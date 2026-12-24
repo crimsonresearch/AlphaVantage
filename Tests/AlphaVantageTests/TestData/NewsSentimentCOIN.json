@@ -1,0 +1,2249 @@
+{
+    "items": "30",
+    "sentiment_score_definition": "x <= -0.35: Bearish; -0.35 < x <= -0.15: Somewhat-Bearish; -0.15 < x < 0.15: Neutral; 0.15 <= x < 0.35: Somewhat_Bullish; x >= 0.35: Bullish",
+    "relevance_score_definition": "0 < x <= 1, with a higher score indicating higher relevance.",
+    "feed": [
+        {
+            "title": "Morning Minute: Crypto Hits Extreme Fear as Bitcoin Plunges",
+            "url": "https://decrypt.co/383301/morning-minute-crypto-hits-extreme-fear-as-bitcoin-plunges",
+            "time_published": "20261116T132317",
+            "authors": [
+                "Tyler Warner"
+            ],
+            "summary": "Morning Minute: Crypto Hits Extreme Fear as Bitcoin Plunges",
+            "banner_image": "https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png?1696501400",
+            "source": "Decrypt.co",
+            "category_within_source": "n/a",
+            "source_domain": "decrypt.co",
+            "topics": [
+                {
+                    "topic": "Technology",
+                    "relevance_score": "0.25"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "0.25"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.310843"
+                },
+                {
+                    "topic": "Economy - Monetary",
+                    "relevance_score": "0.576289"
+                },
+                {
+                    "topic": "IPO",
+                    "relevance_score": "0.310843"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.744043"
+                },
+                {
+                    "topic": "Manufacturing",
+                    "relevance_score": "0.25"
+                },
+                {
+                    "topic": "Earnings",
+                    "relevance_score": "0.360215"
+                },
+                {
+                    "topic": "Real Estate & Construction",
+                    "relevance_score": "0.25"
+                }
+            ],
+            "overall_sentiment_score": -0.114798,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "APG",
+                    "relevance_score": "0.038655",
+                    "ticker_sentiment_score": "-0.000982",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.038655",
+                    "ticker_sentiment_score": "-0.087297",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "NVDA",
+                    "relevance_score": "0.115602",
+                    "ticker_sentiment_score": "0.008057",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "MA",
+                    "relevance_score": "0.038655",
+                    "ticker_sentiment_score": "-0.000982",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.038655",
+                    "ticker_sentiment_score": "-0.000982",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.038655",
+                    "ticker_sentiment_score": "-0.087297",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.372077",
+                    "ticker_sentiment_score": "-0.09195",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:ETH",
+                    "relevance_score": "0.265584",
+                    "ticker_sentiment_score": "-0.01814",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:DOGE",
+                    "relevance_score": "0.038655",
+                    "ticker_sentiment_score": "-0.071051",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:ZEC",
+                    "relevance_score": "0.077218",
+                    "ticker_sentiment_score": "-0.013331",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "A New Blockchain Payments Survey Shows Stablecoins Going Mainstream. Here's How to Buy Into the Stablecoin Investment Trend.",
+            "url": "https://www.fool.com/investing/2026/11/12/survey-shows-stablecoins-going-mainstream/",
+            "time_published": "20261112T201300",
+            "authors": [
+                "Anders Bylund"
+            ],
+            "summary": "A New Blockchain Payments Survey Shows Stablecoins Going Mainstream. Here's How to Buy Into the Stablecoin Investment Trend.",
+            "banner_image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fg.foolcdn.com%2Feditorial%2Fimages%2F892050%2Fcryptocurrency-graph-getty-images.jpg&w=3840&op=resize",
+            "source": "Motley Fool",
+            "category_within_source": "n/a",
+            "source_domain": "www.fool.com",
+            "topics": [
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.999326"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.214378"
+                }
+            ],
+            "overall_sentiment_score": 0.165601,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "BNXYF",
+                    "relevance_score": "0.051003",
+                    "ticker_sentiment_score": "0.059971",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.051003",
+                    "ticker_sentiment_score": "0.218477",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "CRCL",
+                    "relevance_score": "0.051003",
+                    "ticker_sentiment_score": "0.218477",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "MA",
+                    "relevance_score": "0.051003",
+                    "ticker_sentiment_score": "0.127882",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "V",
+                    "relevance_score": "0.051003",
+                    "ticker_sentiment_score": "0.127882",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.051003",
+                    "ticker_sentiment_score": "0.017026",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.051003",
+                    "ticker_sentiment_score": "0.127882",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:DOGE",
+                    "relevance_score": "0.101797",
+                    "ticker_sentiment_score": "0.117823",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:ETH",
+                    "relevance_score": "0.051003",
+                    "ticker_sentiment_score": "0.171395",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Crypto Market Rally Bets Fade as Stablecoin Supply Falls $14.2 Billion",
+            "url": "https://cointelegraph.com/markets/stablecoin-supply-drops-worst-slump-since-mid-2022",
+            "time_published": "20261112T113850",
+            "authors": [
+                "William Suberg"
+            ],
+            "summary": "Crypto Market Rally Bets Fade as Stablecoin Supply Falls $14.2 Billion",
+            "banner_image": "https://s3-images.ctmedia.io/media/content/2026/11/01M77NM5P7WSH278CQ2BZTXP57/pasted-image-3103.png",
+            "source": "Cointelegraph",
+            "category_within_source": "n/a",
+            "source_domain": "cointelegraph.com",
+            "topics": [
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.769861"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.108179"
+                }
+            ],
+            "overall_sentiment_score": -0.315287,
+            "overall_sentiment_label": "Somewhat-Bearish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.244109",
+                    "ticker_sentiment_score": "-0.344015",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.244109",
+                    "ticker_sentiment_score": "-0.3714",
+                    "ticker_sentiment_label": "Bearish"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.648995",
+                    "ticker_sentiment_score": "-0.629331",
+                    "ticker_sentiment_label": "Bearish"
+                },
+                {
+                    "ticker": "CRYPTO:USDT",
+                    "relevance_score": "0.359014",
+                    "ticker_sentiment_score": "-0.414543",
+                    "ticker_sentiment_label": "Bearish"
+                }
+            ]
+        },
+        {
+            "title": "Stablecoin Drain, ETF Outflows Leave Bitcoin 'Running on Empty'",
+            "url": "https://decrypt.co/383094/stablecoin-drain-etf-outflows-bitcoin-running-empty",
+            "time_published": "20261111T214603",
+            "authors": [
+                "Decrypt Staff"
+            ],
+            "summary": "Stablecoin Drain, ETF Outflows Leave Bitcoin 'Running on Empty'",
+            "banner_image": "https://img.decrypt.co/insecure/rs:fit:3840:0:0:0/plain/https://imagedelivery.net/YN1-rdnufJQJCgu3i1CbVw/7noew4vKdmY7PxNoK_tpefotkF4eAYaWG2BQ0ge3Mo0/public@webp",
+            "source": "Decrypt.co",
+            "category_within_source": "n/a",
+            "source_domain": "decrypt.co",
+            "topics": [
+                {
+                    "topic": "Economy - Monetary",
+                    "relevance_score": "0.158519"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.108179"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.890401"
+                }
+            ],
+            "overall_sentiment_score": 0.04736,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "GS",
+                    "relevance_score": "0.110462",
+                    "ticker_sentiment_score": "0.083225",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.110462",
+                    "ticker_sentiment_score": "-0.087628",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "C",
+                    "relevance_score": "0.110462",
+                    "ticker_sentiment_score": "0.083225",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.110462",
+                    "ticker_sentiment_score": "0.1583",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.595343",
+                    "ticker_sentiment_score": "-0.111046",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "PNC Financial's Arm Broadens Digital Push With Stablecoin Payments",
+            "url": "https://www.zacks.com/stock/news/3027927/pnc-financials-arm-broadens-digital-push-with-stablecoin-payments",
+            "time_published": "20261111T164500",
+            "authors": [
+                "Zacks Equity Research"
+            ],
+            "summary": "PNC Financial's Arm Broadens Digital Push With Stablecoin Payments",
+            "banner_image": "https://staticx-tuner.zacks.com/images/articles/main/8e/1775.jpg",
+            "source": "Zacks Commentary",
+            "category_within_source": "n/a",
+            "source_domain": "www.zacks.com",
+            "topics": [
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.266143"
+                },
+                {
+                    "topic": "Earnings",
+                    "relevance_score": "0.684621"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.998626"
+                }
+            ],
+            "overall_sentiment_score": 0.398453,
+            "overall_sentiment_label": "Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "PNC",
+                    "relevance_score": "0.699089",
+                    "ticker_sentiment_score": "0.589661",
+                    "ticker_sentiment_label": "Bullish"
+                },
+                {
+                    "ticker": "WFC",
+                    "relevance_score": "0.19231",
+                    "ticker_sentiment_score": "0.26772",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.284972",
+                    "ticker_sentiment_score": "0.162301",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.096866",
+                    "ticker_sentiment_score": "0.044128",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.096866",
+                    "ticker_sentiment_score": "0.0",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:ETH",
+                    "relevance_score": "0.048523",
+                    "ticker_sentiment_score": "0.0",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Exodus  ( EXOD )  Q3 2026 Earnings Call Transcript",
+            "url": "https://www.fool.com/earnings/call-transcripts/2026/11/10/exodus-exod-q3-2026-earnings-call-transcript/",
+            "time_published": "20261110T144029",
+            "authors": [
+                "Motley Fool Transcribing"
+            ],
+            "summary": "Exodus  ( EXOD )  Q3 2026 Earnings Call Transcript",
+            "banner_image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2Fa2a40ac227551191f40e319646e58c421fd8b8c0-400x427.png&w=3840&op=resize",
+            "source": "Motley Fool",
+            "category_within_source": "n/a",
+            "source_domain": "www.fool.com",
+            "topics": [
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.999186"
+                },
+                {
+                    "topic": "Earnings",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Mergers & Acquisitions",
+                    "relevance_score": "0.161647"
+                },
+                {
+                    "topic": "Real Estate & Construction",
+                    "relevance_score": "0.5"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "0.5"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "1.0"
+                }
+            ],
+            "overall_sentiment_score": 0.248123,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "APG",
+                    "relevance_score": "0.00589",
+                    "ticker_sentiment_score": "0.03757",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "EXOD",
+                    "relevance_score": "0.011779",
+                    "ticker_sentiment_score": "0.069049",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "MA",
+                    "relevance_score": "0.017668",
+                    "ticker_sentiment_score": "0.116049",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "DASH",
+                    "relevance_score": "0.011779",
+                    "ticker_sentiment_score": "0.045654",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "IUSDF",
+                    "relevance_score": "0.00589",
+                    "ticker_sentiment_score": "0.253033",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.00589",
+                    "ticker_sentiment_score": "0.138112",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.017668",
+                    "ticker_sentiment_score": "0.062453",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.00589",
+                    "ticker_sentiment_score": "0.103324",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:ETH",
+                    "relevance_score": "0.00589",
+                    "ticker_sentiment_score": "0.066498",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "PNC Brings USDC Payments to Institutional Banking Clients",
+            "url": "https://cointelegraph.com/news/pnc-bank-launches-usdc-payment-pilot-coinbase",
+            "time_published": "20261109T174835",
+            "authors": [
+                "Nate Kostar"
+            ],
+            "summary": "PNC Brings USDC Payments to Institutional Banking Clients",
+            "banner_image": "https://s3-images.ctmedia.io/media/article-covers/2026/11/01M70HRDZHPXXKF87Y3Z5B9631/hi-a-list-of-most-prominent-fiat-backed-stablecoins-uk-2.png",
+            "source": "Cointelegraph",
+            "category_within_source": "n/a",
+            "source_domain": "cointelegraph.com",
+            "topics": [
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.769861"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                }
+            ],
+            "overall_sentiment_score": 0.178819,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "C",
+                    "relevance_score": "0.28387",
+                    "ticker_sentiment_score": "0.136902",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.532941",
+                    "ticker_sentiment_score": "0.271401",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.144275",
+                    "ticker_sentiment_score": "0.156516",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.28387",
+                    "ticker_sentiment_score": "0.181469",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "CRYPTO:ETH",
+                    "relevance_score": "0.28387",
+                    "ticker_sentiment_score": "0.156414",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "CRYPTO:USDT",
+                    "relevance_score": "0.144275",
+                    "ticker_sentiment_score": "0.0",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Circle  ( CRCL )  Q3 2026 Earnings Call Transcript",
+            "url": "https://www.fool.com/earnings/call-transcripts/2026/11/04/circle-crcl-q3-2026-earnings-call-transcript/",
+            "time_published": "20261104T182822",
+            "authors": [
+                "Motley Fool Transcribing"
+            ],
+            "summary": "Circle  ( CRCL )  Q3 2026 Earnings Call Transcript",
+            "banner_image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fg.foolcdn.com%2Fmisc-assets%2Ffool-transcripts-logo.png&w=3840&op=resize",
+            "source": "Motley Fool",
+            "category_within_source": "n/a",
+            "source_domain": "www.fool.com",
+            "topics": [
+                {
+                    "topic": "Economy - Monetary",
+                    "relevance_score": "0.451494"
+                },
+                {
+                    "topic": "IPO",
+                    "relevance_score": "0.158519"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Earnings",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "1.0"
+                }
+            ],
+            "overall_sentiment_score": 0.241643,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "SSNLF",
+                    "relevance_score": "0.003842",
+                    "ticker_sentiment_score": "0.061217",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "STT",
+                    "relevance_score": "0.003842",
+                    "ticker_sentiment_score": "0.01664",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "C",
+                    "relevance_score": "0.003842",
+                    "ticker_sentiment_score": "0.113372",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "MA",
+                    "relevance_score": "0.003842",
+                    "ticker_sentiment_score": "0.01664",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "WFC",
+                    "relevance_score": "0.003842",
+                    "ticker_sentiment_score": "0.079049",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRCL",
+                    "relevance_score": "0.003842",
+                    "ticker_sentiment_score": "0.069709",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "VEII",
+                    "relevance_score": "0.007684",
+                    "ticker_sentiment_score": "0.07319",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "GS",
+                    "relevance_score": "0.003842",
+                    "ticker_sentiment_score": "0.0",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.015368",
+                    "ticker_sentiment_score": "0.071585",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "MGI",
+                    "relevance_score": "0.003842",
+                    "ticker_sentiment_score": "0.01664",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:EUR",
+                    "relevance_score": "0.019209",
+                    "ticker_sentiment_score": "0.094179",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.015368",
+                    "ticker_sentiment_score": "0.12483",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.003842",
+                    "ticker_sentiment_score": "0.069709",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:AAVE",
+                    "relevance_score": "0.003842",
+                    "ticker_sentiment_score": "0.01664",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:UNI",
+                    "relevance_score": "0.003842",
+                    "ticker_sentiment_score": "0.01664",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Standard Chartered Predicts the Stablecoin Market Will Hit $2 Trillion by 2030. These Are the 3 Stablecoins Investors Need to Know.",
+            "url": "https://www.fool.com/investing/2026/11/01/standard-chartered-predicts-the-stablecoin-market/",
+            "time_published": "20261101T133500",
+            "authors": [
+                "Alex Carchidi"
+            ],
+            "summary": "Standard Chartered Predicts the Stablecoin Market Will Hit $2 Trillion by 2030. These Are the 3 Stablecoins Investors Need to Know.",
+            "banner_image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fg.foolcdn.com%2Feditorial%2Fimages%2F891151%2Fstablecoin-dollar-washington.jpg&w=3840&op=resize",
+            "source": "Motley Fool",
+            "category_within_source": "n/a",
+            "source_domain": "www.fool.com",
+            "topics": [
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.983605"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.161647"
+                }
+            ],
+            "overall_sentiment_score": 0.140129,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "SCBFF",
+                    "relevance_score": "0.064449",
+                    "ticker_sentiment_score": "0.128152",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "IUSDF",
+                    "relevance_score": "0.064449",
+                    "ticker_sentiment_score": "0.19457",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "BFC",
+                    "relevance_score": "0.064449",
+                    "ticker_sentiment_score": "0.047462",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.253646",
+                    "ticker_sentiment_score": "0.298413",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "CRCL",
+                    "relevance_score": "0.128478",
+                    "ticker_sentiment_score": "0.188106",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.314017",
+                    "ticker_sentiment_score": "0.023379",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.191675",
+                    "ticker_sentiment_score": "-0.082248",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:USDT",
+                    "relevance_score": "0.191675",
+                    "ticker_sentiment_score": "-0.001613",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Strategy  ( MSTR )  Q3 2026 Earnings Call Transcript",
+            "url": "https://www.fool.com/earnings/call-transcripts/2026/10/30/strategy-mstr-q3-2026-earnings-call-transcript/",
+            "time_published": "20261030T162940",
+            "authors": [
+                "Motley Fool Transcribing"
+            ],
+            "summary": "Strategy  ( MSTR )  Q3 2026 Earnings Call Transcript",
+            "banner_image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fg.foolcdn.com%2Fmisc-assets%2Ffool-transcripts-logo.png&w=3840&op=resize",
+            "source": "Motley Fool",
+            "category_within_source": "n/a",
+            "source_domain": "www.fool.com",
+            "topics": [
+                {
+                    "topic": "Technology",
+                    "relevance_score": "0.5"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "0.5"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.9545"
+                },
+                {
+                    "topic": "Economy - Monetary",
+                    "relevance_score": "0.890401"
+                },
+                {
+                    "topic": "IPO",
+                    "relevance_score": "0.158519"
+                },
+                {
+                    "topic": "Economy - Fiscal",
+                    "relevance_score": "0.158519"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Earnings",
+                    "relevance_score": "0.994953"
+                }
+            ],
+            "overall_sentiment_score": 0.288602,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "MSTR",
+                    "relevance_score": "0.114223",
+                    "ticker_sentiment_score": "0.163115",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "SAN",
+                    "relevance_score": "0.002605",
+                    "ticker_sentiment_score": "0.209128",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "C",
+                    "relevance_score": "0.00521",
+                    "ticker_sentiment_score": "0.210151",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "SCBFF",
+                    "relevance_score": "0.002605",
+                    "ticker_sentiment_score": "0.209128",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "WFC",
+                    "relevance_score": "0.002605",
+                    "ticker_sentiment_score": "0.096832",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "MS",
+                    "relevance_score": "0.00521",
+                    "ticker_sentiment_score": "0.151135",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "BTCFF",
+                    "relevance_score": "0.023441",
+                    "ticker_sentiment_score": "0.11824",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "SCHW",
+                    "relevance_score": "0.002605",
+                    "ticker_sentiment_score": "0.096832",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "TSWCF",
+                    "relevance_score": "0.00521",
+                    "ticker_sentiment_score": "0.062184",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.007815",
+                    "ticker_sentiment_score": "0.082486",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:JPY",
+                    "relevance_score": "0.007815",
+                    "ticker_sentiment_score": "0.072494",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:EUR",
+                    "relevance_score": "0.00521",
+                    "ticker_sentiment_score": "0.070993",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.098733",
+                    "ticker_sentiment_score": "0.134989",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.598557",
+                    "ticker_sentiment_score": "0.416688",
+                    "ticker_sentiment_label": "Bullish"
+                },
+                {
+                    "ticker": "CRYPTO:ETH",
+                    "relevance_score": "0.00521",
+                    "ticker_sentiment_score": "0.126894",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:WBTC",
+                    "relevance_score": "0.002605",
+                    "ticker_sentiment_score": "0.099539",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:XCP",
+                    "relevance_score": "0.00521",
+                    "ticker_sentiment_score": "0.158557",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Coinbase  ( COIN )  Q3 2026 Earnings Call Transcript",
+            "url": "https://www.fool.com/earnings/call-transcripts/2026/10/30/coinbase-coin-q3-2026-earnings-call-transcript/",
+            "time_published": "20261030T142430",
+            "authors": [
+                "Motley Fool Transcribing"
+            ],
+            "summary": "Coinbase  ( COIN )  Q3 2026 Earnings Call Transcript",
+            "banner_image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fg.foolcdn.com%2Fmisc-assets%2Ffool-transcripts-logo.png&w=3840&op=resize",
+            "source": "Motley Fool",
+            "category_within_source": "n/a",
+            "source_domain": "www.fool.com",
+            "topics": [
+                {
+                    "topic": "Technology",
+                    "relevance_score": "0.333333"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "0.333333"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.990678"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Earnings",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Mergers & Acquisitions",
+                    "relevance_score": "0.214378"
+                },
+                {
+                    "topic": "Real Estate & Construction",
+                    "relevance_score": "0.333333"
+                }
+            ],
+            "overall_sentiment_score": 0.262199,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "APG",
+                    "relevance_score": "0.013323",
+                    "ticker_sentiment_score": "0.160386",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "CNGFF",
+                    "relevance_score": "0.006662",
+                    "ticker_sentiment_score": "0.10712",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "RSYC",
+                    "relevance_score": "0.006662",
+                    "ticker_sentiment_score": "0.114363",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.191326",
+                    "ticker_sentiment_score": "0.170246",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "NOW",
+                    "relevance_score": "0.006662",
+                    "ticker_sentiment_score": "0.123079",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.006662",
+                    "ticker_sentiment_score": "0.075256",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.165348",
+                    "ticker_sentiment_score": "0.154315",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "French Committee Backs Stablecoin Swap Tax and Crypto Exit Tax, Then Rejects the Budget",
+            "url": "https://decrypt.co/380630/france-stablecoin-swap-crypto-exit-tax",
+            "time_published": "20261010T130103",
+            "authors": [
+                "Jose Antonio Lanz"
+            ],
+            "summary": "French Committee Backs Stablecoin Swap Tax and Crypto Exit Tax, Then Rejects the Budget",
+            "banner_image": "https://img.decrypt.co/insecure/rs:fit:3840:0:0:0/plain/https://cdn.decrypt.co/wp-content/uploads/2026/10/myriad-ethereum-10-8.png@webp",
+            "source": "Decrypt.co",
+            "category_within_source": "n/a",
+            "source_domain": "decrypt.co",
+            "topics": [
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.214378"
+                },
+                {
+                    "topic": "Earnings",
+                    "relevance_score": "0.108179"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.890401"
+                }
+            ],
+            "overall_sentiment_score": 0.052496,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.060694",
+                    "ticker_sentiment_score": "-0.044109",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "AWON",
+                    "relevance_score": "0.060694",
+                    "ticker_sentiment_score": "0.097327",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:EUR",
+                    "relevance_score": "0.060694",
+                    "ticker_sentiment_score": "0.062",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.060694",
+                    "ticker_sentiment_score": "0.062",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.060694",
+                    "ticker_sentiment_score": "0.004003",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "WFC Eyes Crypto Trading Expansion: Will It Boost Digital Strategy?",
+            "url": "https://www.zacks.com/stock/news/3003929/wfc-eyes-crypto-trading-expansion-will-it-boost-digital-strategy",
+            "time_published": "20261009T145600",
+            "authors": [
+                "Zacks Equity Research"
+            ],
+            "summary": "WFC Eyes Crypto Trading Expansion: Will It Boost Digital Strategy?",
+            "banner_image": "https://staticx-tuner.zacks.com/images/articles/main/82/178354.webp",
+            "source": "Zacks Commentary",
+            "category_within_source": "n/a",
+            "source_domain": "www.zacks.com",
+            "topics": [
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.928139"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.999956"
+                }
+            ],
+            "overall_sentiment_score": 0.325662,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "C",
+                    "relevance_score": "0.187705",
+                    "ticker_sentiment_score": "0.166606",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "BNY",
+                    "relevance_score": "0.187705",
+                    "ticker_sentiment_score": "0.166606",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "WFC",
+                    "relevance_score": "0.571381",
+                    "ticker_sentiment_score": "0.283375",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.063091",
+                    "ticker_sentiment_score": "0.113063",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:GBP",
+                    "relevance_score": "0.063091",
+                    "ticker_sentiment_score": "0.090129",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.063091",
+                    "ticker_sentiment_score": "0.090129",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.125789",
+                    "ticker_sentiment_score": "0.165713",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "CRYPTO:XCP",
+                    "relevance_score": "0.063091",
+                    "ticker_sentiment_score": "-0.107253",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Capital Starting To Rotate Back To Crypto From AI: Raoul Pal",
+            "url": "https://cointelegraph.com/magazine/weaker-dollar-crypto-green-light-raoul-pal-trade-secrets",
+            "time_published": "20261006T133000",
+            "authors": [
+                "Yohan Yun"
+            ],
+            "summary": "Capital Starting To Rotate Back To Crypto From AI: Raoul Pal",
+            "banner_image": "https://s3-images.ctmedia.io/media/content/2026/10/01M460RK7ZSVBN195QPZKW1QX4/pasted-image-2751.png",
+            "source": "Cointelegraph",
+            "category_within_source": "n/a",
+            "source_domain": "cointelegraph.com",
+            "topics": [
+                {
+                    "topic": "Economy - Monetary",
+                    "relevance_score": "0.158519"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.980922"
+                },
+                {
+                    "topic": "Manufacturing",
+                    "relevance_score": "0.5"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "0.5"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.451494"
+                },
+                {
+                    "topic": "Economy - Macro",
+                    "relevance_score": "0.310843"
+                }
+            ],
+            "overall_sentiment_score": 0.188667,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "GS",
+                    "relevance_score": "0.046006",
+                    "ticker_sentiment_score": "0.068515",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "NVDA",
+                    "relevance_score": "0.046006",
+                    "ticker_sentiment_score": "0.003",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.046006",
+                    "ticker_sentiment_score": "0.060464",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.137409",
+                    "ticker_sentiment_score": "0.051725",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.227007",
+                    "ticker_sentiment_score": "0.079785",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:ETH",
+                    "relevance_score": "0.313674",
+                    "ticker_sentiment_score": "0.328913",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Capital Starting To Rotate Back To Crypto From AI: Raoul Pal",
+            "url": "https://cointelegraph.com/features/weaker-dollar-crypto-green-light-raoul-pal-trade-secrets",
+            "time_published": "20261006T133000",
+            "authors": [
+                "Yohan Yun"
+            ],
+            "summary": "Capital Starting To Rotate Back To Crypto From AI: Raoul Pal",
+            "banner_image": "https://s3-images.ctmedia.io/media/content/2026/10/01M460RK7ZSVBN195QPZKW1QX4/pasted-image-2751.png",
+            "source": "Cointelegraph",
+            "category_within_source": "n/a",
+            "source_domain": "cointelegraph.com",
+            "topics": [
+                {
+                    "topic": "Economy - Monetary",
+                    "relevance_score": "0.158519"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.980922"
+                },
+                {
+                    "topic": "Manufacturing",
+                    "relevance_score": "0.5"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "0.5"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.451494"
+                },
+                {
+                    "topic": "Economy - Macro",
+                    "relevance_score": "0.310843"
+                }
+            ],
+            "overall_sentiment_score": 0.188667,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "GS",
+                    "relevance_score": "0.046006",
+                    "ticker_sentiment_score": "0.068515",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "NVDA",
+                    "relevance_score": "0.046006",
+                    "ticker_sentiment_score": "0.003",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.046006",
+                    "ticker_sentiment_score": "0.060464",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.137409",
+                    "ticker_sentiment_score": "0.051725",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.227007",
+                    "ticker_sentiment_score": "0.079785",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:ETH",
+                    "relevance_score": "0.313674",
+                    "ticker_sentiment_score": "0.328913",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Citi Clients Can Now Take Stablecoin Payments Through Coinbase-Without Touching Crypto",
+            "url": "https://decrypt.co/379497/citi-stablecoin-payments-coinbase-without-touching-crypto",
+            "time_published": "20260928T203603",
+            "authors": [
+                "Decrypt Agent"
+            ],
+            "summary": "Citi Clients Can Now Take Stablecoin Payments Through Coinbase-Without Touching Crypto",
+            "banner_image": "https://img.decrypt.co/insecure/rs:fit:3840:0:0:0/plain/https://cdn.decrypt.co/wp-content/uploads/2026/09/myriad-ethereum-9-28.png@webp",
+            "source": "Decrypt.co",
+            "category_within_source": "n/a",
+            "source_domain": "decrypt.co",
+            "topics": [
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.769861"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.108179"
+                }
+            ],
+            "overall_sentiment_score": 0.094707,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.758293",
+                    "ticker_sentiment_score": "0.153588",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "C",
+                    "relevance_score": "0.535653",
+                    "ticker_sentiment_score": "0.164822",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.116348",
+                    "ticker_sentiment_score": "0.0",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.230235",
+                    "ticker_sentiment_score": "0.131123",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:ETH",
+                    "relevance_score": "0.116348",
+                    "ticker_sentiment_score": "0.044548",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "BlackRock: AI Agents Could Drive Crypto's Next Demand Wave",
+            "url": "https://decrypt.co/379070/blackrock-ai-agents-crypto-next-demand-wave",
+            "time_published": "20260923T154146",
+            "authors": [
+                "Jose Antonio Lanz"
+            ],
+            "summary": "BlackRock: AI Agents Could Drive Crypto's Next Demand Wave",
+            "banner_image": "https://img.decrypt.co/insecure/rs:fit:3840:0:0:0/plain/https://cdn.decrypt.co/wp-content/uploads/2026/09/myriad-nvidia-low-9-22.png@webp",
+            "source": "Decrypt.co",
+            "category_within_source": "n/a",
+            "source_domain": "decrypt.co",
+            "topics": [
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.538269"
+                },
+                {
+                    "topic": "Real Estate & Construction",
+                    "relevance_score": "0.333333"
+                },
+                {
+                    "topic": "Technology",
+                    "relevance_score": "0.333333"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "0.333333"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.972193"
+                }
+            ],
+            "overall_sentiment_score": 0.097534,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "APG",
+                    "relevance_score": "0.100518",
+                    "ticker_sentiment_score": "0.001075",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "MSFT",
+                    "relevance_score": "0.050359",
+                    "ticker_sentiment_score": "-0.187974",
+                    "ticker_sentiment_label": "Somewhat-Bearish"
+                },
+                {
+                    "ticker": "GOOG",
+                    "relevance_score": "0.050359",
+                    "ticker_sentiment_score": "-0.010979",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.150278",
+                    "ticker_sentiment_score": "-0.027285",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.050359",
+                    "ticker_sentiment_score": "0.178289",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.050359",
+                    "ticker_sentiment_score": "0.178289",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "CRYPTO:ETH",
+                    "relevance_score": "0.050359",
+                    "ticker_sentiment_score": "-0.010979",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "1 Popular Cryptocurrency ARK Invest Expects to Surge by 1,480%",
+            "url": "https://www.fool.com/investing/2026/09/04/x-popular-cryptocurrency-ark-invest-expects-to-sur/",
+            "time_published": "20260904T173000",
+            "authors": [
+                "Leo Sun"
+            ],
+            "summary": "1 Popular Cryptocurrency ARK Invest Expects to Surge by 1,480%",
+            "banner_image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fg.foolcdn.com%2Feditorial%2Fimages%2F886363%2Fbitcoin-chart.jpg&w=3840&op=resize",
+            "source": "Motley Fool",
+            "category_within_source": "n/a",
+            "source_domain": "www.fool.com",
+            "topics": [
+                {
+                    "topic": "Economy - Monetary",
+                    "relevance_score": "0.576289"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.858979"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.890401"
+                }
+            ],
+            "overall_sentiment_score": 0.241927,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.056407",
+                    "ticker_sentiment_score": "0.213989",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "FOREX:EUR",
+                    "relevance_score": "0.056407",
+                    "ticker_sentiment_score": "0.105012",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.168099",
+                    "ticker_sentiment_score": "0.120859",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.880435",
+                    "ticker_sentiment_score": "0.40642",
+                    "ticker_sentiment_label": "Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Coinbase CEO Brian Armstrong Says Bitcoin Could Soar as High as $400,000 By 2030. Here's Why That's Going to Happen.",
+            "url": "https://www.fool.com/investing/2026/08/28/coinbase-ceo-brian-armstrong-says-bitcoin-could-so/",
+            "time_published": "20260828T191000",
+            "authors": [
+                "Leo Sun"
+            ],
+            "summary": "Coinbase CEO Brian Armstrong Says Bitcoin Could Soar as High as $400,000 By 2030. Here's Why That's Going to Happen.",
+            "banner_image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fg.foolcdn.com%2Feditorial%2Fimages%2F884978%2Fbitcoin-tokens.jpg&w=3840&op=resize",
+            "source": "Motley Fool",
+            "category_within_source": "n/a",
+            "source_domain": "www.fool.com",
+            "topics": [
+                {
+                    "topic": "Economy - Monetary",
+                    "relevance_score": "0.451494"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.538269"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.451494"
+                }
+            ],
+            "overall_sentiment_score": 0.155535,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.091509",
+                    "ticker_sentiment_score": "0.080002",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.091509",
+                    "ticker_sentiment_score": "0.065824",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.642187",
+                    "ticker_sentiment_score": "0.193879",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Bitcoin Hits Highest Price Since June as $3 Billion in Shorts Liquidated",
+            "url": "https://decrypt.co/376085/bitcoin-price-high-june-3-billion-shorts-liquidated",
+            "time_published": "20260820T160404",
+            "authors": [
+                "Jose Antonio Lanz"
+            ],
+            "summary": "Bitcoin Hits Highest Price Since June as $3 Billion in Shorts Liquidated",
+            "banner_image": "https://img.decrypt.co/insecure/rs:fit:3840:0:0:0/plain/https://cdn.decrypt.co/wp-content/uploads/2026/08/Captura-de-pantalla-2026-08-19-183435.png@webp",
+            "source": "Decrypt.co",
+            "category_within_source": "n/a",
+            "source_domain": "decrypt.co",
+            "topics": [
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.158519"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.266143"
+                }
+            ],
+            "overall_sentiment_score": -0.026313,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.140485",
+                    "ticker_sentiment_score": "-0.019942",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.070517",
+                    "ticker_sentiment_score": "-0.005037",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.404563",
+                    "ticker_sentiment_score": "-0.117568",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Bitcoin's Sharpest Rally in Five Months Flips Markets From Bearish to Coin Flip",
+            "url": "https://decrypt.co/376030/bitcoin-rally-flips-markets-bearish-coin-flip",
+            "time_published": "20260819T221801",
+            "authors": [
+                "Jose Antonio Lanz"
+            ],
+            "summary": "Bitcoin's Sharpest Rally in Five Months Flips Markets From Bearish to Coin Flip",
+            "banner_image": "https://img.decrypt.co/insecure/rs:fit:3840:0:0:0/plain/https://cdn.decrypt.co/wp-content/uploads/2026/08/Captura-de-pantalla-2026-08-19-183435.png@webp",
+            "source": "Decrypt.co",
+            "category_within_source": "n/a",
+            "source_domain": "decrypt.co",
+            "topics": [
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.108179"
+                }
+            ],
+            "overall_sentiment_score": 0.016875,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.076358",
+                    "ticker_sentiment_score": "0.015245",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.076358",
+                    "ticker_sentiment_score": "0.068165",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.749922",
+                    "ticker_sentiment_score": "-0.043522",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "OCC approves Trump Family Crypto Company for Trust Charter",
+            "url": "https://cointelegraph.com/news/occ-donald-trump-world-liberty-financial-trust-charter",
+            "time_published": "20260817T211730",
+            "authors": [
+                "Turner Wright"
+            ],
+            "summary": "OCC approves Trump Family Crypto Company for Trust Charter",
+            "banner_image": "https://s3-images.ctmedia.io/media/article-covers/hi-donald-trump-and-wlfi.jpg",
+            "source": "Cointelegraph",
+            "category_within_source": "n/a",
+            "source_domain": "cointelegraph.com",
+            "topics": [
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.576289"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.161647"
+                }
+            ],
+            "overall_sentiment_score": 0.354816,
+            "overall_sentiment_label": "Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.077593",
+                    "ticker_sentiment_score": "0.321044",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.077593",
+                    "ticker_sentiment_score": "0.2718",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.077593",
+                    "ticker_sentiment_score": "0.0",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Coldcard Exploit Sparks Bitcoin Flight, 'Bullish' Crypto Consolidation: Hodler's Digest,",
+            "url": "https://cointelegraph.com/magazine/coldcard-exploit-sparks-bitcoin-flight-clarity-act-no-vote-or-no-vote-hodlers-digest-august-2",
+            "time_published": "20260802T234404",
+            "authors": [],
+            "summary": "Coldcard Exploit Sparks Bitcoin Flight, 'Bullish' Crypto Consolidation: Hodler's Digest,",
+            "banner_image": "https://s3-images.ctmedia.io/media/content/digest31-071.png",
+            "source": "Cointelegraph",
+            "category_within_source": "n/a",
+            "source_domain": "cointelegraph.com",
+            "topics": [
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.684621"
+                },
+                {
+                    "topic": "Earnings",
+                    "relevance_score": "0.992549"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.972193"
+                }
+            ],
+            "overall_sentiment_score": -0.072247,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "CRDD",
+                    "relevance_score": "0.025487",
+                    "ticker_sentiment_score": "0.163214",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.025487",
+                    "ticker_sentiment_score": "-0.135405",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "GLXY",
+                    "relevance_score": "0.025487",
+                    "ticker_sentiment_score": "-0.126838",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.025487",
+                    "ticker_sentiment_score": "0.079611",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.456168",
+                    "ticker_sentiment_score": "-0.107752",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:ETH",
+                    "relevance_score": "0.050948",
+                    "ticker_sentiment_score": "0.0",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:UNI",
+                    "relevance_score": "0.050948",
+                    "ticker_sentiment_score": "0.175391",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "CRYPTO:ADA",
+                    "relevance_score": "0.050948",
+                    "ticker_sentiment_score": "0.175391",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Coinbase CEO Brian Armstrong Says AI Agents Will Expand Crypto Adoption. Here's What That Means for Crypto Investors.",
+            "url": "https://www.fool.com/investing/2026/08/01/coinbase-ceo-brian-armstrong-says-ai-agents-will-e/",
+            "time_published": "20260801T163827",
+            "authors": [
+                "Leo Sun"
+            ],
+            "summary": "Coinbase CEO Brian Armstrong Says AI Agents Will Expand Crypto Adoption. Here's What That Means for Crypto Investors.",
+            "banner_image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fg.foolcdn.com%2Feditorial%2Fimages%2F881132%2Fai-chatbot-bubbles.jpg&w=3840&op=resize",
+            "source": "Motley Fool",
+            "category_within_source": "n/a",
+            "source_domain": "www.fool.com",
+            "topics": [
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.983605"
+                }
+            ],
+            "overall_sentiment_score": 0.150444,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.166743",
+                    "ticker_sentiment_score": "0.195554",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.166743",
+                    "ticker_sentiment_score": "0.189621",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.083833",
+                    "ticker_sentiment_score": "0.140973",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:ETH",
+                    "relevance_score": "0.247838",
+                    "ticker_sentiment_score": "0.306454",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "CRYPTO:SHIB",
+                    "relevance_score": "0.083833",
+                    "ticker_sentiment_score": "0.030826",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:DOGE",
+                    "relevance_score": "0.083833",
+                    "ticker_sentiment_score": "0.030826",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:LINK",
+                    "relevance_score": "0.083833",
+                    "ticker_sentiment_score": "0.131154",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Coinbase  ( COIN )  Q2 2026 Earnings Call Transcript",
+            "url": "https://www.fool.com/earnings/call-transcripts/2026/07/30/coinbase-coin-q2-2026-earnings-call-transcript/",
+            "time_published": "20260731T005535",
+            "authors": [
+                "Motley Fool Transcribing"
+            ],
+            "summary": "Coinbase  ( COIN )  Q2 2026 Earnings Call Transcript",
+            "banner_image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fg.foolcdn.com%2Fmisc-assets%2Ffool-transcripts-logo.png&w=3840&op=resize",
+            "source": "Motley Fool",
+            "category_within_source": "n/a",
+            "source_domain": "www.fool.com",
+            "topics": [
+                {
+                    "topic": "IPO",
+                    "relevance_score": "0.576289"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Earnings",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Mergers & Acquisitions",
+                    "relevance_score": "0.158519"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "1.0"
+                }
+            ],
+            "overall_sentiment_score": 0.28323,
+            "overall_sentiment_label": "Somewhat-Bullish",
+            "ticker_sentiment": [
+                {
+                    "ticker": "PYPL",
+                    "relevance_score": "0.015731",
+                    "ticker_sentiment_score": "0.102824",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.299384",
+                    "ticker_sentiment_score": "0.26405",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "AWON",
+                    "relevance_score": "0.007866",
+                    "ticker_sentiment_score": "0.087731",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.078534",
+                    "ticker_sentiment_score": "0.11721",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.039315",
+                    "ticker_sentiment_score": "0.108177",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:ETH",
+                    "relevance_score": "0.039315",
+                    "ticker_sentiment_score": "0.109136",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Coinbase CEO Brian Armstrong's Bold Fix for America's $39.7 Trillion Debt Crisis  ( Hint: It Involves Bitcoin. ) ",
+            "url": "https://www.fool.com/investing/2026/07/29/coinbase-ceo-brian-armstrong-bold-fix-for-us-debt/",
+            "time_published": "20260729T144300",
+            "authors": [
+                "Anders Bylund"
+            ],
+            "summary": "Coinbase CEO Brian Armstrong's Bold Fix for America's $39.7 Trillion Debt Crisis  ( Hint: It Involves Bitcoin. ) ",
+            "banner_image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fg.foolcdn.com%2Feditorial%2Fimages%2F879143%2Fcoin-coinbase-logo-blue.png&w=3840&op=resize",
+            "source": "Motley Fool",
+            "category_within_source": "n/a",
+            "source_domain": "www.fool.com",
+            "topics": [
+                {
+                    "topic": "Economy - Monetary",
+                    "relevance_score": "0.451494"
+                },
+                {
+                    "topic": "Economy - Fiscal",
+                    "relevance_score": "0.158519"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.451494"
+                }
+            ],
+            "overall_sentiment_score": 0.047615,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.12645",
+                    "ticker_sentiment_score": "0.055207",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.188683",
+                    "ticker_sentiment_score": "0.119217",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.52612",
+                    "ticker_sentiment_score": "0.034167",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Why Analysts Aren't Worried About Coinbase's 30% Drop",
+            "url": "https://decrypt.co/373615/analysts-arent-worried-coinbase-drop",
+            "time_published": "20260715T213843",
+            "authors": [
+                "Jose Antonio Lanz"
+            ],
+            "summary": "Why Analysts Aren't Worried About Coinbase's 30% Drop",
+            "banner_image": "https://img.decrypt.co/insecure/rs:fit:3840:0:0:0/plain/https://cdn.decrypt.co/wp-content/uploads/2026/07/COIN_2026-07-15_16-59-43.png@webp",
+            "source": "Decrypt.co",
+            "category_within_source": "n/a",
+            "source_domain": "decrypt.co",
+            "topics": [
+                {
+                    "topic": "Economy - Monetary",
+                    "relevance_score": "0.158519"
+                },
+                {
+                    "topic": "IPO",
+                    "relevance_score": "0.158519"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.990999"
+                },
+                {
+                    "topic": "Earnings",
+                    "relevance_score": "0.839681"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                }
+            ],
+            "overall_sentiment_score": -0.076496,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.340915",
+                    "ticker_sentiment_score": "-0.111254",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.050254",
+                    "ticker_sentiment_score": "-0.032995",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.340915",
+                    "ticker_sentiment_score": "-0.095106",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Bitcoin May Have Just Two 2026 Bear-Market Months Left",
+            "url": "https://cointelegraph.com/markets/btc-price-bull-market-to-begin-in-september-five-things-to-know-in-bitcoin-this-week",
+            "time_published": "20260713T104522",
+            "authors": [],
+            "summary": "Bitcoin May Have Just Two 2026 Bear-Market Months Left",
+            "banner_image": "https://s3-images.ctmedia.io/media/article-covers/michael-saylors-big-bet-institutional-investments-role-in-bitcoins-price.png",
+            "source": "Cointelegraph",
+            "category_within_source": "n/a",
+            "source_domain": "cointelegraph.com",
+            "topics": [
+                {
+                    "topic": "Economy - Monetary",
+                    "relevance_score": "0.983605"
+                },
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.977154"
+                },
+                {
+                    "topic": "Earnings",
+                    "relevance_score": "0.158519"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                }
+            ],
+            "overall_sentiment_score": -0.10945,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "CME",
+                    "relevance_score": "0.056209",
+                    "ticker_sentiment_score": "0.0",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.028122",
+                    "ticker_sentiment_score": "0.0",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:JPY",
+                    "relevance_score": "0.028122",
+                    "ticker_sentiment_score": "-0.080084",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.194913",
+                    "ticker_sentiment_score": "-0.014046",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.676394",
+                    "ticker_sentiment_score": "-0.063911",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        },
+        {
+            "title": "Coinbase CEO Brian Armstrong Has a New Solution to America's $39 Trillion Debt Problem.  ( Hint: It Involves Bitcoin. ) ",
+            "url": "https://www.fool.com/investing/2026/07/12/coinbase-solution-trillion-debt-problem-bitcoin/",
+            "time_published": "20260712T083200",
+            "authors": [
+                "Neil Patel"
+            ],
+            "summary": "Coinbase CEO Brian Armstrong Has a New Solution to America's $39 Trillion Debt Problem.  ( Hint: It Involves Bitcoin. ) ",
+            "banner_image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fg.foolcdn.com%2Feditorial%2Fimages%2F878022%2Fus-capitol-building-with-100-dollar-bill-in-upper-part-of-image.jpg&w=3840&op=resize",
+            "source": "Motley Fool",
+            "category_within_source": "n/a",
+            "source_domain": "www.fool.com",
+            "topics": [
+                {
+                    "topic": "Economy - Fiscal",
+                    "relevance_score": "0.158519"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "1.0"
+                }
+            ],
+            "overall_sentiment_score": -0.039433,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.090474",
+                    "ticker_sentiment_score": "0.189702",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.090474",
+                    "ticker_sentiment_score": "-0.00631",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.266828",
+                    "ticker_sentiment_score": "0.180849",
+                    "ticker_sentiment_label": "Somewhat-Bullish"
+                }
+            ]
+        },
+        {
+            "title": "Strategy Sells $216M Bitcoin, Bollinger Bullish on BTC: Hodler's Digest",
+            "url": "https://cointelegraph.com/features/bollinger-is-bullish-on-bitcoin-trumps-ludicrous-crypto-profits-hodlers-digest",
+            "time_published": "20260707T000330",
+            "authors": [],
+            "summary": "Strategy Sells $216M Bitcoin, Bollinger Bullish on BTC: Hodler's Digest",
+            "banner_image": "https://s3-images.ctmedia.io/media/article-covers/sponsor-screen-traid-bnb-chain.png",
+            "source": "Cointelegraph",
+            "category_within_source": "n/a",
+            "source_domain": "cointelegraph.com",
+            "topics": [
+                {
+                    "topic": "Financial Markets",
+                    "relevance_score": "0.977154"
+                },
+                {
+                    "topic": "Earnings",
+                    "relevance_score": "0.495866"
+                },
+                {
+                    "topic": "Technology",
+                    "relevance_score": "0.5"
+                },
+                {
+                    "topic": "Finance",
+                    "relevance_score": "0.5"
+                },
+                {
+                    "topic": "Blockchain",
+                    "relevance_score": "0.990678"
+                }
+            ],
+            "overall_sentiment_score": 0.059758,
+            "overall_sentiment_label": "Neutral",
+            "ticker_sentiment": [
+                {
+                    "ticker": "SSNLF",
+                    "relevance_score": "0.047231",
+                    "ticker_sentiment_score": "0.0",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "GOOG",
+                    "relevance_score": "0.023626",
+                    "ticker_sentiment_score": "0.14454",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "SHG",
+                    "relevance_score": "0.023626",
+                    "ticker_sentiment_score": "0.0",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "MA",
+                    "relevance_score": "0.047231",
+                    "ticker_sentiment_score": "0.103461",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "IUSDF",
+                    "relevance_score": "0.023626",
+                    "ticker_sentiment_score": "0.09128",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "COIN",
+                    "relevance_score": "0.094297",
+                    "ticker_sentiment_score": "0.069951",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "FOREX:USD",
+                    "relevance_score": "0.141034",
+                    "ticker_sentiment_score": "0.069699",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:BTC",
+                    "relevance_score": "0.656708",
+                    "ticker_sentiment_score": "-0.014839",
+                    "ticker_sentiment_label": "Neutral"
+                },
+                {
+                    "ticker": "CRYPTO:ETH",
+                    "relevance_score": "0.164228",
+                    "ticker_sentiment_score": "0.010969",
+                    "ticker_sentiment_label": "Neutral"
+                }
+            ]
+        }
+    ]
+}

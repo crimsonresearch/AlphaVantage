@@ -1,0 +1,93 @@
+{
+    "Meta Data": {
+        "1: Symbol": "IBM",
+        "2: Indicator": "MACD with Controllable MA Type (MACDEXT)",
+        "3: Last Refreshed": "2026-12-22",
+        "4: Interval": "daily",
+        "5.1: Fast Period": 12,
+        "5.2: Slow Period": 26,
+        "5.3: Signal Period": 9,
+        "5.4: Fast MA Type": 0,
+        "5.5: Slow MA Type": 0,
+        "5.6: Signal MA Type": 0,
+        "6: Series Type": "open",
+        "7: Time Zone": "US/Eastern Time"
+    },
+    "Technical Analysis: MACDEXT": {
+        "2026-12-22": {
+            "MACD": "18.2670",
+            "MACD_Signal": "16.1655",
+            "MACD_Hist": "2.1015"
+        },
+        "2026-12-21": {
+            "MACD": "19.2521",
+            "MACD_Signal": "14.8570",
+            "MACD_Hist": "4.3951"
+        },
+        "2026-12-18": {
+            "MACD": "19.1877",
+            "MACD_Signal": "13.0047",
+            "MACD_Hist": "6.1830"
+        },
+        "2026-12-17": {
+            "MACD": "18.1270",
+            "MACD_Signal": "10.8453",
+            "MACD_Hist": "7.2817"
+        },
+        "2026-12-16": {
+            "MACD": "16.9703",
+            "MACD_Signal": "8.4885",
+            "MACD_Hist": "8.4817"
+        },
+        "2026-12-15": {
+            "MACD": "16.2153",
+            "MACD_Signal": "6.0453",
+            "MACD_Hist": "10.1699"
+        },
+        "2026-12-14": {
+            "MACD": "15.2404",
+            "MACD_Signal": "3.5822",
+            "MACD_Hist": "11.6582"
+        },
+        "2026-12-11": {
+            "MACD": "12.5843",
+            "MACD_Signal": "1.2006",
+            "MACD_Hist": "11.3836"
+        },
+        "2026-12-10": {
+            "MACD": "9.6459",
+            "MACD_Signal": "-0.8637",
+            "MACD_Hist": "10.5096"
+        },
+        "2026-12-09": {
+            "MACD": "6.4901",
+            "MACD_Signal": "-2.5910",
+            "MACD_Hist": "9.0811"
+        },
+        "2026-12-08": {
+            "MACD": "2.5812",
+            "MACD_Signal": "-3.9561",
+            "MACD_Hist": "6.5374"
+        },
+        "2026-12-07": {
+            "MACD": "-0.2466",
+            "MACD_Signal": "-4.7910",
+            "MACD_Hist": "4.5445"
+        },
+        "1999-12-21": {
+            "MACD": "2.5153",
+            "MACD_Signal": "2.9690",
+            "MACD_Hist": "-0.4537"
+        },
+        "1999-12-20": {
+            "MACD": "2.7991",
+            "MACD_Signal": "3.0605",
+            "MACD_Hist": "-0.2614"
+        },
+        "1999-12-17": {
+            "MACD": "2.7877",
+            "MACD_Signal": "3.0803",
+            "MACD_Hist": "-0.2926"
+        }
+    }
+}
