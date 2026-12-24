@@ -14,29 +14,25 @@ permissions:
 
 jobs:
   test:
-    name: Build and test
+    # One job, so each run waits for a single macOS runner.
+    name: Lint, build and test
     runs-on: macos-26
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # HTTPRequestable needs Swift tools 6.3 or later.
       - uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: latest-stable
-      - name: Show Swift version
-        run: swift --version
-      - name: Build
-        run: swift build
-      - name: Test
-        run: swift test
-
-  lint:
-    name: Lint
-    runs-on: macos-26
-    steps:
-      - uses: actions/checkout@v4
+      # Lint first: it takes seconds and fails fast.
       - name: Install SwiftFormat and SwiftLint
         run: brew install swiftformat swiftlint
       - name: SwiftFormat
         run: swiftformat Sources Tests --lint
       - name: SwiftLint
         run: swiftlint lint --strict
+      - name: Show Swift version
+        run: swift --version
+      - name: Build
+        run: swift build
+      - name: Test
+        run: swift test
