@@ -10,6 +10,9 @@ All notable changes to this project will be documented in this file.
 ### Changed
 - **Breaking:** `TopGainersLosers.lastUpdated` and `ETFProfile.lastUpdated` are now `Date` values instead of the strings Alpha Vantage sends, and `lastUpdatedDate` is removed: use `lastUpdated`. A `last_updated` that isn't `YYYY-MM-DD HH:MM[:SS]` followed by a known time zone now fails to decode instead of leaving `lastUpdatedDate` `nil`; `ETFProfile` still treats `n/a` as no value. Both encode it in UTC.
 
+### Fixed
+- Built with Swift 6.3's default build system, every `description` (functions, intervals, errors) showed its localization key, such as `function_daily_time_series`, instead of its name. That build system copies a string catalog into the bundle without compiling it, so the strings are now a plain `en.lproj/Localizable.strings`.
+
 ### Deprecated
 - `AlphaVantageError.conversion` and `AlphaVantageError.unknownError`, which are never thrown.
 
