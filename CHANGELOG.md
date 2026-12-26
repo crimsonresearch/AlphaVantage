@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- A privacy manifest (`PrivacyInfo.xcprivacy`, in the target's resources), as Apple asks of SDKs in App Store apps: no tracking, no collected data, no required-reason APIs. The key goes only to Alpha Vantage's host, and the SDK reads no device data. HTTPRequestable's own manifest reaches apps once this package requires the HTTPRequestable release that adds it.
+
 ## [0.1.0] - 2026-12-23
 
 ### Added
